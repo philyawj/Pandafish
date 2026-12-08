@@ -1,5 +1,19 @@
 # Research checkpoint
 
+## Stage 2 review handoff
+
+The Stage 2 branch starts at verified main commit
+`b4cd8fd5fe733df5491446079623c015e08a9f10`. The published v1.0 macOS ARM64
+executable matches a clean rebuild byte for byte. The Stage 2 engine and
+runner have a separate source and evidence record. Stage 2 passed the
+controlled two-slot 5+0.05 and 10+0.1 profiles and the Stage 6 capacity
+gate. The stressed forecast is 2.70 host-hours for 384 games. The 80 ms +
+5 ms stress profile recorded genuine flags and remains outside the
+qualified clocks. Owner review is pending.
+[Stage 2 handoff and runbook](STAGE_2.md) ·
+[Cumulative M2 ledger](../tools/research/validation/v2-stage-2/m2-qualification/README.md) ·
+[Exact owner prompt](../PROMPTS.md#stage-2--correctness-go-tournament-runner-and-frozen-baseline)
+
 ## Stage 1 handoff for owner review
 
 Stage 1 is the documentation and audit change on `development/v2-stage-1`.

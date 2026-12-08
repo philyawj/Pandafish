@@ -104,11 +104,17 @@ func snapshotEngine(source, root, role string) (string, error) {
 		return "", err
 	}
 	_, copyErr := io.Copy(out, in)
+	if copyErr == nil {
+		copyErr = out.Sync()
+	}
 	closeErr := out.Close()
 	if copyErr != nil {
 		return "", copyErr
 	}
-	return path, closeErr
+	if closeErr != nil {
+		return "", closeErr
+	}
+	return path, nil
 }
 
 // Replace the summary atomically so an interrupted write preserves the last
@@ -174,6 +180,10 @@ func loadOpenings(path string) ([][]string, error) {
 	if err != nil {
 		return nil, err
 	}
+	return parseOpeningLines(b)
+}
+
+func parseOpeningLines(b []byte) ([][]string, error) {
 	var openings [][]string
 	for _, line := range strings.Split(string(b), "\n") {
 		line, _, _ = strings.Cut(line, "#")
@@ -215,12 +225,7 @@ func playGame(candidate, opponent string, options map[string]string, opening []s
 	var timings []moveTiming
 	termination := "move cap"
 	for game.Outcome() == chess.NoOutcome {
-		for _, method := range game.EligibleDraws() {
-			if method == chess.ThreefoldRepetition || method == chess.FiftyMoveRule {
-				_ = game.Draw(method)
-				break
-			}
-		}
+		claimCurrentDraw(game)
 		if game.Outcome() != chess.NoOutcome || len(history) >= cfg.MaxPlies {
 			break
 		}
@@ -326,6 +331,16 @@ func namedRunDir(root, version, previous string, skill int, stage, sacrifice str
 }
 
 func run() error {
+	if len(os.Args) > 1 {
+		switch os.Args[1] {
+		case "increment":
+			return incrementCommand(os.Args[2:])
+		case "increment-audit":
+			return incrementAuditCommand(os.Args[2:])
+		case "increment-resolve":
+			return incrementResolveCommand(os.Args[2:])
+		}
+	}
 	candidate := flag.String("candidate", "", "Candidate UCI executable (required)")
 	version := flag.String("version", "", "Candidate version, e.g. v0.2 (required)")
 	previous := flag.String("previous", "", "Previous version's executable (optional)")

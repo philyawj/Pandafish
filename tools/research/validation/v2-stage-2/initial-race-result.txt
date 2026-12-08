@@ -1,0 +1,14 @@
+ok  	github.com/philyawj/Pandafish	60.138s
+?   	github.com/philyawj/Pandafish/internal/rulesoracle	[no test files]
+ok  	github.com/philyawj/Pandafish/internal/telemetry	1.305s
+--- FAIL: TestIncrementPeerFaults (1.40s)
+    --- FAIL: TestIncrementPeerFaults/truncated (0.29s)
+        increment_test.go:48: got {Result:0-1 Ending:flag Turns:[{Side:0 Before:[50ms 50ms] After:[0s 50ms] Elapsed:52.179ms Command:go wtime 50 btime 50 winc 500 binc 500 Response: Move: Fault:flag Detail:UCI response timeout}] FinalFEN:rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1 Processes:[{CPU:11ms Exit:signal: killed Stderr: Forced:true Identity:[id name Test engine]} {CPU:10.306ms Exit:signal: killed Stderr: Forced:true Identity:[id name Test engine]}] PGN:[Termination "flag"]
+
+            0-1 RSS:<nil>}
+Independently audited 2 games in 1 complete pairs
+FAIL
+FAIL	github.com/philyawj/Pandafish/tools/benchmark	21.840s
+ok  	github.com/philyawj/Pandafish/tools/lichess	12.435s
+ok  	github.com/philyawj/Pandafish/tools/research	28.342s
+FAIL

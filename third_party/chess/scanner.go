@@ -205,6 +205,9 @@ func (s *Scanner) ParseNext() (*Game, error) {
 	} // else
 
 	parsedGames := game.Split()
+	if len(parsedGames) == 0 {
+		return game, nil
+	}
 	s.nextParsedGames = parsedGames[1:]
 	return parsedGames[0], nil
 }

@@ -597,7 +597,8 @@ func (l *Lexer) NextToken() Token {
 			return l.readRank()
 		}
 
-		// Look ahead to see if this number is followed by a dot or hyphen
+		// Move numbers end in a dot. Decisive results and draws start
+		// with a digit followed by a hyphen or slash.
 		position := l.position
 		for l.ch != 0 && isDigit(l.ch) {
 			l.readChar()
@@ -605,7 +606,7 @@ func (l *Lexer) NextToken() Token {
 		switch l.ch {
 		case '.':
 			return Token{Type: MoveNumber, Value: l.input[position:l.position]}
-		case '-':
+		case '-', '/':
 			l.position = position
 			l.readPosition = position + 1
 			l.ch = l.input[position]

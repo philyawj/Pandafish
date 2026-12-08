@@ -22,6 +22,8 @@ func run(args []string) error {
 	}
 	f := flag.NewFlagSet(args[0], flag.ContinueOnError)
 	switch args[0] {
+	case "opening-families":
+		return allocateOpenings(args[1:])
 	case "validation-plan":
 		candidate := f.String("candidate", "tools/benchmark/bin/pandafish-candidate", "development executable destination")
 		testBinary := f.String("candidate-test", "/tmp/pandafish-candidate.test", "warm test executable destination")

@@ -9,7 +9,7 @@ func repetitionHistory(game *chess.Game) []uint64 {
 	end := len(positions) - 1
 	history := make([]uint64, 0, min(end, game.Position().HalfMoveClock()))
 	for _, p := range positions[max(0, end-game.Position().HalfMoveClock()):end] {
-		history = append(history, p.ZobristHash())
+		history = append(history, p.RepetitionHash())
 	}
 	return history
 }
@@ -34,9 +34,9 @@ func (w *searcher) pushKey(key uint64) bool {
 	w.repetitions[key] = n + 1
 	return n+1 >= 3
 }
-func (w *searcher) pushPosition(p *chess.Position) bool { return w.pushKey(p.ZobristHash()) }
+func (w *searcher) pushPosition(p *chess.Position) bool { return w.pushKey(p.RepetitionHash()) }
 func (w *searcher) popPosition(p *chess.Position) {
-	key := p.ZobristHash()
+	key := p.RepetitionHash()
 	n := w.repetitions[key]
 	w.historyKey ^= repetitionToken(key, n) ^ repetitionToken(key, n-1)
 	if n == 1 {

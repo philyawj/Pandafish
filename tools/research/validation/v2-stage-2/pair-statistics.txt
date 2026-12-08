@@ -1,0 +1,20 @@
+=== RUN   TestPairIntervals
+--- PASS: TestPairIntervals (0.00s)
+=== RUN   TestPairIntervalSimulation
+    pair_stats_test.go:76: n=128 p=[0.2 0.2 0.2 0.2 0.2] mean=0.5000 coverage=495/512 promotions=8/512
+    pair_stats_test.go:76: n=128 p=[0 0.01 0.98 0.01 0] mean=0.5000 coverage=512/512 promotions=0/512
+    pair_stats_test.go:76: n=128 p=[0.2 0 0.6 0 0.2] mean=0.5000 coverage=491/512 promotions=11/512
+    pair_stats_test.go:76: n=128 p=[0.25 0 0 0.75 0] mean=0.5625 coverage=492/512 promotions=309/512
+    pair_stats_test.go:76: n=128 p=[0.2 0.1 0.1 0.1 0.5] mean=0.6500 coverage=488/512 promotions=507/512
+    pair_stats_test.go:76: n=128 p=[0 0.08 0.895 0 0.025] mean=0.4925 coverage=483/512 promotions=0/512
+    pair_stats_test.go:104: n=128 heterogeneous null coverage=489/512 promotions=11/512
+    pair_stats_test.go:76: n=192 p=[0.2 0.2 0.2 0.2 0.2] mean=0.5000 coverage=493/512 promotions=6/512
+    pair_stats_test.go:76: n=192 p=[0 0.01 0.98 0.01 0] mean=0.5000 coverage=512/512 promotions=0/512
+    pair_stats_test.go:76: n=192 p=[0.2 0 0.6 0 0.2] mean=0.5000 coverage=488/512 promotions=7/512
+    pair_stats_test.go:76: n=192 p=[0.25 0 0 0.75 0] mean=0.5625 coverage=493/512 promotions=363/512
+    pair_stats_test.go:76: n=192 p=[0.2 0.1 0.1 0.1 0.5] mean=0.6500 coverage=479/512 promotions=512/512
+    pair_stats_test.go:76: n=192 p=[0 0.08 0.895 0 0.025] mean=0.4925 coverage=480/512 promotions=0/512
+    pair_stats_test.go:104: n=192 heterogeneous null coverage=485/512 promotions=2/512
+--- PASS: TestPairIntervalSimulation (1.17s)
+PASS
+ok  	github.com/philyawj/Pandafish/tools/benchmark	1.849s

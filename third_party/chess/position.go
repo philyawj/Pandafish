@@ -402,11 +402,18 @@ func (pos *Position) Hash() [16]byte {
 	return md5.Sum(b)
 }
 
-// ZobristHash returns the Zobrist hash of the position.
-// This is a fast, collision-resistant hash suitable for transposition tables
-// and position comparison. Two positions that are identical by FIDE rules
-// will have the same hash value.
+// ZobristHash returns the Polyglot-compatible position hash. Polyglot
+// includes en passant when a pawn is adjacent, regardless of king safety.
 func (pos *Position) ZobristHash() uint64 {
+	return pos.hash
+}
+
+// RepetitionHash returns a position key that includes en passant only when
+// the side to move has a legal en passant capture.
+func (pos *Position) RepetitionHash() uint64 {
+	if file := enPassantFileForHash(pos.board, pos.enPassantSquare); file >= 0 && pos.LegalEnPassantSquare() == NoSquare {
+		return pos.hash ^ polyglotHashesUint64[772+file]
+	}
 	return pos.hash
 }
 
@@ -662,18 +669,16 @@ func (pos *Position) updateEnPassantSquare(m *Move) Square {
 // according to FIDE Article 9.2.3. Uses Zobrist hash as a fast-path,
 // falling back to full field comparison on hash collision.
 func (pos *Position) samePosition(pos2 *Position) bool {
-	if pos.hash != pos2.hash {
+	if pos.RepetitionHash() != pos2.RepetitionHash() {
 		return false
 	}
 	return pos.board.String() == pos2.board.String() &&
 		pos.turn == pos2.turn &&
 		pos.castleRights.String() == pos2.castleRights.String() &&
-		pos.relevantEnPassantSquare() == pos2.relevantEnPassantSquare()
+		pos.LegalEnPassantSquare() == pos2.LegalEnPassantSquare()
 }
 
-// enPassantFileForHash returns the file index (0-7) of the given en passant
-// square if a pawn can actually capture en passant, or -1 otherwise.
-// This is the single source of truth for en passant relevance in Zobrist hashing.
+// enPassantFileForHash implements the Polyglot adjacency convention.
 func enPassantFileForHash(board *Board, epSquare Square) int {
 	if epSquare == NoSquare {
 		return -1
@@ -706,13 +711,30 @@ func enPassantFileForHash(board *Board, epSquare Square) int {
 	return -1
 }
 
-// relevantEnPassantSquare returns the en passant square only if
-// an en passant capture is actually possible. Per FIDE rules,
-// the en passant square is only relevant if there is an opponent
-// pawn that can make the capture.
-func (pos *Position) relevantEnPassantSquare() Square {
-	if enPassantFileForHash(pos.board, pos.enPassantSquare) >= 0 {
-		return pos.enPassantSquare
+// LegalEnPassantSquare returns the target only when a legal en passant
+// capture is available, as required for repetition identity.
+func (pos *Position) LegalEnPassantSquare() Square {
+	target := pos.enPassantSquare
+	if target == NoSquare {
+		return NoSquare
+	}
+	rank, behind := Rank6, Square(8)
+	if pos.turn == Black {
+		rank, behind = Rank3, -8
+	}
+	if target.Rank() != rank || pos.board.Piece(target) != NoPiece ||
+		pos.board.Piece(target-behind) != NewPiece(Pawn, pos.turn.Other()) {
+		return NoSquare
+	}
+	for _, file := range []File{target.File() - 1, target.File() + 1} {
+		if file < FileA || file > FileH {
+			continue
+		}
+		from := NewSquare(file, (target - behind).Rank())
+		if pos.board.Piece(from) == NewPiece(Pawn, pos.turn) &&
+			searchMoveTagsSimulated(Move{s1: from, s2: target}, pos, false)&inCheck == 0 {
+			return target
+		}
 	}
 	return NoSquare
 }

@@ -1,0 +1,1000 @@
+{
+  "capacity_run": "pilot-confirm",
+  "cumulative_charged_cpu_hours": 1.03,
+  "cumulative_charged_host_hours": 0.66,
+  "cumulative_charged_starts": 323,
+  "cumulative_measured_cpu_hours": 0.9382194444444445,
+  "cumulative_measured_host_hours": 0.6511722222222223,
+  "cumulative_native_starts": 75,
+  "forecast": {
+    "baseline_384_cpu_hours": 3.7319856208901383,
+    "baseline_384_wall_hours": 4.151395092890959,
+    "confirmation_mean_game_cpu_seconds": 29.648562750000004,
+    "confirmation_mean_game_seconds": 32.7658081040625,
+    "confirmation_pair_wall_sd_seconds": 8.821137644708761,
+    "overhead_cpu_seconds_per_game": 0.04831225000000103,
+    "overhead_wall_seconds_per_game": 0.08856689593749849,
+    "pair_upper_game_cpu_seconds": 34.78280294584505,
+    "pair_upper_game_wall_seconds": 38.67451209991524,
+    "stressed_384_cpu_hours": 4.10300218564582,
+    "stressed_384_wall_hours": 4.563923221956722,
+    "stressed_recovery_cpu_hours": 4.89699781435418,
+    "stressed_recovery_game_capacity": 0,
+    "stressed_recovery_host_hours": -0.06392322195672229
+  },
+  "new_cpu_hours": 0.6891027777777777,
+  "new_host_hours": 0.6446166666666667,
+  "new_starts": 70,
+  "observations": {
+    "pilot-confirm": {
+      "profile": "10+0.1",
+      "runner_report": {
+        "starts": 16,
+        "planned_pairs": 8,
+        "charged_cpu_ns": 474377004000,
+        "charged_wall_ns": 524252929665,
+        "complete_pairs": [
+          {
+            "pair": 1,
+            "attempt_ids_black_white": [
+              2,
+              1
+            ]
+          },
+          {
+            "pair": 2,
+            "attempt_ids_black_white": [
+              3,
+              4
+            ]
+          },
+          {
+            "pair": 3,
+            "attempt_ids_black_white": [
+              6,
+              5
+            ]
+          },
+          {
+            "pair": 4,
+            "attempt_ids_black_white": [
+              7,
+              8
+            ]
+          },
+          {
+            "pair": 5,
+            "attempt_ids_black_white": [
+              10,
+              9
+            ]
+          },
+          {
+            "pair": 6,
+            "attempt_ids_black_white": [
+              11,
+              12
+            ]
+          },
+          {
+            "pair": 7,
+            "attempt_ids_black_white": [
+              14,
+              13
+            ]
+          },
+          {
+            "pair": 8,
+            "attempt_ids_black_white": [
+              15,
+              16
+            ]
+          }
+        ],
+        "wins": 9,
+        "draws": 2,
+        "losses": 5,
+        "faults": 0,
+        "excluded_attempts": 0,
+        "statistics": {
+          "bins": [
+            0,
+            0,
+            5,
+            2,
+            1
+          ],
+          "score": 0.625,
+          "sample_sd": 0.1889822365046136,
+          "lower_95": 0.14483860434003965,
+          "upper_95": 1
+        },
+        "timing": {
+          "game_median_ns": 30934103959,
+          "game_p95_ns": 44522616917,
+          "game_max_ns": 44522616917,
+          "move_p95_ns": 360905833,
+          "move_p99_ns": 395622833,
+          "move_max_ns": 403446625,
+          "minimum_pre_increment_margin_ns": 923433841,
+          "peak_sampled_rss_kib": 18112,
+          "rss_sample_count": 1055,
+          "games_missing_rss": 0,
+          "forced_exits": 0
+        }
+      },
+      "match_outer": {
+        "cpu_seconds": 474.42,
+        "wall_seconds": 524.89
+      },
+      "replay_outer": {
+        "cpu_seconds": 0.73,
+        "wall_seconds": 0.78
+      },
+      "first_color_counts_black_white": [
+        4,
+        4
+      ],
+      "endings": {
+        "Checkmate": 14,
+        "FiftyMoveRule": 2
+      },
+      "nonzero_process_exits": 0,
+      "moves": 2656,
+      "min_game_turns": 60,
+      "max_game_turns": 266,
+      "maximum_clock_share": 0.11136564057198758,
+      "mean_game_wall_seconds_by_pair": [
+        41.118886188,
+        27.7092249585,
+        41.086329,
+        26.7030788535,
+        42.5381114785,
+        30.1783883335,
+        17.451372479,
+        35.3410735415
+      ],
+      "mean_game_cpu_seconds_by_pair": [
+        36.7227325,
+        25.301952,
+        36.840752,
+        24.454305,
+        38.315066,
+        27.52463,
+        16.252124,
+        31.7769405
+      ],
+      "replay_passed": true,
+      "failed_audit_records": 0,
+      "engine_cpu_seconds": 465.988391
+    },
+    "pilot-screen": {
+      "profile": "5+0.05",
+      "runner_report": {
+        "starts": 16,
+        "planned_pairs": 8,
+        "charged_cpu_ns": 173257813000,
+        "charged_wall_ns": 211414311165,
+        "complete_pairs": [
+          {
+            "pair": 1,
+            "attempt_ids_black_white": [
+              1,
+              2
+            ]
+          },
+          {
+            "pair": 2,
+            "attempt_ids_black_white": [
+              4,
+              3
+            ]
+          },
+          {
+            "pair": 3,
+            "attempt_ids_black_white": [
+              5,
+              6
+            ]
+          },
+          {
+            "pair": 4,
+            "attempt_ids_black_white": [
+              8,
+              7
+            ]
+          },
+          {
+            "pair": 5,
+            "attempt_ids_black_white": [
+              9,
+              10
+            ]
+          },
+          {
+            "pair": 6,
+            "attempt_ids_black_white": [
+              12,
+              11
+            ]
+          },
+          {
+            "pair": 7,
+            "attempt_ids_black_white": [
+              13,
+              14
+            ]
+          },
+          {
+            "pair": 8,
+            "attempt_ids_black_white": [
+              16,
+              15
+            ]
+          }
+        ],
+        "wins": 7,
+        "draws": 4,
+        "losses": 5,
+        "faults": 0,
+        "excluded_attempts": 0,
+        "statistics": {
+          "bins": [
+            1,
+            0,
+            4,
+            2,
+            1
+          ],
+          "score": 0.5625,
+          "sample_sd": 0.2912411862553588,
+          "lower_95": 0.08233860434003965,
+          "upper_95": 1
+        },
+        "timing": {
+          "game_median_ns": 12827475084,
+          "game_p95_ns": 19485478708,
+          "game_max_ns": 19485478708,
+          "move_p95_ns": 184573750,
+          "move_p99_ns": 198970750,
+          "move_max_ns": 199097666,
+          "minimum_pre_increment_margin_ns": 627920790,
+          "peak_sampled_rss_kib": 16656,
+          "rss_sample_count": 428,
+          "games_missing_rss": 0,
+          "forced_exits": 0
+        }
+      },
+      "match_outer": {
+        "cpu_seconds": 173.32,
+        "wall_seconds": 212.37
+      },
+      "replay_outer": {
+        "cpu_seconds": 0.55,
+        "wall_seconds": 0.9
+      },
+      "first_color_counts_black_white": [
+        4,
+        4
+      ],
+      "endings": {
+        "Checkmate": 12,
+        "InsufficientMaterial": 1,
+        "ThreefoldRepetition": 3
+      },
+      "nonzero_process_exits": 0,
+      "moves": 1891,
+      "min_game_turns": 34,
+      "max_game_turns": 216,
+      "maximum_clock_share": 0.08383242981809161,
+      "mean_game_wall_seconds_by_pair": [
+        8.7348027915,
+        16.860208125,
+        12.7746416045,
+        14.702039333,
+        12.283245521,
+        9.8222077915,
+        17.5112761245,
+        13.0187342915
+      ],
+      "mean_game_cpu_seconds_by_pair": [
+        7.2715005,
+        13.5703615,
+        10.5542405,
+        12.0684705,
+        10.1786005,
+        8.3109445,
+        14.032494,
+        10.6422945
+      ],
+      "replay_passed": true,
+      "failed_audit_records": 1,
+      "engine_cpu_seconds": 169.80351000000002
+    },
+    "practical-3plus2": {
+      "profile": "3+2",
+      "runner_report": {
+        "starts": 2,
+        "planned_pairs": 1,
+        "charged_cpu_ns": 1213981772000,
+        "charged_wall_ns": 1203103817667,
+        "complete_pairs": null,
+        "wins": 0,
+        "draws": 0,
+        "losses": 0,
+        "faults": 0,
+        "excluded_attempts": 2,
+        "statistics": {
+          "bins": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "score": 0,
+          "sample_sd": 0,
+          "lower_95": 0,
+          "upper_95": 0
+        },
+        "timing": {
+          "game_median_ns": 0,
+          "game_p95_ns": 0,
+          "game_max_ns": 0,
+          "move_p95_ns": 0,
+          "move_p99_ns": 0,
+          "move_max_ns": 0,
+          "minimum_pre_increment_margin_ns": 0,
+          "peak_sampled_rss_kib": 0,
+          "rss_sample_count": 0,
+          "games_missing_rss": 0,
+          "forced_exits": 0
+        }
+      },
+      "match_outer": {
+        "cpu_seconds": 1214,
+        "wall_seconds": 1203.23
+      },
+      "replay_outer": {
+        "cpu_seconds": 1.28,
+        "wall_seconds": 2.69
+      },
+      "first_color_counts_black_white": [
+        0,
+        0
+      ],
+      "endings": {},
+      "nonzero_process_exits": 0,
+      "moves": 0,
+      "min_game_turns": 0,
+      "max_game_turns": 0,
+      "maximum_clock_share": 0,
+      "mean_game_wall_seconds_by_pair": null,
+      "mean_game_cpu_seconds_by_pair": null,
+      "replay_passed": false,
+      "failed_audit_records": 0,
+      "engine_cpu_seconds": 0
+    },
+    "practical-low": {
+      "profile": "0.08+0.005",
+      "runner_report": {
+        "starts": 2,
+        "planned_pairs": 1,
+        "charged_cpu_ns": 907296000,
+        "charged_wall_ns": 1736940000,
+        "complete_pairs": [
+          {
+            "pair": 1,
+            "attempt_ids_black_white": [
+              2,
+              1
+            ]
+          }
+        ],
+        "wins": 2,
+        "draws": 0,
+        "losses": 0,
+        "faults": 2,
+        "excluded_attempts": 0,
+        "statistics": {
+          "bins": [
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "score": 1,
+          "sample_sd": 0,
+          "lower_95": 0,
+          "upper_95": 1
+        },
+        "timing": {
+          "game_median_ns": 559079083,
+          "game_p95_ns": 1177860917,
+          "game_max_ns": 1177860917,
+          "move_p95_ns": 17714000,
+          "move_p99_ns": 24998042,
+          "move_max_ns": 27510709,
+          "minimum_pre_increment_margin_ns": -1064835,
+          "peak_sampled_rss_kib": 14096,
+          "rss_sample_count": 4,
+          "games_missing_rss": 0,
+          "forced_exits": 0
+        }
+      },
+      "match_outer": {
+        "cpu_seconds": 0.9199999999999999,
+        "wall_seconds": 1.85
+      },
+      "replay_outer": {
+        "cpu_seconds": 0.23,
+        "wall_seconds": 0.31
+      },
+      "first_color_counts_black_white": [
+        0,
+        1
+      ],
+      "endings": {
+        "flag": 2
+      },
+      "nonzero_process_exits": 0,
+      "moves": 173,
+      "min_game_turns": 79,
+      "max_game_turns": 94,
+      "maximum_clock_share": 1.0636617083522986,
+      "mean_game_wall_seconds_by_pair": [
+        0.86847
+      ],
+      "mean_game_cpu_seconds_by_pair": [
+        0.453648
+      ],
+      "replay_passed": true,
+      "failed_audit_records": 0,
+      "engine_cpu_seconds": 0.8407370000000001
+    },
+    "practical-low-clean": {
+      "profile": "0.08+0.005 clean repeat",
+      "runner_report": {
+        "starts": 2,
+        "planned_pairs": 1,
+        "charged_cpu_ns": 999324000,
+        "charged_wall_ns": 1822745708,
+        "complete_pairs": [
+          {
+            "pair": 1,
+            "attempt_ids_black_white": [
+              2,
+              1
+            ]
+          }
+        ],
+        "wins": 0,
+        "draws": 0,
+        "losses": 2,
+        "faults": 2,
+        "excluded_attempts": 0,
+        "statistics": {
+          "bins": [
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "score": 0,
+          "sample_sd": 0,
+          "lower_95": 0,
+          "upper_95": 1
+        },
+        "timing": {
+          "game_median_ns": 591708875,
+          "game_p95_ns": 1231036833,
+          "game_max_ns": 1231036833,
+          "move_p95_ns": 20023334,
+          "move_p99_ns": 26723917,
+          "move_max_ns": 28611792,
+          "minimum_pre_increment_margin_ns": -1059250,
+          "peak_sampled_rss_kib": 14288,
+          "rss_sample_count": 4,
+          "games_missing_rss": 0,
+          "forced_exits": 0
+        }
+      },
+      "match_outer": {
+        "cpu_seconds": 1.01,
+        "wall_seconds": 1.93
+      },
+      "replay_outer": {
+        "cpu_seconds": 0.24,
+        "wall_seconds": 0.31
+      },
+      "first_color_counts_black_white": [
+        0,
+        1
+      ],
+      "endings": {
+        "flag": 2
+      },
+      "nonzero_process_exits": 0,
+      "moves": 187,
+      "min_game_turns": 84,
+      "max_game_turns": 103,
+      "maximum_clock_share": 1.0851526608291844,
+      "mean_game_wall_seconds_by_pair": [
+        0.911372854
+      ],
+      "mean_game_cpu_seconds_by_pair": [
+        0.499662
+      ],
+      "replay_passed": true,
+      "failed_audit_records": 0,
+      "engine_cpu_seconds": 0.9337230000000001
+    }
+  },
+  "screen_failed_audit_outer": {
+    "cpu_seconds": 0.59,
+    "wall_seconds": 0.74
+  },
+  "two_slot": {
+    "two-confirm": {
+      "slots": [
+        {
+          "profile": "10+0.1",
+          "runner_report": {
+            "starts": 8,
+            "planned_pairs": 4,
+            "charged_cpu_ns": 219035348000,
+            "charged_wall_ns": 243329143709,
+            "complete_pairs": [
+              {
+                "pair": 1,
+                "attempt_ids_black_white": [
+                  2,
+                  1
+                ]
+              },
+              {
+                "pair": 2,
+                "attempt_ids_black_white": [
+                  3,
+                  4
+                ]
+              },
+              {
+                "pair": 3,
+                "attempt_ids_black_white": [
+                  6,
+                  5
+                ]
+              },
+              {
+                "pair": 4,
+                "attempt_ids_black_white": [
+                  7,
+                  8
+                ]
+              }
+            ],
+            "wins": 4,
+            "draws": 0,
+            "losses": 4,
+            "faults": 0,
+            "excluded_attempts": 0,
+            "statistics": {
+              "bins": [
+                0,
+                0,
+                4,
+                0,
+                0
+              ],
+              "score": 0.5,
+              "sample_sd": 0,
+              "lower_95": 0,
+              "upper_95": 1
+            },
+            "timing": {
+              "game_median_ns": 29615058417,
+              "game_p95_ns": 35860955291,
+              "game_max_ns": 35860955291,
+              "move_p95_ns": 366618292,
+              "move_p99_ns": 403149125,
+              "move_max_ns": 403464292,
+              "minimum_pre_increment_margin_ns": 1267025082,
+              "peak_sampled_rss_kib": 16096,
+              "rss_sample_count": 488,
+              "games_missing_rss": 0,
+              "forced_exits": 0
+            }
+          },
+          "match_outer": {
+            "cpu_seconds": 219.06,
+            "wall_seconds": 243.65
+          },
+          "replay_outer": {
+            "cpu_seconds": 0.43000000000000005,
+            "wall_seconds": 0.55
+          },
+          "first_color_counts_black_white": [
+            2,
+            2
+          ],
+          "endings": {
+            "Checkmate": 8
+          },
+          "nonzero_process_exits": 0,
+          "moves": 1134,
+          "min_game_turns": 99,
+          "max_game_turns": 186,
+          "maximum_clock_share": 0.08517917933116675,
+          "mean_game_wall_seconds_by_pair": [
+            32.6507245005,
+            33.1807747915,
+            26.231249083,
+            29.6018234795
+          ],
+          "mean_game_cpu_seconds_by_pair": [
+            28.8330055,
+            29.6916135,
+            23.823145,
+            27.16991
+          ],
+          "replay_passed": true,
+          "failed_audit_records": 0,
+          "engine_cpu_seconds": 215.356479
+        },
+        {
+          "profile": "10+0.1",
+          "runner_report": {
+            "starts": 8,
+            "planned_pairs": 4,
+            "charged_cpu_ns": 228290553000,
+            "charged_wall_ns": 254825152291,
+            "complete_pairs": [
+              {
+                "pair": 1,
+                "attempt_ids_black_white": [
+                  1,
+                  2
+                ]
+              },
+              {
+                "pair": 2,
+                "attempt_ids_black_white": [
+                  4,
+                  3
+                ]
+              },
+              {
+                "pair": 3,
+                "attempt_ids_black_white": [
+                  5,
+                  6
+                ]
+              },
+              {
+                "pair": 4,
+                "attempt_ids_black_white": [
+                  8,
+                  7
+                ]
+              }
+            ],
+            "wins": 3,
+            "draws": 2,
+            "losses": 3,
+            "faults": 0,
+            "excluded_attempts": 0,
+            "statistics": {
+              "bins": [
+                0,
+                0,
+                4,
+                0,
+                0
+              ],
+              "score": 0.5,
+              "sample_sd": 0,
+              "lower_95": 0,
+              "upper_95": 1
+            },
+            "timing": {
+              "game_median_ns": 26705446083,
+              "game_p95_ns": 44032278416,
+              "game_max_ns": 44032278416,
+              "move_p95_ns": 360356084,
+              "move_p99_ns": 403148917,
+              "move_max_ns": 403304583,
+              "minimum_pre_increment_margin_ns": 951396248,
+              "peak_sampled_rss_kib": 17136,
+              "rss_sample_count": 510,
+              "games_missing_rss": 0,
+              "forced_exits": 0
+            }
+          },
+          "match_outer": {
+            "cpu_seconds": 228.31,
+            "wall_seconds": 255.15
+          },
+          "replay_outer": {
+            "cpu_seconds": 0.41000000000000003,
+            "wall_seconds": 0.48
+          },
+          "first_color_counts_black_white": [
+            2,
+            2
+          ],
+          "endings": {
+            "Checkmate": 6,
+            "FiftyMoveRule": 1,
+            "ThreefoldRepetition": 1
+          },
+          "nonzero_process_exits": 0,
+          "moves": 1296,
+          "min_game_turns": 60,
+          "max_game_turns": 262,
+          "maximum_clock_share": 0.10189204961159576,
+          "mean_game_wall_seconds_by_pair": [
+            17.836922875,
+            42.5291398125,
+            40.3583676665,
+            26.6881457915
+          ],
+          "mean_game_cpu_seconds_by_pair": [
+            16.2173535,
+            37.420543,
+            35.996648,
+            24.510732
+          ],
+          "replay_passed": true,
+          "failed_audit_records": 0,
+          "engine_cpu_seconds": 224.368053
+        }
+      ],
+      "outer_match": {
+        "cpu_seconds": 447.38,
+        "wall_seconds": 255.18
+      },
+      "comparison": {
+        "cpu_increase_fraction": -0.05699591079634081,
+        "p99_increase_fraction": 0.01902390704532464,
+        "throughput_gain_fraction": 0.8261164315385217
+      },
+      "forecast": {
+        "baseline_384_cpu_hours": 3.7976664857156326,
+        "baseline_384_wall_hours": 2.45788892814172,
+        "stressed_384_cpu_hours": 4.1751998009538625,
+        "stressed_384_wall_hours": 2.7013044876225587,
+        "stressed_recovery_cpu_hours": 4.8248001990461375,
+        "stressed_recovery_game_capacity": 96,
+        "stressed_recovery_host_hours": 1.7986955123774413
+      }
+    },
+    "two-screen": {
+      "slots": [
+        {
+          "profile": "5+0.05",
+          "runner_report": {
+            "starts": 8,
+            "planned_pairs": 4,
+            "charged_cpu_ns": 71806628000,
+            "charged_wall_ns": 86943712082,
+            "complete_pairs": [
+              {
+                "pair": 1,
+                "attempt_ids_black_white": [
+                  1,
+                  2
+                ]
+              },
+              {
+                "pair": 2,
+                "attempt_ids_black_white": [
+                  4,
+                  3
+                ]
+              },
+              {
+                "pair": 3,
+                "attempt_ids_black_white": [
+                  5,
+                  6
+                ]
+              },
+              {
+                "pair": 4,
+                "attempt_ids_black_white": [
+                  8,
+                  7
+                ]
+              }
+            ],
+            "wins": 4,
+            "draws": 0,
+            "losses": 4,
+            "faults": 0,
+            "excluded_attempts": 0,
+            "statistics": {
+              "bins": [
+                0,
+                0,
+                4,
+                0,
+                0
+              ],
+              "score": 0.5,
+              "sample_sd": 0,
+              "lower_95": 0,
+              "upper_95": 1
+            },
+            "timing": {
+              "game_median_ns": 9797375625,
+              "game_p95_ns": 17408513417,
+              "game_max_ns": 17408513417,
+              "move_p95_ns": 189170459,
+              "move_p99_ns": 198982000,
+              "move_max_ns": 199069875,
+              "minimum_pre_increment_margin_ns": 738244916,
+              "peak_sampled_rss_kib": 15440,
+              "rss_sample_count": 176,
+              "games_missing_rss": 0,
+              "forced_exits": 0
+            }
+          },
+          "match_outer": {
+            "cpu_seconds": 71.84,
+            "wall_seconds": 87.26
+          },
+          "replay_outer": {
+            "cpu_seconds": 0.32,
+            "wall_seconds": 0.44
+          },
+          "first_color_counts_black_white": [
+            2,
+            2
+          ],
+          "endings": {
+            "Checkmate": 8
+          },
+          "nonzero_process_exits": 0,
+          "moves": 720,
+          "min_game_turns": 34,
+          "max_game_turns": 179,
+          "maximum_clock_share": 0.07552503207809351,
+          "mean_game_wall_seconds_by_pair": [
+            5.8370735205,
+            14.2373359165,
+            13.609835,
+            9.787611604
+          ],
+          "mean_game_cpu_seconds_by_pair": [
+            4.78335,
+            11.605132,
+            11.221251,
+            8.293581
+          ],
+          "replay_passed": true,
+          "failed_audit_records": 0,
+          "engine_cpu_seconds": 70.419925
+        },
+        {
+          "profile": "5+0.05",
+          "runner_report": {
+            "starts": 8,
+            "planned_pairs": 4,
+            "charged_cpu_ns": 92681751000,
+            "charged_wall_ns": 112778715501,
+            "complete_pairs": [
+              {
+                "pair": 1,
+                "attempt_ids_black_white": [
+                  2,
+                  1
+                ]
+              },
+              {
+                "pair": 2,
+                "attempt_ids_black_white": [
+                  3,
+                  4
+                ]
+              },
+              {
+                "pair": 3,
+                "attempt_ids_black_white": [
+                  6,
+                  5
+                ]
+              },
+              {
+                "pair": 4,
+                "attempt_ids_black_white": [
+                  7,
+                  8
+                ]
+              }
+            ],
+            "wins": 3,
+            "draws": 3,
+            "losses": 2,
+            "faults": 0,
+            "excluded_attempts": 0,
+            "statistics": {
+              "bins": [
+                0,
+                0,
+                3,
+                1,
+                0
+              ],
+              "score": 0.5625,
+              "sample_sd": 0.125,
+              "lower_95": 0,
+              "upper_95": 1
+            },
+            "timing": {
+              "game_median_ns": 13481127916,
+              "game_p95_ns": 15768208750,
+              "game_max_ns": 15768208750,
+              "move_p95_ns": 182366541,
+              "move_p99_ns": 195469792,
+              "move_max_ns": 199134000,
+              "minimum_pre_increment_margin_ns": 895324660,
+              "peak_sampled_rss_kib": 15568,
+              "rss_sample_count": 227,
+              "games_missing_rss": 0,
+              "forced_exits": 0
+            }
+          },
+          "match_outer": {
+            "cpu_seconds": 92.71000000000001,
+            "wall_seconds": 113.09
+          },
+          "replay_outer": {
+            "cpu_seconds": 0.35,
+            "wall_seconds": 0.46
+          },
+          "first_color_counts_black_white": [
+            2,
+            2
+          ],
+          "endings": {
+            "Checkmate": 5,
+            "InsufficientMaterial": 1,
+            "ThreefoldRepetition": 2
+          },
+          "nonzero_process_exits": 0,
+          "moves": 1010,
+          "min_game_turns": 100,
+          "max_game_turns": 149,
+          "maximum_clock_share": 0.0678844891882549,
+          "mean_game_wall_seconds_by_pair": [
+            15.6390890835,
+            13.4789460415,
+            12.489618938,
+            14.7817036875
+          ],
+          "mean_game_cpu_seconds_by_pair": [
+            12.5277045,
+            11.1928695,
+            10.4084405,
+            12.211861
+          ],
+          "replay_passed": true,
+          "failed_audit_records": 0,
+          "engine_cpu_seconds": 90.898128
+        }
+      ],
+      "outer_match": {
+        "cpu_seconds": 164.59,
+        "wall_seconds": 113.51
+      },
+      "comparison": {
+        "cpu_increase_fraction": -0.050369259173782543,
+        "p99_increase_fraction": 0.00005654097398744007,
+        "throughput_gain_fraction": 0.8709364813672804
+      }
+    }
+  }
+}

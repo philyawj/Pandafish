@@ -72,7 +72,7 @@ func audit(root, legacy string) (map[string]any, error) {
 	}
 	counts := map[string]int{}
 	inventories, entries := 0, 0
-	err := filepath.WalkDir(filepath.Join(root, "tools/benchmark/research"), func(path string, d fs.DirEntry, err error) error {
+	checkInventory := func(path string, d fs.DirEntry, err error) error {
 		if err != nil {
 			return err
 		}
@@ -107,8 +107,16 @@ func audit(root, legacy string) (map[string]any, error) {
 			entries++
 		}
 		return nil
-	})
-	if err != nil {
+	}
+	if err := filepath.WalkDir(filepath.Join(root, "tools/benchmark/research"), checkInventory); err != nil {
+		return nil, err
+	}
+	validation := filepath.Join(root, "tools/research/validation")
+	if _, err := os.Stat(validation); err == nil {
+		if err := filepath.WalkDir(validation, checkInventory); err != nil {
+			return nil, err
+		}
+	} else if !errors.Is(err, os.ErrNotExist) {
 		return nil, err
 	}
 	// Also cover retired scripts outside inventory-bearing archives and every rewrite.
