@@ -1,8 +1,9 @@
 package main
 
 import (
-	"github.com/corentings/chess/v2"
 	"math/bits"
+
+	"github.com/corentings/chess/v2"
 )
 
 // All evaluation/search scores are centipawns. Mate exceeds any legal material
@@ -91,6 +92,7 @@ func staticScore(position *chess.Position, perspective chess.Color) int {
 			score += int(basePieceScores[phase][index][sq])
 		}
 	}
+	score += passedPawnScore(pieces[5], pieces[11], phase)
 	if perspective == chess.Black {
 		return -score
 	}
