@@ -154,8 +154,8 @@ combinations against the stage-entry engine using independent families if
 multiple behavior changes are combined. A documented unchanged baseline is a
 valid outcome.
 
-The [Stage 3 handoff](docs/STAGE_3.md) records the accepted entry binary,
-exact-work parity and the pending controlled measurements.
+The [Stage 3 handoff](docs/STAGE_3.md) records the completed profile, the
+H1 performance-gate failure and the accepted Stage 2 playing baseline.
 
 ### 4. Evaluation
 

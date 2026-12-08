@@ -1,14 +1,13 @@
 # Pandafish v2 Stage 3 handoff
 
-**Stage 3 gate unresolved.** Sustained macOS Spotlight and media-analysis
-workloads prevented the controlled entry profile and the H1 performance
-gate. The accepted playing baseline remains Stage 2. H1 has exact-work
-functional parity and awaits qualified timings. The Stage 3 allocations
-remain available to finish the gate before Stage 4 authorization.
+**Stage 3 gate passed with the Stage 2 playing baseline.** The controlled
+entry profile and H1 comparison completed after the owner paused Spotlight
+indexing. H1 preserved exact work and reduced warm search time by a median
+2.09%, below its preregistered 5% threshold. The owner review is pending.
 [Entry plan](../tools/research/validation/v2-stage-3/ENTRY_PLAN.md) ·
 [H1 preregistration](../tools/research/validation/v2-stage-3/H1_PLAN.md) ·
-[Controlled runbook](../tools/research/validation/v2-stage-3/RUNBOOK.md) ·
-[Host observations](../tools/research/validation/v2-stage-3/host-hold.txt)
+[Initial host observations](../tools/research/validation/v2-stage-3/host-hold.txt) ·
+[Controlled continuation](../tools/research/validation/v2-stage-3/resume-01/README.md)
 
 ## Source and binaries
 
@@ -32,8 +31,8 @@ accepted binaries. Local frozen exports and executables are in
 The original released v1.0 executable, the Stage 2 copy of that rebuild,
 and the Stage 3 tagged rebuild had the same digest. The restored review
 checkout also reproduced the Stage 2 playing binary byte for byte. The
-qualified runner retains the Stage 2 clock, recovery and replay behavior. The Stage 2 and
-H1 Linux ARM64 cross-build hashes are
+qualified runner retains the Stage 2 clock, recovery and replay behavior.
+The Stage 2 and H1 Linux ARM64 cross-build hashes are
 `f8934a2f8512b29d56cafdf415a0344e6f4d3bb0fe2cd03d483b1b6bf4d95ddb`
 and `929d24cb1f588dd97622a752d71eac1e2fe40c3ee5306cce8b7312283c551ea3`.
 [Stage 2 provenance](STAGE_2.md#build-identities-and-validation)
@@ -51,7 +50,7 @@ and carry no timing gate weight.
 
 | Rank | Opportunity | Benefit, risk and cost | Disposition |
 | --- | --- | --- | --- |
-| 1 | Restore repetition state from a saved frame | Every nonterminal main and q node with path history saves a normalized hash query, map lookup and two fingerprint evaluations. Strictly nested state has focused cancellation and irreversible-reset controls. Low code and validation cost. | H1 implemented. Exact parity passed. Controlled elapsed, allocation and RSS gate pending. |
+| 1 | Restore repetition state from a saved frame | Every nonterminal main and q node with path history saves a normalized hash query, map lookup and two fingerprint evaluations. Strictly nested state has focused cancellation and irreversible-reset controls. Low code and validation cost. | H1 rejected. Exact parity passed. Warm time saved 2.09%, below 5%. |
 | 2 | Low-cost quiet cutoff history after existing hints | Later nonchecking quiet-suffix moves supplied 46,911 of 3,384,939 main cutoffs (1.39%). Previously learned winners appeared in 2,371,296 of 21,985,092 suffix scouts (10.79%). The signal is diffuse against a prior failed cost result. | Deferred at opportunity review. No revised implementation rationale or strength screen. |
 | 3 | Guarded late quiet reductions | The narrow-parent, fifth-or-later index and nonchecking quiet-suffix guards reach 61,683 scouts. Their nonoverlapping spans account for 3,054,860 nodes (7.02%) before verification. Broader guards might increase coverage and raise selective risk. | Deferred at opportunity review. The broader predecessor had mixed strength results. |
 
@@ -62,12 +61,25 @@ missed its 15% elapsed gate. The signed warm trial saved 5.63% of nodes
 and missed its cost gate. The broader quiet-count scout trial reduced
 work substantially and scored 57% against its parent and 45% against
 Skill 3 in the historical screen. Those cohorts and guards differ from
-the Stage 3 opportunity study. A second exact-work hypothesis would
-require the planned baseline profile to locate a distinct hotspot.
+the Stage 3 opportunity study.
 [Pinned Pandamizu evidence](https://github.com/philyawj/Pandamizu/blob/1d1ca651fb2a4c66e22612f3e85ad9281a0d51fe/docs/EXPERIMENTS.md) ·
 [Positive history](../tools/benchmark/research/v0.22-quiet-history/README.md) ·
 [Signed history](../tools/benchmark/research/v0.22-history-malus/README.md) ·
 [Quiet scouts](../tools/benchmark/research/v0.23-quiet-scouts/README.md)
+
+The controlled 100 ms development workload completed 1,145 roots and
+193,164,020 nodes. Stop checks consumed 28.31% cumulative samples and
+move generation 24.44%. The main-search entry stop site itself accounts
+for 4.98% before restricting it to duplicate quiescence polls. Replacing
+the clock read already had a 6.69% timed-work saving and failed the original
+strength screen. The narrow duplicate-poll opportunity has insufficient
+headroom, and the broader clock and move-generation leads lack a materially
+new mechanism supported by this profile. The cold allocation profile mostly
+measures per-iteration table creation, while the warm workload retains its
+per-game table. Additional experimentation stopped after H1.
+[Controlled profiles](../tools/research/validation/v2-stage-3/resume-01/README.md#controlled-results) ·
+[Historical clock screen](../tools/benchmark/research/v0.22-clock-screen/README.md) ·
+[Historical target attacks](../tools/benchmark/research/v0.24-target-attacks/README.md)
 
 ## Correctness and qualification
 
@@ -75,9 +87,9 @@ H1 restores the pre-push count and fingerprint directly from the saved
 frame when recursion unwinds. The 36 cold signatures and all warm
 signatures match completed depth, move, score and nodes. The native UCI
 comparator matches seven depth probes with available PV fields, the ordinary
-transcript and legacy ponder behavior. The focused tests exercise repetition and mate precedence,
-irreversible children, cancellation, cache contexts and both legal and
-pinned en passant.
+transcript and legacy ponder behavior. The focused tests exercise repetition
+and mate precedence, irreversible children, cancellation, cache contexts and
+both legal and pinned en passant.
 [Cold parity](../tools/research/validation/v2-stage-3/h1/cold-parity.txt) ·
 [Warm parity](../tools/research/validation/v2-stage-3/h1/functional-warm-parity.json) ·
 [UCI parity](../tools/research/validation/v2-stage-3/h1/native-parity.json) ·
@@ -94,26 +106,34 @@ of `go test ./...`, and the complete rerun passed.
 [Passing entry race](../tools/research/validation/v2-stage-3/entry-root-race.txt) ·
 [Passing H1 race](../tools/research/validation/v2-stage-3/h1/root-race.txt)
 
-The repository evidence audit passed 70 inventories and 4,852 entries.
+The repository evidence audit passed 71 inventories and 4,913 entries.
 Its supplied inputs cover all tracked evidence and exclude the optional
 historical v0.19 release attachment.
-[Stage 3 evidence inventory](../tools/research/validation/v2-stage-3/inventory.json)
+[Entry inventory](../tools/research/validation/v2-stage-3/inventory.json) ·
+[Continuation inventory](../tools/research/validation/v2-stage-3/resume-01/inventory.json)
 
-H1's original source remains available for the frozen gate. The PR keeps
-the accepted Stage 2 engine and runner source. Performance qualification
-is pending. Competitive play and integrated comparison apply only if a
-behavior-changing candidate advances.
+H1 passed exact parity in all three alternating warm pairs. Its ratios
+were 0.979455, 0.978975 and 0.979102. The medians were 11.658 ms for the
+cold entry and 11.429 ms for H1 with the same allocation counts. Peak RSS
+was 0.33 MiB lower for H1 in these cold samples. The 5% warm gate failed,
+and the accepted engine and runner reproduce the Stage 2 binaries. No
+behavior-changing candidate advanced, so competitive scores, paired
+intervals and integrated comparisons are inapplicable. The H1 source and
+the complete failed gate remain available.
+[Warm report](../tools/research/validation/v2-stage-3/resume-01/h1/warm/warm-gate.json) ·
+[Performance gate](../tools/research/validation/v2-stage-3/resume-01/h1/exact-gate.json)
 
 ## Compute and opening ledger
 
-Measured receipts sum to 0.1005 aggregate CPU-hours and 0.0179 occupied
-benchmark host-hours across functional workloads. The Stage 3 debit is
-0.13 CPU-hours, 0.02 host-hours and 120 fixture starts, including an
-allowance for untimed setup, evidence processing and all five normal/race
-root invocations. No native competitive game started. Remaining Stage 3
-capacity is 11.87 CPU-hours, 5.98 host-hours and 1,080 starts.
+Measured receipts sum to 0.1728 aggregate CPU-hours and 0.0900 occupied
+benchmark host-hours. The Stage 3 debit is 0.21 CPU-hours, 0.10 host-hours
+and 120 fixture starts, including the entry allowances for untimed setup,
+evidence processing and all five normal/race root invocations. Competitive
+starts total zero. Unused Stage 3 capacity is 11.79 CPU-hours, 5.90 host-hours
+and 1,080 starts.
 [Go ledger tool](../tools/research/validation/v2-stage-3/ledger.go) ·
-[Measured receipts](../tools/research/validation/v2-stage-3/ledger.json)
+[Entry receipts](../tools/research/validation/v2-stage-3/ledger.json) ·
+[Continuation receipts](../tools/research/validation/v2-stage-3/resume-01/ledger.json)
 
 The 96 Stage 3 screening families and 128 confirmation families are unused.
 The existing integrated and optional transfer allocations are also unused.
@@ -125,16 +145,14 @@ ciphertext SHA-256
 The entire Stage 6 compute reserve is intact.
 [Opening allocation and commitment](STAGE_2.md#opening-allocations-and-final-commitment)
 
-## Remaining work at owner review
+## Stage 4 starting actions after separate authorization
 
-1. Complete Stage 3 on an AC-powered, quiet M2 window. Run the fixed-work
-   and timed entry profiles, then qualify or reject the immutable H1 trial
-   with the predeclared thresholds. Leave Stage 2 in place if H1 misses.
-2. Reassess the remaining exact-work or search candidates from that profile.
-   Keep the original three-hypothesis cap and Stage 3 ledger. The two
-   deferred search leads require new evidence before implementation.
-3. After the Stage 3 gate, merge and fresh Stage 4 authorization, start
-   from the accepted engine and diagnose one evaluation failure class.
-   Prefer one isolated tapered pawn or pawn-safe mobility term only after
-   measuring its activation, search cost and tactical boundaries. Keep the
-   Stage 4 confirmation cohort untouched until a candidate screens in.
+1. Start from the frozen engine above and diagnose one evaluation failure
+   class using development-only evidence. Search cost and conditional
+   selectivity remain important confounders in equal-time comparisons.
+2. Test one isolated tapered pawn or pawn-safe mobility term after measuring
+   activation, search cost, tactical boundaries and endgame behavior.
+   Retain adverse witnesses and preserve the Stage 4 confirmation cohort
+   until a candidate screens in.
+3. Carry forward the Stage 2 very-short-clock risk for Stage 5. Keep genuine
+   pondering on its separate lifecycle and safety qualification path.

@@ -7,13 +7,14 @@ PR #45 merged at `42a03a6da2531107ca3f3cde72e05b3e22733491`, which matches
 remote `main` and contains the accepted Stage 2 implementation and evidence.
 Native pure-Go rebuilds reproduce the accepted Stage 2 engine, qualified
 runner and original v1.0 final reference. The accepted engine and runner
-are still the Stage 2 binaries. H1 proves exact-work parity over 1,145 warm
-and 36 cold signatures, with independent rules and UCI checks passing.
-Sustained macOS background work blocks its timing gate and the controlled
-entry profile. The Stage 3 debit is 0.13 CPU-hours, 0.02 host-hours and 120
-fixture starts. All 96 screening and 128 confirmation families remain fresh.
-Complete the frozen measurements on a quiet, AC-powered M2 before a Stage 4
-authorization. The sealed Stage 6 schedule and compute reserve are intact.
+are still the Stage 2 binaries. H1 proved exact-work parity over 1,145 warm
+and 36 cold signatures, with independent rules and UCI checks passing. After
+the owner paused indexing, the controlled H1 trial saved 2.09% median warm
+elapsed and missed its frozen 5% gate. Stage 3 passed with the unchanged
+baseline. The total debit is 0.21 CPU-hours, 0.10 host-hours and 120 fixture
+starts. All 96 screening and 128 confirmation families remain fresh, and
+the sealed Stage 6 schedule and compute reserve are intact. Stage 4 requires
+owner review, merge and separate authorization.
 [Stage 3 handoff](STAGE_3.md) ·
 [Exact owner prompt](../PROMPTS.md#stage-3--search-and-go-native-performance)
 

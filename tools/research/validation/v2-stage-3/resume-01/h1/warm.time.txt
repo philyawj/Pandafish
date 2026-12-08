@@ -1,0 +1,121 @@
+start validated-source (1/10)
+finish validated-source passed 0.0s
+start warm-baseline-pair-1 (2/10)
+finish warm-baseline-pair-1 passed 19.9s
+start warm-candidate-pair-1 (3/10)
+finish warm-candidate-pair-1 passed 19.5s
+start node-gate-1 (4/10)
+finish node-gate-1 passed 0.1s
+start warm-candidate-pair-2 (5/10)
+finish warm-candidate-pair-2 passed 19.5s
+start warm-baseline-pair-2 (6/10)
+finish warm-baseline-pair-2 passed 20.0s
+start node-gate-2 (7/10)
+finish node-gate-2 passed 0.1s
+start warm-baseline-pair-3 (8/10)
+finish warm-baseline-pair-3 passed 20.0s
+start warm-candidate-pair-3 (9/10)
+finish warm-candidate-pair-3 passed 19.5s
+start warm-gate (10/10)
+finish warm-gate gate-failed 0.1s
+{
+  "plan_sha256": "93f2d2f024b6609d228a78ad783ffb3c78ebb3ffb5cbc0411cd0ef2f13af3aab",
+  "status": "gate-failed",
+  "steps": [
+    {
+      "brief": null,
+      "error": "",
+      "name": "validated-source",
+      "seconds": 0.008408208,
+      "status": "passed"
+    },
+    {
+      "brief": null,
+      "error": "",
+      "name": "warm-baseline-pair-1",
+      "seconds": 19.937138583,
+      "status": "passed"
+    },
+    {
+      "brief": null,
+      "error": "",
+      "name": "warm-candidate-pair-1",
+      "seconds": 19.529682417,
+      "status": "passed"
+    },
+    {
+      "brief": {
+        "/Users/philyawj/projects/Pandafish/tmp/v2-stage-3/resume-01/h1/warm/node-gate-1.json/issues": [],
+        "/Users/philyawj/projects/Pandafish/tmp/v2-stage-3/resume-01/h1/warm/node-gate-1.json/median_time_ratio": 0.9794554873379773,
+        "/Users/philyawj/projects/Pandafish/tmp/v2-stage-3/resume-01/h1/warm/node-gate-1.json/node_ratios": [
+          1
+        ]
+      },
+      "error": "",
+      "name": "node-gate-1",
+      "seconds": 0.053467917,
+      "status": "passed"
+    },
+    {
+      "brief": null,
+      "error": "",
+      "name": "warm-candidate-pair-2",
+      "seconds": 19.53864975,
+      "status": "passed"
+    },
+    {
+      "brief": null,
+      "error": "",
+      "name": "warm-baseline-pair-2",
+      "seconds": 19.952623167,
+      "status": "passed"
+    },
+    {
+      "brief": {
+        "/Users/philyawj/projects/Pandafish/tmp/v2-stage-3/resume-01/h1/warm/node-gate-2.json/issues": [],
+        "/Users/philyawj/projects/Pandafish/tmp/v2-stage-3/resume-01/h1/warm/node-gate-2.json/median_time_ratio": 0.9794554873379773,
+        "/Users/philyawj/projects/Pandafish/tmp/v2-stage-3/resume-01/h1/warm/node-gate-2.json/node_ratios": [
+          1,
+          1
+        ]
+      },
+      "error": "",
+      "name": "node-gate-2",
+      "seconds": 0.058878167,
+      "status": "passed"
+    },
+    {
+      "brief": null,
+      "error": "",
+      "name": "warm-baseline-pair-3",
+      "seconds": 19.963791167,
+      "status": "passed"
+    },
+    {
+      "brief": null,
+      "error": "",
+      "name": "warm-candidate-pair-3",
+      "seconds": 19.545245625,
+      "status": "passed"
+    },
+    {
+      "brief": {
+        "/Users/philyawj/projects/Pandafish/tmp/v2-stage-3/resume-01/h1/warm/warm-gate.json/issues": [],
+        "/Users/philyawj/projects/Pandafish/tmp/v2-stage-3/resume-01/h1/warm/warm-gate.json/median_time_ratio": 0.9791024434642069,
+        "/Users/philyawj/projects/Pandafish/tmp/v2-stage-3/resume-01/h1/warm/warm-gate.json/node_ratios": [
+          1,
+          1,
+          1
+        ]
+      },
+      "error": "gate /Users/philyawj/projects/Pandafish/tmp/v2-stage-3/resume-01/h1/warm/warm-gate.json/passed = false, expected true",
+      "name": "warm-gate",
+      "seconds": 0.067865833,
+      "status": "gate-failed"
+    }
+  ]
+}
+stopped at warm-gate: gate /Users/philyawj/projects/Pandafish/tmp/v2-stage-3/resume-01/h1/warm/warm-gate.json/passed = false, expected true
+real 118.97
+user 118.25
+sys 0.69

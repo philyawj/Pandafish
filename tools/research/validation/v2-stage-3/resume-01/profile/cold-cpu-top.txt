@@ -1,0 +1,43 @@
+File: entry.test
+Type: cpu
+Time: 2026-12-08 12:51:14 PST
+Duration: 8.53s, Total samples = 7.30s (85.55%)
+Showing nodes accounting for 5.63s, 77.12% of 7.30s total
+Dropped 92 nodes (cum <= 0.04s)
+Showing top 35 nodes out of 120
+      flat  flat%   sum%        cum   cum%
+     0.82s 11.23% 11.23%      0.82s 11.23%  runtime.kevent
+     0.66s  9.04% 20.27%      1.98s 27.12%  github.com/corentings/chess/v2.(*Position).searchMoves
+     0.43s  5.89% 26.16%      0.43s  5.89%  runtime.duffcopy
+     0.35s  4.79% 30.96%      0.47s  6.44%  github.com/philyawj/Pandafish.staticScore
+     0.33s  4.52% 35.48%      0.62s  8.49%  github.com/corentings/chess/v2.searchAttackedAfterOrdinary
+     0.17s  2.33% 37.81%      0.19s  2.60%  github.com/philyawj/Pandafish.newExchangeBoard
+     0.16s  2.19% 40.00%      0.16s  2.19%  github.com/corentings/chess/v2.bbForSquare (inline)
+     0.15s  2.05% 42.05%      0.15s  2.05%  runtime.madvise
+     0.14s  1.92% 43.97%      0.77s 10.55%  github.com/corentings/chess/v2.searchMoveTags
+     0.14s  1.92% 45.89%      0.14s  1.92%  github.com/philyawj/Pandafish.(*exchangeBoard).attackers
+     0.14s  1.92% 47.81%      0.14s  1.92%  internal/bytealg.IndexByteString
+     0.13s  1.78% 49.59%      0.13s  1.78%  github.com/corentings/chess/v2.Piece.Type (inline)
+     0.13s  1.78% 51.37%      0.13s  1.78%  github.com/corentings/chess/v2.diaAttack
+     0.13s  1.78% 53.15%         2s 27.40%  github.com/philyawj/Pandafish.(*searcher).searchMoves
+     0.12s  1.64% 54.79%      0.29s  3.97%  github.com/corentings/chess/v2.bbForPossibleMoves
+     0.12s  1.64% 56.44%      0.48s  6.58%  runtime.mapaccess1
+     0.11s  1.51% 57.95%      0.11s  1.51%  github.com/corentings/chess/v2.Piece.Color (inline)
+     0.11s  1.51% 59.45%      0.17s  2.33%  github.com/corentings/chess/v2.hvAttack
+     0.11s  1.51% 60.96%      0.11s  1.51%  github.com/corentings/chess/v2.pawnMoves
+     0.11s  1.51% 62.47%      0.14s  1.92%  github.com/philyawj/Pandafish.(*exchangeBoard).put
+     0.10s  1.37% 63.84%      0.24s  3.29%  internal/runtime/maps.(*Map).getWithKeySmall
+     0.10s  1.37% 65.21%      0.16s  2.19%  runtime.mapaccess1_fast64
+     0.09s  1.23% 66.44%      4.63s 63.42%  github.com/philyawj/Pandafish.(*searcher).quietContactAtPly
+     0.09s  1.23% 67.67%      0.10s  1.37%  runtime.mapassign_fast64
+     0.09s  1.23% 68.90%      0.09s  1.23%  slices.insertionSortCmpFunc[go.shape.struct { github.com/philyawj/Pandafish.index int; github.com/philyawj/Pandafish.priority int }] (inline)
+     0.08s  1.10% 70.00%      0.08s  1.10%  runtime.duffzero
+     0.07s  0.96% 70.96%      0.36s  4.93%  github.com/corentings/chess/v2.(*Position).updateHash
+     0.07s  0.96% 71.92%      0.17s  2.33%  runtime.(*spanSet).pop
+     0.06s  0.82% 72.74%      0.73s 10.00%  github.com/corentings/chess/v2.(*SearchPosition).Update
+     0.06s  0.82% 73.56%      0.08s  1.10%  github.com/corentings/chess/v2.pieceZobristIndex
+     0.06s  0.82% 74.38%      0.06s  0.82%  internal/runtime/maps.ctrlGroupMatchH2 (inline)
+     0.05s  0.68% 75.07%      0.06s  0.82%  github.com/corentings/chess/v2.(*Position).searchContactTargets
+     0.05s  0.68% 75.75%      0.05s  0.68%  github.com/philyawj/Pandafish.phaseWeight (inline)
+     0.05s  0.68% 76.44%      0.05s  0.68%  internal/abi.(*SwissMapType).IndirectKey (inline)
+     0.05s  0.68% 77.12%      0.05s  0.68%  internal/runtime/atomic.(*Uintptr).Load (inline)
