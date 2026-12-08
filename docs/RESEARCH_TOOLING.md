@@ -1,9 +1,11 @@
 # Repeatable research with bounded model involvement
 
-Pandafish v1.0 marks the stable milestone and development pause. These tools
-remain available for evidence verification and explicitly resumed research;
-historical examples do not start new work. The
-[checkpoint](RESEARCH_CHECKPOINT.md) records the preserved stopping point.
+Pandafish v1.0 is the stable reference. The
+[checkpoint](RESEARCH_CHECKPOINT.md) identifies the authorized v2 scope.
+Reuse the commands below as the questions warrant. The flowchart and
+native-control recipe document the historical v1 research profile.
+For v2 use the [stage workflow](RESEARCH_WORKFLOW.md) and
+[runner protocol](../tools/benchmark/README.md#v2-qualification-protocol).
 
 Start with the current branch's compact checkpoint and
 [research workflow](RESEARCH_WORKFLOW.md). Use the Go tools for deterministic
@@ -73,8 +75,8 @@ confirmation. Local research authorization does not authorize live play or publi
 | `choices` | Run equal-time native requests before reference queries; retain all records and a compact `brief.json` with adverse case IDs. |
 | `depth-review` | Diagnose all changed choices in completed native suites at observed depths using both pinned binaries; verify co-best alternatives separately. No timed actor query is repeated. |
 | `confirm-mates` | Query every saved new mate flag at a fixed larger budget, including the unrestricted root and both actors' complete move union. Preserve original gates and raw records. |
-| `benchmark` | Run the established concurrent three-opponent game screen. |
-| `games`, `inventory`, `audit` | Legally replay games, seal completed evidence and verify archived hashes. |
+| `benchmark` | Run native UCI games. The legacy mode supports the concurrent three-opponent screen. Stage 2 is to qualify the increment lane. |
+| `games`, `inventory`, `audit` | Replay games with the shared chess backend, seal evidence and verify hashes. Use independent replay for v2 match qualification. |
 | `map-docs` | Record explicit authorized historical-document edits in the legacy migration map without changing original hashes or raw evidence. |
 
 There is one runner, with small builders for validation, warm and native schedules.
@@ -168,6 +170,8 @@ no timing gate. Instrumented elapsed times are not performance evidence.
 
 ## Native controls and fresh data
 
+The following profile and thresholds describe historical v1 research.
+
 After correctness/cost pass, freeze a candidate executable and generate the
 existing schedule. Replace the example paths once; do not change the generated
 plan during a run:
@@ -209,7 +213,8 @@ while named matchup directories contain JSON/PGN evidence. Do not copy a second
 screen wrapper with guessed output paths. A report-path failure after complete
 play never authorizes rerunning games.
 
-A failed surrogate normally stops the candidate. Exact-value efficiency changes
+A failed surrogate ordinarily stopped advancement in this profile.
+Exact-value efficiency changes
 can reach a worse pre-existing horizon, as documented for v0.22. Before any
 exception, use `depth-review --baseline PATH --candidate PATH --input
 'ATTEMPT/*/native.json' --out NEWDIR` to compare every changed choice, including
@@ -246,6 +251,10 @@ diagnose the interruption and document any separately authorized recovery.
 Darwin/Linux timeout/cancellation kills the step's process group, including
 engines. Other platforms use direct-process cancellation and an exclusive-file
 lock; multi-process timeout cleanup/stale-lock recovery is not equivalent.
+
+The research workflow resume operates at step boundaries. Stage 2 adds match
+recovery at the pair boundary inside the benchmark runner. The match manifest,
+game-start ledger and game checkpoints are authoritative for that recovery.
 
 Do not poll raw files every few seconds. Let the runner finish deterministic
 stages, use bounded tool waits around 45 seconds and read compact state only at
