@@ -1,14 +1,20 @@
 # Research checkpoint
 
-## Stage 3 entry
+## Stage 3 owner review
 
 The owner authorized Stage 3 on `development/v2-stage-3`. GitHub reports
 PR #45 merged at `42a03a6da2531107ca3f3cde72e05b3e22733491`, which matches
 remote `main` and contains the accepted Stage 2 implementation and evidence.
 Native pure-Go rebuilds reproduce the accepted Stage 2 engine, qualified
-runner and original v1.0 final reference. The Stage 3 budgets are 12 CPU-hours,
-6 benchmark host-hours and 1,200 game starts.
-[Entry plan and identities](../tools/research/validation/v2-stage-3/ENTRY_PLAN.md) ·
+runner and original v1.0 final reference. The accepted engine and runner
+are still the Stage 2 binaries. H1 proves exact-work parity over 1,145 warm
+and 36 cold signatures, with independent rules and UCI checks passing.
+Sustained macOS background work blocks its timing gate and the controlled
+entry profile. The Stage 3 debit is 0.13 CPU-hours, 0.02 host-hours and 120
+fixture starts. All 96 screening and 128 confirmation families remain fresh.
+Complete the frozen measurements on a quiet, AC-powered M2 before a Stage 4
+authorization. The sealed Stage 6 schedule and compute reserve are intact.
+[Stage 3 handoff](STAGE_3.md) ·
 [Exact owner prompt](../PROMPTS.md#stage-3--search-and-go-native-performance)
 
 ## Stage 2 review handoff
@@ -20,7 +26,7 @@ runner have a separate source and evidence record. Stage 2 passed the
 controlled two-slot 5+0.05 and 10+0.1 profiles and the Stage 6 capacity
 gate. The stressed forecast is 2.70 host-hours for 384 games. The 80 ms +
 5 ms stress profile recorded genuine flags and remains outside the
-qualified clocks. Owner review is pending.
+qualified clocks. The owner merged Stage 2 in PR #45.
 [Stage 2 handoff and runbook](STAGE_2.md) ·
 [Cumulative M2 ledger](../tools/research/validation/v2-stage-2/m2-qualification/README.md) ·
 [Exact owner prompt](../PROMPTS.md#stage-2--correctness-go-tournament-runner-and-frozen-baseline)

@@ -1,0 +1,30 @@
+2026-12-08 UTC, Mac14,2, Apple M2, 8 cores, 16 GiB, macOS 26.6.2 (25G83).
+AC power held throughout the recorded observations. Low Power Mode was off.
+No thermal or performance warning was reported at sampled boundaries.
+
+UTC       mds_stores CPU / total CPU time     mediaanalysisd CPU / total CPU time
+20:29:08   98.5%  246:58.52                 below observed leaders
+20:29:56  126.3%  247:50.15                 below observed leaders
+20:30:39  102.7%  248:20.37                 below observed leaders
+20:31:00   97.6%  248:41.73                 below observed leaders
+20:31:56  134.8%  249:54.91                 below observed leaders
+20:32:31   96.1%  250:24.75                 below observed leaders
+20:33:26   90.4%  251:15.76                 116.2%  29:39.47
+20:34:23   76.9%  251:55.50                 100.1%  30:55.33
+20:35:40   77.7%  252:54.92                 100.3%  32:13.91
+20:37:04   80.0%  254:03.86                 102.3%  33:44.53
+20:38:19   78.8%  255:07.63                 108.7%  35:08.55
+20:39:36   69.5%  256:00.31                 248.6%  37:50.84
+20:40:01   74.3%  256:18.42                 232.0%  38:47.55
+20:40:46   67.7%  256:51.41                 228.1%  40:31.57
+20:42:44   68.6%  258:18.74                 220.3%  45:05.91
+20:43:32   95.6%  259:04.23                 below observed leaders
+20:44:40   98.4%  260:08.72                 below observed leaders
+
+The 20:43:32 check also found corespotlightd at 121.8% CPU.
+
+The original preflight at 20:27:49 preceded the rise in macOS maintenance.
+Spotlight was already competing by the first immediate pre-dispatch check.
+No controlled profile or match was dispatched. Available work was limited
+to functional checks and deterministic search counts. The host owner was
+notified when the sustained Spotlight load blocked the benchmark window.

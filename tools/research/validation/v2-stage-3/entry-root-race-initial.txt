@@ -1,0 +1,23 @@
+# github.com/philyawj/Pandafish/tmp/v2-stage-3/opportunity-overlay [github.com/philyawj/Pandafish/tmp/v2-stage-3/opportunity-overlay.test]
+tmp/v2-stage-3/opportunity-overlay/search.go:12:24: undefined: mateScore
+tmp/v2-stage-3/opportunity-overlay/search.go:23:32: undefined: moveRank
+tmp/v2-stage-3/opportunity-overlay/search.go:27:29: undefined: transpositionTable
+tmp/v2-stage-3/opportunity-overlay/search.go:28:29: undefined: killerTable
+tmp/v2-stage-3/opportunity-overlay/search.go:66:10: undefined: searchedEvaluation
+tmp/v2-stage-3/opportunity-overlay/search.go:68:12: worker.pushPosition undefined (type *searcher has no field or method pushPosition)
+tmp/v2-stage-3/opportunity-overlay/search.go:69:10: worker.popPosition undefined (type *searcher has no field or method popPosition)
+tmp/v2-stage-3/opportunity-overlay/search.go:72:15: worker.popPosition undefined (type *searcher has no field or method popPosition)
+tmp/v2-stage-3/opportunity-overlay/search.go:77:12: undefined: scoreFromTable
+tmp/v2-stage-3/opportunity-overlay/search.go:78:21: undefined: exactBound
+tmp/v2-stage-3/opportunity-overlay/search.go:78:21: too many errors
+ok  	github.com/philyawj/Pandafish	41.413s
+?   	github.com/philyawj/Pandafish/internal/rulesoracle	[no test files]
+ok  	github.com/philyawj/Pandafish/internal/telemetry	1.736s
+FAIL	github.com/philyawj/Pandafish/tmp/v2-stage-3/opportunity-overlay [build failed]
+ok  	github.com/philyawj/Pandafish/tools/benchmark	14.348s
+ok  	github.com/philyawj/Pandafish/tools/lichess	11.670s
+ok  	github.com/philyawj/Pandafish/tools/research	22.896s
+FAIL
+real 47.46
+user 77.72
+sys 5.02
