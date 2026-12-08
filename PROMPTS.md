@@ -285,3 +285,220 @@ Do not merge the pull request.
 Do not begin Stage 2.
 
 Stop at the Stage 1 owner review gate.
+
+## Stage 2 — Correctness, Go Tournament Runner and Frozen Baseline
+
+Starting main commit: `b4cd8fd5fe733df5491446079623c015e08a9f10`.
+
+Begin Stage 2 of the Pandafish v2.0 development project: Correctness, Go Tournament Runner and Frozen Baseline.
+
+This is a fresh Codex context using GPT-6.2-Sol at High reasoning effort.
+
+I explicitly authorize Stage 2 implementation, local testing, bounded computational experiments, documentation updates, commits, pushing the dedicated branch and opening the Stage 2 pull request.
+
+## 1. Establish context and scope
+
+Verify that Stage 1 PR #44 has been merged and that the current main branch contains its approved documentation.
+
+Read AGENTS.md, PANDAFISH_V2_ROADMAP.md, PROMPTS.md, docs/RESEARCH_CHECKPOINT.md, docs/REPOSITORY_AUDIT_V2.md and the relevant linked research, engine, benchmark and release documentation.
+
+Treat the approved roadmap and Stage 2 handoff as authoritative. Do not assume access to previous conversational context.
+
+Create development/v2-stage-2 from the verified merged main baseline. Record the exact starting commit and this prompt in the existing prompt ledger.
+
+Stage 2 is exclusively concerned with establishing trustworthy correctness, measurement, search-lifecycle and experimental infrastructure before competitive strength development begins.
+
+## 2. Preserve Pandafish's identity
+
+Maintain the strict Go-only requirements established in AGENTS.md.
+
+All first-party engine, tooling, testing, benchmarking and research source must remain Go. Production builds must use CGO_ENABLED=0.
+
+Preserve and improve the existing custom Go tournament runner and research infrastructure. Do not replace them with fastchess or another external framework.
+
+Pinned external executables may be used for independent development validation as permitted by the approved roadmap.
+
+Reuse existing Go tooling wherever practical. Delegate deterministic execution, calculations, measurements, statistics and evidence processing to Go. Reserve model reasoning for engineering decisions, diagnosis and interpretation.
+
+Avoid unnecessary rewrites, duplicate infrastructure and speculative complexity.
+
+## 3. Freeze and verify the v1.0 baseline
+
+Follow the approved baseline protocol.
+
+Verify the published Pandafish v1.0 artifact, checksums, release source identity and native M2 rebuild.
+
+Preserve the original v1.0 reference independently of any subsequent corrections.
+
+Establish reproducible build commands and fixed-depth search signatures, including applicable move, score, depth, node and principal-variation evidence.
+
+Verify ordinary UCI behavior and search decisions before making behavior-affecting changes.
+
+Document any differences between the published binary and native rebuild rather than assuming equivalence.
+
+Run applicable tests and validation in both the root Go module and the nested chess module.
+
+## 4. Establish correctness foundations
+
+Follow the Stage 1 audit's prioritized correctness findings.
+
+Validate move legality, perft, repetition, position and hash consistency, draw and terminal-state handling, search cancellation and time management using independent evidence.
+
+The engine and tournament runner share chess-library infrastructure. Agreement between them alone is insufficient independent validation.
+
+Use a pinned independent rules and replay oracle where appropriate.
+
+Reproduce suspected defects before implementing fixes. Keep confirmed corrections narrowly scoped and distinguish them from speculative strength improvements.
+
+Preserve existing supported behavior unless a correction is explicitly justified and tested.
+
+Add focused regression coverage for corrected behavior.
+
+## 5. Improve the existing Go tournament runner
+
+Implement the Stage 2 runner requirements in the dependency order established by the roadmap and research checkpoint.
+
+Prioritize:
+
+- UCI transport reliability and process lifecycle management.
+- True increment-based game clocks and precise monotonic time accounting.
+- Correct timeout, flag, illegal-move and crash handling.
+- Independent legality and outcome replay.
+- Reproducible paired-opening schedules with reversed colors.
+- Durable run manifests and game-start accounting.
+- Interrupted tournament recovery and complete-pair preservation.
+- Valid pair-aware statistical reporting.
+- Reproducible evidence and resource accounting.
+
+Preserve compatibility with existing fixed-movetime workflows, historical evidence readers and supported Go tooling.
+
+Validate runner behavior using controlled Go UCI peers, deterministic fixtures, independent replay and bounded integration tests.
+
+Verify that interrupted runs can resume without losing valid completed evidence, replacing genuine engine failures, duplicating completed pairs or resetting computational budgets.
+
+Validate the approved statistical methodology against hand-checkable examples, published reference results and bounded Go simulations.
+
+Do not introduce a complex statistical framework when a simpler validated implementation meets the approved requirements.
+
+## 6. Establish pondering foundations
+
+Implement the search-session ownership and time-management foundations specified for Stage 2.
+
+Isolate search lifecycle, cancellation, clock ownership and worker state sufficiently to support genuine UCI pondering in Stage 5.
+
+Preserve ordinary search behavior and the existing legacy pondering behavior through deterministic UCI transcript and fixed-depth parity tests.
+
+Verify concurrency safety, responsive cancellation, correct bestmove behavior and clean worker shutdown.
+
+Do not implement the final work-preserving ponderhit transition, new Ponder option or predicted opponent reply output during this stage.
+
+Genuine default-disabled pondering remains a mandatory Stage 5 feature and independent release qualification requirement.
+
+## 7. Qualify the experimental environment
+
+Follow the approved benchmark protocol and opening-family independence requirements.
+
+Select and pin an appropriately licensed opening source. Verify provenance, ancestry, transposition handling, historical exclusions and sufficient independent family capacity.
+
+Establish the development, confirmation and final qualification opening allocations.
+
+Reserve and seal the 192-family final qualification schedule without playing, inspecting outcomes from or tuning against the final holdout.
+
+Run bounded development-only identity pilots to establish:
+
+- Clock accuracy and reliability.
+- Independent replay correctness.
+- Practical M2 benchmark throughput.
+- Appropriate game concurrency.
+- CPU and host wall-time consumption.
+- Search latency and clock tails.
+- Memory usage.
+- Paired score variance and statistical limitations.
+- Feasibility of the protected Stage 6 qualification campaign.
+
+Begin with the approved single-slot configuration. Investigate a second slot only when justified by measured throughput and resource constraints.
+
+Qualify the proposed 5+0.05 screening and 10+0.1 confirmation profiles. Perform separately scoped practical-clock safety checks where required by the roadmap.
+
+Do not silently weaken statistical gates, opening independence or qualification requirements to accommodate measured throughput.
+
+If adequate campaign capacity cannot be established within the approved constraints, document the measurements, blocker and recommended options for owner review.
+
+## 8. Computational budgets and autonomous execution
+
+The authorized Stage 2 ceilings are:
+
+- 6 aggregate local CPU-hours.
+- 4 benchmark host wall-hours.
+- 512 total engine game starts.
+
+These are maximums, not consumption targets.
+
+Do not borrow resources from Stage 3 or subsequent stages. Protect the entire Stage 6 qualification reserve.
+
+Account for aborted games, failed attempts, recovery runs and substantial computational validation workloads according to the roadmap.
+
+Estimate resource requirements before launching jobs. Enforce bounded execution and preserve sufficient capacity for required verification and handoff.
+
+Operate autonomously within the approved scope and budgets. Do not request approval for routine engineering decisions, focused tests or recoverable experimental failures.
+
+Do not terminate unrelated processes or change live bot configurations. If background workloads compromise controlled measurements, report the limitation and defer affected measurements rather than presenting contaminated evidence as qualified.
+
+Persist incremental progress and computational accounting so a context interruption or usage-limit interruption does not require repeating completed work.
+
+## 9. Stage boundaries
+
+Do not begin competitive strength development.
+
+Do not implement speculative search or evaluation improvements, including quiet history, late-move reductions, pawn structure, mobility or other Stage 3 and Stage 4 candidates.
+
+Necessary correctness fixes and approved lifecycle refactoring are permitted, but must be independently justified and validated.
+
+Do not:
+
+- Rewrite the engine or chess backend wholesale.
+- Replace the custom Go tournament runner.
+- Implement genuine pondering beyond the authorized lifecycle foundations.
+- Consume the final qualification holdout.
+- Start live Lichess games.
+- Access or modify production Raspberry Pi systems.
+- Publish a release.
+- Proceed to Stage 3.
+
+## 10. Qualification and deliverables
+
+Complete the Stage 2 gate defined by the approved roadmap.
+
+Run applicable normal, race and vet checks in both Go modules, pure-Go build checks, independent correctness validation, runner validation and evidence audits.
+
+Freeze the accepted Stage 2 playing baseline, validated tools, opening commitments, benchmark profiles and reproducible runbook.
+
+Update AGENTS.md and supporting documentation only where necessary to reflect the completed implementation and validated procedures.
+
+Preserve historical evidence, documentation mappings, provenance and existing repository writing conventions.
+
+Prepare a compact, durable Stage 3 handoff covering:
+
+- Exact baseline source and binary identities.
+- Implemented correctness fixes and their playing-behavior implications.
+- Tournament runner improvements.
+- Independent validation results.
+- Statistical methodology and validation.
+- Benchmark commands and qualified host profiles.
+- Opening allocations and final holdout commitment.
+- Pondering lifecycle foundations.
+- Actual CPU-hours, host wall-hours and game starts consumed.
+- Remaining limitations and unresolved risks.
+- Prioritized Stage 3 starting actions.
+
+Commit the authorized changes, push development/v2-stage-2 and open one focused pull request against main.
+
+Provide a concise completion report with the PR link, verification results, measured resource consumption, implementation summary and explicit Stage 2 gate status.
+
+If any required gate remains unresolved, report the stage as blocked or incomplete rather than weakening the gate or claiming success.
+
+Do not merge the pull request.
+
+Do not begin Stage 3.
+
+Stop at the Stage 2 owner review gate.  Other chess workloads may be running on the Mac. Continue implementation and functional testing autonomously. Notify me when exclusive access to the machine is necessary for controlled benchmarking and performance qualification. Do not terminate unrelated processes yourself.

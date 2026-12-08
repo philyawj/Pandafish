@@ -130,7 +130,7 @@ func TestResearchWarmWorkload(t *testing.T) {
 				history = repetitionHistory(reconstructed)
 			} else {
 				for _, q := range positions[max(0, ply-p.HalfMoveClock()):ply] {
-					history = append(history, q.ZobristHash())
+					history = append(history, q.RepetitionHash())
 				}
 			}
 			parseMS := float64(time.Since(parseStart)) / float64(time.Millisecond)
@@ -138,7 +138,7 @@ func TestResearchWarmWorkload(t *testing.T) {
 				t.Fatal("reconstruction mismatch", gi, ply)
 			}
 			for j, k := range history {
-				if k != positions[ply-len(history)+j].ZobristHash() {
+				if k != positions[ply-len(history)+j].RepetitionHash() {
 					t.Fatal("history mismatch", gi, ply)
 				}
 			}

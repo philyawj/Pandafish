@@ -59,6 +59,12 @@ func TestMain(m *testing.M) {
 					fmt.Println("bestmove e1e8")
 				case "missing":
 					fmt.Println("bestmove")
+				case "truncated":
+					fmt.Print("bestmove e2e4")
+					os.Stdout.Close()
+					os.Exit(0)
+				case "trailing":
+					fmt.Println("bestmove e2e4 invalid")
 				case "mate":
 					fmt.Println("bestmove", []string{"f2f3", "e7e5", "g2g4", "d8h4"}[len(history)])
 				case "repeat":
@@ -81,6 +87,7 @@ func TestMain(m *testing.M) {
 func helperPath(t *testing.T, mode string) string {
 	t.Helper()
 	t.Setenv("PANDA_BENCH_TEST_ENGINE", mode)
+	t.Setenv("GORACE", strings.TrimSpace(os.Getenv("GORACE")+" atexit_sleep_ms=0"))
 	path, err := os.Executable()
 	if err != nil {
 		t.Fatal(err)

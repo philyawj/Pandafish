@@ -2,7 +2,6 @@ package main
 
 import (
 	"bufio"
-	"context"
 	"fmt"
 	"io"
 	"os"
@@ -36,14 +35,6 @@ type inputLine struct {
 	eof  bool
 }
 
-type activeSearch struct {
-	cancel   context.CancelFunc
-	results  chan searchResult
-	result   searchResult
-	finished bool
-	limits   goLimits
-}
-
 func run(in io.Reader, out io.Writer) error { return runEngine(in, out, nil) }
 
 func runEngine(in io.Reader, out io.Writer, trace *telemetry.Recorder) (err error) {
@@ -63,9 +54,13 @@ func runEngine(in io.Reader, out io.Writer, trace *telemetry.Recorder) (err erro
 	go func() {
 		scanner := bufio.NewScanner(in)
 		for scanner.Scan() {
+			line := scanner.Text()
 			select {
-			case lines <- inputLine{text: scanner.Text()}:
+			case lines <- inputLine{text: line}:
 			case <-done:
+				return
+			}
+			if fields := strings.Fields(line); len(fields) != 0 && fields[0] == "quit" {
 				return
 			}
 		}
@@ -76,42 +71,26 @@ func runEngine(in io.Reader, out io.Writer, trace *telemetry.Recorder) (err erro
 	}()
 	game := chess.NewGame()
 	table := newTable()
-	var active *activeSearch
+	var active *searchSession
 	finish := func(emit bool, reason string) {
 		if active == nil {
 			return
 		}
-		active.cancel()
-		if !active.finished {
-			active.result = <-active.results
-		}
+		result := active.stop()
 		if emit {
 			if reason != "" {
-				active.result.metrics.Reason = reason
+				result.metrics.Reason = reason
 			}
-			reportSearch(out, active.result)
-			fmt.Fprintln(out, "bestmove", active.result.move)
+			reportSearch(out, result)
+			fmt.Fprintln(out, "bestmove", result.move)
 		}
 		active = nil
 	}
 	defer func() { finish(false, "") }()
-	start := func(limits goLimits) {
-		ctx, cancel := context.WithCancel(context.Background())
-		results := make(chan searchResult, 1)
-		budget, _ := limits.budget(game.Position().Turn()) // Validated before start.
-		active = &activeSearch{cancel: cancel, results: results, limits: limits}
-		position, started := game.Position(), time.Now()
-		history := repetitionHistory(game)
-		go func() { results <- iterativeSearchWithHistory(ctx, position, limits, budget, started, table, history) }()
-	}
 	for {
-		var results <-chan searchResult
-		if active != nil && !active.finished {
-			results = active.results
-		}
 		select {
-		case result := <-results:
-			active.result, active.finished = result, true
+		case result := <-active.pending():
+			active.complete(result)
 			if !active.limits.infinite && !active.limits.ponder {
 				finish(true, "")
 			}
@@ -143,15 +122,16 @@ func runEngine(in io.Reader, out io.Writer, trace *telemetry.Recorder) (err erro
 				game = next
 			case "go":
 				limits, err := parseGo(args[1:])
+				var budget timeBudget
 				if err == nil {
-					_, err = limits.budget(game.Position().Turn())
+					budget, err = limits.budget(game.Position().Turn())
 				}
 				if err != nil {
 					fmt.Fprintln(out, "info string invalid go:", err)
 					continue
 				}
 				finish(false, "")
-				start(limits)
+				active = startSearchSession(game, limits, budget, time.Now(), table)
 			case "stop":
 				finish(true, "stop")
 			case "ponderhit":
@@ -159,10 +139,10 @@ func runEngine(in io.Reader, out io.Writer, trace *telemetry.Recorder) (err erro
 					limits := active.limits
 					limits.ponder = false
 					finish(false, "")
-					if _, err := limits.budget(game.Position().Turn()); err != nil {
+					if budget, err := limits.budget(game.Position().Turn()); err != nil {
 						fmt.Fprintln(out, "info string invalid go:", err)
 					} else {
-						start(limits)
+						active = startSearchSession(game, limits, budget, time.Now(), table)
 					}
 				}
 			case "quit":
