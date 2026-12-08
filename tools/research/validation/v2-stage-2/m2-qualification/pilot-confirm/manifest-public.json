@@ -1,0 +1,124 @@
+{
+  "actors": [
+    {
+      "label": "candidate",
+      "uci_name": "",
+      "sha256": "252cd83070f73f4f18481a85f05f33c35295735080795d46309c74fd0a3abee3",
+      "options": null,
+      "source_revision": "ffc5a15bbb8f492d94a19d64c29542397d2cec81"
+    },
+    {
+      "label": "reference",
+      "uci_name": "",
+      "sha256": "252cd83070f73f4f18481a85f05f33c35295735080795d46309c74fd0a3abee3",
+      "options": null,
+      "source_revision": "ffc5a15bbb8f492d94a19d64c29542397d2cec81"
+    }
+  ],
+  "clock": {
+    "base_ms": 10000,
+    "increment_ms": 100,
+    "watchdog_plies": 600,
+    "rss_sample_ms": 500
+  },
+  "created_utc": "2026-12-08T15:59:53.323546Z",
+  "executables": [
+    "candidate/pandafish-stage2",
+    "reference/pandafish-stage2"
+  ],
+  "go_version": "go1.25.0",
+  "limits": {
+    "starts": 16,
+    "wall_ns": 1620000000000,
+    "cpu_ns": 4860000000000,
+    "game_watchdog_ns": 95000000000
+  },
+  "machine": "Apple M2 macOS 26.6.2 AC, single slot, idle preflight",
+  "openings_sha256": "cd9a3b9387117c2ca0ba41c200176e0ebc9a1eb51596010d3fa826539f47ddf9",
+  "platform": "darwin/arm64",
+  "runner_sha256": "8930643e9f8b2fc6db352784b35db48ddca068062c6360ab1fb8df513f2b285a",
+  "schedule": [
+    {
+      "id": 1,
+      "opening": [
+        "d2d4",
+        "b7b6",
+        "c1f4",
+        "a7a6"
+      ],
+      "candidate_white_first": true
+    },
+    {
+      "id": 2,
+      "opening": [
+        "c2c4",
+        "b8c6",
+        "d1a4",
+        "g7g6"
+      ],
+      "candidate_white_first": false
+    },
+    {
+      "id": 3,
+      "opening": [
+        "e2e4",
+        "e7e5",
+        "c2c4",
+        "b7b5"
+      ],
+      "candidate_white_first": true
+    },
+    {
+      "id": 4,
+      "opening": [
+        "c2c4",
+        "e7e5",
+        "b2b3",
+        "h7h6"
+      ],
+      "candidate_white_first": false
+    },
+    {
+      "id": 5,
+      "opening": [
+        "e2e4",
+        "f7f5",
+        "e4e5",
+        "d7d6"
+      ],
+      "candidate_white_first": true
+    },
+    {
+      "id": 6,
+      "opening": [
+        "c2c4",
+        "f7f5",
+        "d1a4",
+        "h7h6"
+      ],
+      "candidate_white_first": false
+    },
+    {
+      "id": 7,
+      "opening": [
+        "d2d4",
+        "g8f6",
+        "g2g3",
+        "e7e5"
+      ],
+      "candidate_white_first": true
+    },
+    {
+      "id": 8,
+      "opening": [
+        "c2c4",
+        "h7h6",
+        "b2b4",
+        "e7e6"
+      ],
+      "candidate_white_first": false
+    }
+  ],
+  "schedule_seed": 2026120710,
+  "schema": 1
+}

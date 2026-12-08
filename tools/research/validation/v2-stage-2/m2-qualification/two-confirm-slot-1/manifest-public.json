@@ -1,0 +1,84 @@
+{
+  "actors": [
+    {
+      "label": "candidate",
+      "uci_name": "",
+      "sha256": "252cd83070f73f4f18481a85f05f33c35295735080795d46309c74fd0a3abee3",
+      "options": null,
+      "source_revision": "ffc5a15bbb8f492d94a19d64c29542397d2cec81"
+    },
+    {
+      "label": "reference",
+      "uci_name": "",
+      "sha256": "252cd83070f73f4f18481a85f05f33c35295735080795d46309c74fd0a3abee3",
+      "options": null,
+      "source_revision": "ffc5a15bbb8f492d94a19d64c29542397d2cec81"
+    }
+  ],
+  "clock": {
+    "base_ms": 10000,
+    "increment_ms": 100,
+    "watchdog_plies": 600,
+    "rss_sample_ms": 500
+  },
+  "created_utc": "2026-12-08T16:35:20.048936Z",
+  "executables": [
+    "candidate/pandafish-stage2",
+    "reference/pandafish-stage2"
+  ],
+  "go_version": "go1.25.0",
+  "limits": {
+    "starts": 8,
+    "wall_ns": 828000000000,
+    "cpu_ns": 2484000000000,
+    "game_watchdog_ns": 95000000000
+  },
+  "machine": "Apple M2 macOS 26.6.2 AC, two slots, slot 1 of 2",
+  "openings_sha256": "a626bf2c499c3c64cbba0b9a9906635dd9529fa0784d4ed318fa49aa65d58122",
+  "platform": "darwin/arm64",
+  "runner_sha256": "8930643e9f8b2fc6db352784b35db48ddca068062c6360ab1fb8df513f2b285a",
+  "schedule": [
+    {
+      "id": 1,
+      "opening": [
+        "e2e4",
+        "f7f5",
+        "e4e5",
+        "d7d6"
+      ],
+      "candidate_white_first": true
+    },
+    {
+      "id": 2,
+      "opening": [
+        "c2c4",
+        "f7f5",
+        "d1a4",
+        "h7h6"
+      ],
+      "candidate_white_first": false
+    },
+    {
+      "id": 3,
+      "opening": [
+        "c2c4",
+        "b8c6",
+        "d1a4",
+        "g7g6"
+      ],
+      "candidate_white_first": true
+    },
+    {
+      "id": 4,
+      "opening": [
+        "d2d4",
+        "b7b6",
+        "c1f4",
+        "a7a6"
+      ],
+      "candidate_white_first": false
+    }
+  ],
+  "schedule_seed": 2026120810,
+  "schema": 1
+}

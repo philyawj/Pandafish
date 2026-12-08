@@ -1,10 +1,11 @@
 # Pandafish v2 Stage 2 handoff
 
-**Gate status: incomplete pending controlled M2 qualification.** The MacBook
-Air Apple M2 host was on AC power with concurrent Pandamizu and Fishtest work
-during the host check. Native functional tests and source audits may run in
-that environment. Competitive clock, throughput and RSS qualification require
-an exclusive window.
+**Stage 2 qualification passed. Owner review is pending.** The AC-powered
+M2 qualified 5+0.05 in one and two slots, and 10+0.1 in two slots. The
+conservative two-slot forecast for Stage 6 is 2.70 host-hours including
+10% per-game headroom, leaving 1.80 host-hours for recovery. The separate
+80 ms + 5 ms fixture flagged and remains outside the qualified profiles.
+[M2 qualification evidence](../tools/research/validation/v2-stage-2/m2-qualification/README.md)
 
 The Stage 2 branch is `development/v2-stage-2`, rooted at
 `b4cd8fd5fe733df5491446079623c015e08a9f10` (merged PR #44).
@@ -30,11 +31,26 @@ It matches the downloaded release archive's executable, and the tagged
 source and licenses verified against its build manifest.
 [Published v1.0 assets](https://github.com/philyawj/Pandafish/releases/tag/v1.0)
 
-From the Stage 2 branch checkout, keep its executable separate.
+Build the original match executable and runner from their frozen source
+commit into their own paths. Preserve that source export and the matching
+binaries for interrupted-run recovery.
 
 ```sh
-CGO_ENABLED=0 go build -trimpath -buildvcs=false -o tmp/v2-stage-2/pandafish-stage2 .
-CGO_ENABLED=0 go build -trimpath -buildvcs=false -o tmp/v2-stage-2/pandafish-benchmark ./tools/benchmark
+stage2_local="$PWD/tmp/v2-stage-2"
+stage2_source_revision=ffc5a15bbb8f492d94a19d64c29542397d2cec81
+mkdir -p "$stage2_local/match-source"
+git archive "$stage2_source_revision" | tar -x -C "$stage2_local/match-source"
+CGO_ENABLED=0 go -C "$stage2_local/match-source" build -trimpath -buildvcs=false \
+  -o "$stage2_local/pandafish-stage2" .
+CGO_ENABLED=0 go -C "$stage2_local/match-source" build -trimpath -buildvcs=false \
+  -o "$stage2_local/pandafish-benchmark" ./tools/benchmark
+```
+
+Build and check the PGN-corrected source separately from the Stage 2 branch checkout.
+
+```sh
+CGO_ENABLED=0 go build -trimpath -buildvcs=false -o tmp/v2-stage-2/pandafish-stage2-pgn-fix .
+CGO_ENABLED=0 go build -trimpath -buildvcs=false -o tmp/v2-stage-2/pandafish-benchmark-replay ./tools/benchmark
 CGO_ENABLED=0 go build -trimpath -buildvcs=false -o tmp/v2-stage-2/research ./tools/research
 go test ./...
 go test -race ./...
@@ -52,13 +68,21 @@ darwin/arm64 engine SHA-256 is
 `252cd83070f73f4f18481a85f05f33c35295735080795d46309c74fd0a3abee3`.
 The incremental runner SHA-256 is
 `8930643e9f8b2fc6db352784b35db48ddca068062c6360ab1fb8df513f2b285a`.
-The implementation is the proposed playing baseline for controlled identity
-calibration. Acceptance for competitive experiments depends on that gate.
+These frozen binaries performed the identity and practical-clock games.
+Commit `290f30325e5342c2a742e62107dd6c545f92dd01` corrects how the
+PGN lexer reads drawn movetext in the replay path. The corrected runner
+SHA-256 is `4b873764d1536963031fc17094fb2afd57c044aacf455d1f1a56e8e1556b4853`.
+Use it to independently audit the original games. The updated native
+engine SHA-256 is `1ec9c9d3d648f80d57e150ab11abdd51843091e89588c052e1e85099c0422725`.
+It matched the original Stage 2 playing binary in all fixed-depth and
+wire parity fixtures and is the Stage 2 code freeze proposed for owner
+acceptance. Use the corrected-source hash for a subsequent stage after
+authorization. Retain the pilot binary for reproducible match evidence.
 Both modules passed normal tests, native race checks and vet. Pure-Go native
 and Linux ARM64 engine builds passed, as did a Windows ARM64 cross-build of
 the runner. The rules vectors, fixed-depth parity, recovery fixtures and
 independent native functional replays passed. The repository evidence audit
-verified 68 inventories and 4,541 entries. Its historical v0.19 release
+verified 69 inventories and 4,802 entries. Its historical v0.19 release
 attachment was outside this verification.
 
 Set `PANDAFISH_STOCKFISH` to the pinned Stockfish 19 executable and
@@ -90,8 +114,8 @@ The reference and candidate trade colors from each identical history.
 
 Set the candidate and reference paths to the same Stage 2 executable for
 identity calibration. Set `stage2_source_revision` to its exact Git commit.
-On a clean awake M2 on AC, start with these single-slot runs using the
-calibration cohorts.
+The commands below describe the first two single-slot pilots. Use new
+directories for separately authorized repetitions.
 
 ```sh
 runner=tmp/v2-stage-2/pandafish-benchmark
@@ -127,7 +151,7 @@ Audit the compact game record, PGN, monotonic deltas and retained pairs
 through the pinned oracle.
 
 ```sh
-"$runner" increment-audit -dir tmp/v2-stage-2/pilot-confirm \
+tmp/v2-stage-2/pandafish-benchmark-replay increment-audit -dir tmp/v2-stage-2/pilot-confirm \
   -stockfish /opt/homebrew/bin/stockfish \
   -stockfish-sha256 dc2f18c34ae962dff591b66147d220ec06e61d756b93d8a4f5e04fd8e55c251f \
   -wall 2m
@@ -149,16 +173,28 @@ margins throughout, review the slowest move and minimum margins with the
 host workload snapshot, and record the measured RSS and sample coverage.
 A conservative final forecast must fit within 4.5 hours with recovery
 margin, targeting at most 3.75 occupied hours for the full scheduled sample
-(35.16 seconds per game including overhead). Count both tails and
-uncertainty from the small identity samples. A second slot needs measured
-justification and separate identity/replay/clock qualification. The
-implemented increment dispatcher is single-slot, so multi-slot calibration
-remains pending if single-slot throughput fails. Run 3+2 and low-clock
-safety separately. One native reversed-color mate fixture passed at 1+0.05
-and one passed at 3+2 under other host workloads. Each exercised a single
-turn per game. A 3+2 attempt with a 5-second watchdog stopped before a
-reply and remains charged. Practical-clock safety and throughput remain
-unqualified.
+(35.16 seconds per game including overhead). The initial one-slot 10+0.1
+timing included sustained macOS maintenance. Its diagnostic forecast of
+4.56 hours under the 10% sensitivity justified testing two slots. When
+the host settled, the two slots completed and independently replayed all
+16 games at each profile without faults or clock expiry. Sampled RSS
+peaked at 16.7 MiB per engine and the minimum margin was 951 ms at 10+0.1.
+
+The validated calibration topology partitions development-only pair IDs
+into two disjoint, color-balanced shards. It runs one native Go runner per
+slot, preserves both manifest and resume chains, and accounts for host
+wall from the start of dispatch until the last runner exits. The checked-in
+calibration dispatcher supports the original eight-pair files. Any future
+384-game campaign must freeze a common schedule and its two 96-pair shards,
+preserve the original attempt budgets and replay both shards independently.
+Aggregate the disjoint pair bins once for the one prespecified decision.
+[Dispatcher and command evidence](../tools/research/validation/v2-stage-2/m2-qualification/README.md)
+
+For practical-clock characterization, Stockfish verified 308 legal 3+2
+turns across one completed game and one watchdog-limited game. The lowest
+remaining time before increment was 19.90 seconds. The Stage 2 evidence
+also preserves four genuine flags at 80 ms + 5 ms. The Stage 5 short-clock
+qualification remains required.
 
 ## Recovery and pair analysis
 
@@ -229,17 +265,16 @@ against the plaintext commitment. No final family has been played.
 
 ## Owner review and next authorization
 
-The measured experimental subtotal is 0.2491 CPU-hours and 0.0066 occupied
-benchmark host-hours, including three native runs with five charged engine
-starts. The conservative Stage 2 ledger charges 0.30 CPU-hours, 0.01 host-hours
-and 205 starts including controlled Go fixture attempts. No Stage 6 resources
-were charged. [Detailed ledger](../tools/research/validation/v2-stage-2/README.md)
+Measured Stage 2 consumption totals 0.9382 CPU-hours, 0.6512 occupied
+benchmark host-hours and 75 native starts. The cumulative ledger charges
+1.03 CPU-hours, 0.66 host-hours and 323 starts after fixture and validation
+allowances. The entire Stage 6 reserve remains available.
+[Cumulative ledger](../tools/research/validation/v2-stage-2/m2-qualification/README.md#cumulative-ledger)
 
-Resolve the controlled-host gate before selecting a competitive candidate.
-After qualification and explicit Stage 3 authorization, start from the
+After owner review and explicit Stage 3 authorization, start from the
 accepted Stage 2 source and binary identity. Begin with fixed-work profile
-and opportunity measurements on development inputs, then preregister one
-search hypothesis using the assigned screening and confirmation cohorts.
+and opportunity measurements on development inputs. Preregister one search
+hypothesis using the assigned screening and confirmation cohorts.
 The published v1.0 executable remains the primary final reference. Keep the
 Stage 6 compute reserve and encrypted schedule for the authorized final
 campaign.
