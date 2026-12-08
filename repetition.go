@@ -25,35 +25,23 @@ func repetitionToken(key uint64, count int) uint64 {
 	x = (x ^ (x >> 27)) * 0x94d049bb133111eb
 	return x ^ (x >> 31)
 }
-
-// pushKey adds a position and returns its count before the push.
-func (w *searcher) pushKey(key uint64) int {
+func (w *searcher) pushKey(key uint64) bool {
 	if w.repetitions == nil {
 		w.repetitions = make(map[uint64]int)
 	}
 	n := w.repetitions[key]
 	w.historyKey ^= repetitionToken(key, n) ^ repetitionToken(key, n+1)
 	w.repetitions[key] = n + 1
-	return n
+	return n+1 >= 3
 }
-
-type repetitionFrame struct {
-	key, historyKey uint64
-	count           int
-}
-
-func (w *searcher) pushPosition(p *chess.Position) repetitionFrame {
-	key, historyKey := p.RepetitionHash(), w.historyKey
-	return repetitionFrame{key: key, historyKey: historyKey, count: w.pushKey(key)}
-}
-
-// Descendants unwind before their parent, including irreversible child
-// searches that temporarily reset the table's history fingerprint.
-func (w *searcher) popPosition(frame repetitionFrame) {
-	w.historyKey = frame.historyKey
-	if frame.count == 0 {
-		delete(w.repetitions, frame.key)
+func (w *searcher) pushPosition(p *chess.Position) bool { return w.pushKey(p.RepetitionHash()) }
+func (w *searcher) popPosition(p *chess.Position) {
+	key := p.RepetitionHash()
+	n := w.repetitions[key]
+	w.historyKey ^= repetitionToken(key, n) ^ repetitionToken(key, n-1)
+	if n == 1 {
+		delete(w.repetitions, key)
 	} else {
-		w.repetitions[frame.key] = frame.count
+		w.repetitions[key] = n - 1
 	}
 }
