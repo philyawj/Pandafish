@@ -1,0 +1,76 @@
+{
+  "source_sha256": "e31a105d07bbad4248eedab6ee2b91b95968eebf36c3d166b2f5ff370a181ea5",
+  "start_plies": 4,
+  "development_seed": 20261207,
+  "rows": 12092,
+  "rejected_rows": 0,
+  "source_first_move": {
+    "b1c3": 938,
+    "b2b3": 314,
+    "b2b4": 973,
+    "c2c3": 438,
+    "c2c4": 1138,
+    "d2d3": 762,
+    "d2d4": 1141,
+    "e2e3": 1173,
+    "e2e4": 1437,
+    "f2f4": 1333,
+    "g1f3": 996,
+    "g2g3": 773,
+    "h2h3": 676
+  },
+  "raw_four_ply_families": 12092,
+  "transposition_components": 12092,
+  "eligible_families": 4451,
+  "eligible_first_move": {
+    "c2c4": 1117,
+    "d2d4": 1081,
+    "e2e4": 1378,
+    "g1f3": 875
+  },
+  "exclusions": {
+    "sources": 2009,
+    "histories": 136193,
+    "positions": 760930,
+    "problems": null,
+    "file_list_sha256": "dd6cc7a0b3f6a25e5a8529caf5b49f1bee7560013579c0885359c5354a877c13"
+  },
+  "development_allocations": {
+    "calibration-confirm": 8,
+    "calibration-screen": 8,
+    "integrated-prequalification": 32,
+    "optional-transfers": 32,
+    "stage3-confirmation": 128,
+    "stage3-screens": 96,
+    "stage4-confirmation": 128,
+    "stage4-screens": 96,
+    "stage5-confirmation": 128,
+    "stage5-screens": 96
+  },
+  "development_schedule_sha256": {
+    "calibration-confirm": "cd9a3b9387117c2ca0ba41c200176e0ebc9a1eb51596010d3fa826539f47ddf9",
+    "calibration-screen": "3ee78160f6c98093e5ff3cf5d276c8ed781de306c6c3c35e8ce9d0d147d9810e",
+    "integrated-prequalification": "683f6f3ef0d0ab6af52f3af461d4ac39d29c3eda0d1c006dc06d0c8f273a09b0",
+    "optional-transfers": "5b85b561f88716357a79093ce46f6367bd26d60344513bdc802be47a4a3d72e5",
+    "stage3-confirmation": "0e5d5e91a5a6eb8333c51366bfdcd9e01812ea35d7bb7fdc247b73c4233f4527",
+    "stage3-screens": "fc03eda0bd9e9a9e301bdb444a2df96cb59c0c97d3cb38bbe8d408e03ea721ff",
+    "stage4-confirmation": "6034b16b998f09d38bd4eb18abed7458502c12b04b7f8acd33e2939296bc28e5",
+    "stage4-screens": "8374b7168068c740bf8e90c28c6debb967764b294eb9c606f0aa2cb5933b7b96",
+    "stage5-confirmation": "eadcf6ce1772cfc9c23c66ec5cb88f2192861d80637ae1946813fddb15c1c855",
+    "stage5-screens": "15fb909e5a548906b0fb79bcc6a5c6211862136738c3efadf5f81b89a9c6613f"
+  },
+  "first_move_filter": [
+    "e2e4",
+    "d2d4",
+    "g1f3",
+    "c2c4"
+  ],
+  "independent_oracle_sha256": "dc2f18c34ae962dff591b66147d220ec06e61d756b93d8a4f5e04fd8e55c251f",
+  "independently_replayed_starts": 944,
+  "final_commitment": {
+    "families": 192,
+    "schedule_sha256": "4cf0e7bf668be4d7be3d2c922591744d383a51cc5caea2a04eefd9b05e81c697",
+    "sealed_file_sha256": "586da557c45c548d95638102dc5519efbe8f1a63625199872bcf2f8c2eb6c9f1",
+    "encryption": "AES-256-GCM with prefixed nonce"
+  }
+}

@@ -33,10 +33,11 @@ in `tools/lichess/`.
 
 ## v2 qualification protocol
 
-Stage 2 must qualify this lane in the existing Go runner. The current CLI
-supports the legacy `go movetime` profile only. The following requirements
-describe the proposed increment lane. Freeze commands, schema and acceptance
-fixtures in its Stage 2 handoff.
+The Go runner's `increment` subcommand uses paired openings, Fischer clocks
+and a durable start ledger. The [Stage 2 runbook](../../docs/STAGE_2.md)
+records commands, recovery and qualification status. Legacy `go movetime`
+commands and historical summary readers retain their existing interface.
+The following requirements govern competitive use after host qualification.
 
 ### Baselines and resources
 

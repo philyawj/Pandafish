@@ -1,0 +1,52 @@
+{
+  "actors": [
+    {
+      "label": "candidate",
+      "uci_name": "",
+      "sha256": "252cd83070f73f4f18481a85f05f33c35295735080795d46309c74fd0a3abee3",
+      "options": null,
+      "source_revision": "stage2-development"
+    },
+    {
+      "label": "reference",
+      "uci_name": "",
+      "sha256": "085346c77e8d4e0040a9002e4182714a9ff3cab950b6ed4e88b654ffa01624e3",
+      "options": null,
+      "source_revision": "27a34937c2aaee23d6e22bf60cee9b0075c16ad6"
+    }
+  ],
+  "clock": {
+    "base_ms": 180000,
+    "increment_ms": 2000,
+    "watchdog_plies": 16
+  },
+  "created_utc": "2026-12-08T05:41:07.843068Z",
+  "executables": [
+    "candidate/pandafish-stage2",
+    "reference/pandafish-v1.0-rebuild"
+  ],
+  "go_version": "go1.25.0",
+  "limits": {
+    "starts": 2,
+    "wall_ns": 12000000000,
+    "cpu_ns": 36000000000,
+    "game_watchdog_ns": 5000000000
+  },
+  "machine": "Apple M2 on AC; uncontrolled functional mate fixture",
+  "openings_sha256": "5868b7050089dbdca932ae3207efbea50bc2cc70c63a9029118acc95abac8f75",
+  "platform": "darwin/arm64",
+  "runner_sha256": "948a445dddda40016d15c5d511e0141742ccced377a1322b2249002516dabf72",
+  "schedule": [
+    {
+      "id": 1,
+      "opening": [
+        "f2f3",
+        "e7e5",
+        "g2g4"
+      ],
+      "candidate_white_first": false
+    }
+  ],
+  "schedule_seed": 20261207,
+  "schema": 1
+}

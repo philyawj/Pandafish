@@ -1,5 +1,16 @@
 # Research checkpoint
 
+## Stage 2 review handoff
+
+The Stage 2 branch starts at verified main commit
+`b4cd8fd5fe733df5491446079623c015e08a9f10`. The published v1.0 macOS ARM64
+executable matches a clean rebuild byte for byte. The Stage 2 engine and
+runner have a separate source and evidence record. Controlled M2 clock and
+campaign qualification is required before competitive development.
+[Stage 2 handoff and runbook](STAGE_2.md) ·
+[Stage 2 evidence ledger](../tools/research/validation/v2-stage-2/README.md) ·
+[Exact owner prompt](../PROMPTS.md#stage-2--correctness-go-tournament-runner-and-frozen-baseline)
+
 ## Stage 1 handoff for owner review
 
 Stage 1 is the documentation and audit change on `development/v2-stage-1`.
