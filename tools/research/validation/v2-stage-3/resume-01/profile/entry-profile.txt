@@ -1,0 +1,26 @@
+goos: darwin
+goarch: arm64
+pkg: github.com/philyawj/Pandafish
+cpu: Apple M2
+BenchmarkCandidateProfile 	     720	  11701371 ns/op	 3340905 B/op	    3476 allocs/op
+PASS
+real 8.55
+user 8.38
+sys 0.05
+            20332544  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+                1716  page reclaims
+                   2  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                1073  signals received
+                   1  voluntary context switches
+                3194  involuntary context switches
+        132173543499  instructions retired
+         28648806765  cycles elapsed
+            14877176  peak memory footprint

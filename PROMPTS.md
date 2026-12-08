@@ -502,3 +502,235 @@ Do not merge the pull request.
 Do not begin Stage 3.
 
 Stop at the Stage 2 owner review gate.  Other chess workloads may be running on the Mac. Continue implementation and functional testing autonomously. Notify me when exclusive access to the machine is necessary for controlled benchmarking and performance qualification. Do not terminate unrelated processes yourself.
+
+## Stage 3 — Search and Go-native Performance
+
+Starting main commit: `42a03a6da2531107ca3f3cde72e05b3e22733491` (merged PR #45).
+
+Begin Stage 3 of the Pandafish v2.0 development project: Search and Go-native Performance.
+
+This is a fresh Codex context using GPT-6.2-Sol at High reasoning effort.
+
+I explicitly authorize Stage 3 implementation, autonomous experimentation, local testing, bounded computational experiments, documentation updates, commits, pushing the dedicated branch and opening the Stage 3 pull request.
+
+## 1. Establish context and scope
+
+Verify that Stage 2 PR #45 has been merged and that the current main branch contains the accepted Stage 2 implementation, qualification evidence and handoff.
+
+Read AGENTS.md, PANDAFISH_V2_ROADMAP.md, PROMPTS.md, docs/RESEARCH_CHECKPOINT.md, docs/STAGE_2.md, docs/REPOSITORY_AUDIT_V2.md and the relevant linked research, engine, benchmarking and release documentation.
+
+Treat the approved roadmap, benchmark protocol and Stage 2 handoff as authoritative.
+
+Create development/v2-stage-3 from the verified merged main baseline. Record the exact starting commit and this prompt in the existing prompt ledger.
+
+Freeze the accepted Stage 2 playing engine and qualified tournament runner. Verify their reproducible source and binary identities.
+
+Preserve the original Pandafish v1.0 reference for final qualification.
+
+Stage 3 is exclusively concerned with evidence-driven search improvements and Go-native performance optimization.
+
+## 2. Preserve Pandafish's identity
+
+Maintain the strict Go-only requirements established in AGENTS.md.
+
+All first-party engine, tooling, testing, benchmarking and research source must remain Go. Production builds must use CGO_ENABLED=0.
+
+Preserve the existing engine architecture, chess backend, custom Go tournament runner and research infrastructure.
+
+Reuse existing tools and qualified procedures. Do not replace the native tournament runner or introduce redundant orchestration systems.
+
+Delegate deterministic execution, measurement, statistical analysis and evidence processing to Go.
+
+Reserve model reasoning for hypothesis selection, implementation, diagnosis and interpretation.
+
+Avoid unnecessary rewrites and speculative architectural complexity.
+
+## 3. Establish current performance and rank opportunities
+
+Begin with bounded fixed-work profiling and opportunity measurements on the accepted Stage 2 engine using development-only inputs.
+
+Investigate the actual search and performance limitations rather than assuming that a previously successful Pandamizu technique will necessarily improve Pandafish.
+
+Review the ranked opportunities, historical failed attempts and relevant Pandamizu research.
+
+Potential candidates include:
+
+- Low-cost quiet-cutoff history.
+- Guarded late-move reductions.
+- Search ordering improvements.
+- Go-native allocation and memory efficiency.
+- Exact-work search or move-generation optimizations.
+
+These are investigation leads, not an implementation checklist.
+
+For previously unsuccessful or mixed mechanisms, establish a materially changed rationale supported by current measurements before attempting another implementation.
+
+Rank opportunities by expected practical benefit, correctness risk, implementation complexity and computational validation cost.
+
+Prefer mechanisms with demonstrated activation and sufficient potential benefit.
+
+Do not repeat broad research already completed in Stage 1 unless a specific engineering question requires it.
+
+## 4. Conduct autonomous, bounded experiments
+
+Investigate at most three ranked hypotheses according to the approved roadmap.
+
+For each hypothesis:
+
+1. Preregister the mechanism, rationale, frozen baseline, expected benefit, correctness boundaries, adverse cases, primary metrics, acceptance criteria and computational budget.
+
+2. Implement the smallest coherent Go-native change capable of testing the hypothesis.
+
+3. Run focused correctness, regression, tactical and search-behavior checks.
+
+4. Measure actual activation, computational cost and relevant performance characteristics.
+
+5. Advance only promising candidates to the approved competitive screening protocol.
+
+6. Preserve all evidence, including failed, interrupted and inconclusive experiments.
+
+7. Promote only changes that meet their predeclared criteria.
+
+8. Restore the last accepted playing baseline when a candidate fails qualification.
+
+Reassess priorities after each meaningful result.
+
+Do not endlessly tune an unsuccessful mechanism, repeat unchanged candidates to obtain a preferred outcome, or retrospectively modify acceptance criteria.
+
+Keep exact-work efficiency improvements distinct from search changes that alter playing behavior.
+
+Exact-work optimizations must establish the required search parity and meaningful performance improvement under the approved protocol. Do not present them as measured Elo gains without independent strength evidence.
+
+## 5. Competitive testing and qualification
+
+Use the qualified Go tournament runner, approved Stage 2 host profiles and assigned Stage 3 opening families.
+
+Follow the existing benchmark protocol without weakening its requirements.
+
+The approved primary development profiles are:
+
+- Screening: 32 opening pairs, 64 games, at 5+0.05. Require at least 53% score and all applicable correctness and reliability criteria to advance.
+- Independent confirmation: 128 fresh opening pairs, 256 games, at 10+0.1. Require an observed score of at least 55% and the lower bound of the predeclared paired 95% confidence interval above 50%.
+
+Use the qualified one-slot or two-slot screening profile as appropriate. Use the qualified two-slot confirmation profile.
+
+Plan one full independent confirmation campaign by default.
+
+Do not pool screening and confirmation results, extend fixed samples in response to outcomes, repeatedly inspect interim confidence intervals for promotion decisions, or reuse consumed confirmation families.
+
+If multiple behavior-changing improvements are retained, reserve an appropriate independent integrated comparison against the Stage 3 entry baseline before additional promotions.
+
+Preserve all genuine engine failures and independently replay every counted competitive game.
+
+Use slower or independent-opponent comparisons only when justified by the approved protocol and remaining resources.
+
+Pandatran and Pandamizu remain optional benchmark opponents, not mandatory strength targets.
+
+Keep pondering disabled in controlled strength benchmarks.
+
+## 6. Controlled hardware conditions
+
+Use the qualified Apple Silicon M2 benchmark environment established in Stage 2.
+
+Before controlled profiling, performance measurements or competitive matches, verify that:
+
+- The Mac is connected to AC power.
+- Low Power Mode is disabled.
+- No competing heavy workloads are active.
+- The intended concurrency and resource settings match the qualified profile.
+- Host conditions are suitable for reproducible measurements.
+
+Do not terminate unrelated processes yourself.
+
+If competing workloads are present, continue safe implementation and functional testing where practical and notify me when exclusive access is required.
+
+Do not present measurements collected under materially contaminated conditions as qualified evidence.
+
+Preserve the Stage 2 clock, replay, recovery and resource-accounting requirements.
+
+## 7. Computational budgets and stopping conditions
+
+The authorized Stage 3 ceilings are:
+
+- 12 aggregate local CPU-hours.
+- 6 benchmark host wall-hours.
+- 1,200 total game starts.
+
+These are maximums, not consumption targets.
+
+Account for substantial profiling, computational validation, screening, confirmation, failed attempts, fixtures and recovery according to the approved roadmap.
+
+Do not borrow resources from subsequent stages or carry forward unused Stage 2 resources without explicit authorization.
+
+Protect the entire Stage 6 qualification reserve.
+
+Keep the encrypted final qualification schedule sealed and unplayed. Do not access its decryption key or use final qualification families for development.
+
+Follow the approved stopping conditions, including the Stage 3 maximum of three ranked hypotheses.
+
+Stop when planned objectives are complete, the next experiment cannot fit the remaining budget, a material correctness or measurement defect remains unresolved, or additional experimentation is no longer justified.
+
+An unchanged accepted baseline with well-documented negative results is a valid Stage 3 outcome.
+
+Persist incremental progress, immutable evidence and cumulative computational accounting so a context or usage-limit interruption does not reset work or budgets.
+
+Operate autonomously within the authorized scope. Do not request approval for routine engineering decisions, failed experiments or ordinary progression through the approved protocol.
+
+## 8. Preserve correctness and stage boundaries
+
+Maintain the Stage 2 correctness improvements, UCI behavior, search-session ownership, independent replay capabilities and tournament recovery guarantees.
+
+Run appropriate regression tests in both Go modules.
+
+Do not implement evaluation improvements reserved for Stage 4, including new pawn structure, mobility or king-safety evaluation terms.
+
+Do not implement genuine UCI pondering during this stage. Preserve its established lifecycle foundations for Stage 5.
+
+Do not introduce Chess960, NNUE, parallel search, personality development or unrelated features.
+
+Do not undertake wholesale architecture changes.
+
+Do not start live Lichess games, access production Raspberry Pi systems, modify bot configurations, publish a release or proceed to Stage 4.
+
+## 9. Qualification and deliverables
+
+Complete the Stage 3 gate defined in the approved roadmap.
+
+All retained changes must satisfy their predeclared acceptance criteria, correctness or exact-work parity requirements, applicable independent competitive confirmation and relevant UCI regression tests.
+
+Run applicable normal, race and vet checks in both Go modules, pure-Go builds, independent validation and evidence audits.
+
+Freeze the accepted Stage 3 playing baseline and record its exact source and binary identities.
+
+Preserve rejected and inconclusive experiments, raw evidence, historical documentation mappings and provenance.
+
+Update the roadmap, experiment records, research checkpoint and supporting documentation where necessary.
+
+Prepare a compact, durable Stage 4 handoff covering:
+
+- Stage 3 starting and accepted baseline identities.
+- Current search and performance findings.
+- Ranked hypotheses and their rationale.
+- Implemented and retained changes.
+- Rejected and inconclusive experiments.
+- Correctness and UCI regression results.
+- Performance measurements and competitive match results.
+- Pair-aware statistical evidence and limitations.
+- Integrated comparison results where applicable.
+- Actual computational budget consumption.
+- Consumed and remaining opening allocations.
+- Remaining risks and prioritized Stage 4 starting actions.
+
+Commit the authorized changes, push development/v2-stage-3 and open one focused pull request against main.
+
+Provide a concise completion report with the PR link, actual outcomes, measured resource consumption, verification results and explicit Stage 3 gate status.
+
+Distinguish measured strength improvements, exact-work performance improvements, correctness changes and unsuccessful experiments.
+
+If the gate remains unresolved, report the blocker rather than weakening the requirements or claiming success.
+
+Do not merge the pull request.
+
+Do not begin Stage 4.
+
+Stop at the Stage 3 owner review gate.

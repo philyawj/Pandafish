@@ -1,0 +1,88 @@
+{
+  "version": 1,
+  "inputs": [
+    "*.go",
+    "go.mod",
+    "go.sum",
+    "internal/telemetry/*.go",
+    "third_party/chess/*.go",
+    "third_party/chess/go.mod",
+    "third_party/chess/go.sum",
+    "tools/research/*.go",
+    "/Users/philyawj/projects/Pandafish/tmp/v2-stage-3/bin/pandafish-h1",
+    "/Users/philyawj/projects/Pandafish/tmp/v2-stage-3/bin/h1.test",
+    "/Users/philyawj/projects/Pandafish/tmp/v2-stage-3/bin/research"
+  ],
+  "steps": [
+    {
+      "name": "build-frozen-engine",
+      "command": [
+        "go",
+        "build",
+        "-trimpath",
+        "-buildvcs=false",
+        "-o",
+        "/Users/philyawj/projects/Pandafish/tmp/v2-stage-3/resume-01/pandafish-h1-rebuild",
+        "."
+      ],
+      "env": {
+        "CGO_ENABLED": "0"
+      },
+      "outputs": [
+        "/Users/philyawj/projects/Pandafish/tmp/v2-stage-3/resume-01/pandafish-h1-rebuild"
+      ],
+      "timeout_seconds": 90
+    },
+    {
+      "name": "match-frozen-engine",
+      "command": [
+        "cmp",
+        "/Users/philyawj/projects/Pandafish/tmp/v2-stage-3/resume-01/pandafish-h1-rebuild",
+        "/Users/philyawj/projects/Pandafish/tmp/v2-stage-3/bin/pandafish-h1"
+      ],
+      "timeout_seconds": 10
+    },
+    {
+      "name": "build-frozen-test",
+      "command": [
+        "go",
+        "test",
+        "-c",
+        "-trimpath",
+        "-o",
+        "/Users/philyawj/projects/Pandafish/tmp/v2-stage-3/resume-01/h1-rebuild.test",
+        "."
+      ],
+      "env": {
+        "CGO_ENABLED": "0"
+      },
+      "outputs": [
+        "/Users/philyawj/projects/Pandafish/tmp/v2-stage-3/resume-01/h1-rebuild.test"
+      ],
+      "timeout_seconds": 90
+    },
+    {
+      "name": "match-frozen-test",
+      "command": [
+        "cmp",
+        "/Users/philyawj/projects/Pandafish/tmp/v2-stage-3/resume-01/h1-rebuild.test",
+        "/Users/philyawj/projects/Pandafish/tmp/v2-stage-3/bin/h1.test"
+      ],
+      "timeout_seconds": 10
+    },
+    {
+      "name": "focused-history-and-independent-rules",
+      "command": [
+        "/Users/philyawj/projects/Pandafish/tmp/v2-stage-3/bin/h1.test",
+        "-test.run=^Test(ThirdOccurrenceScoresDrawAndUnwinds|HistoryContextSeparatesCachedScores|KnownHistoryFindsDrawingMove|MatePrecedesRepetition|ChildHistoryResetAndUnwind|StockfishRulesOracle)$",
+        "-test.v",
+        "-test.timeout=30s"
+      ],
+      "env": {
+        "PANDAFISH_STOCKFISH": "/opt/homebrew/bin/stockfish",
+        "PANDAFISH_STOCKFISH_SHA256": "dc2f18c34ae962dff591b66147d220ec06e61d756b93d8a4f5e04fd8e55c251f"
+      },
+      "timeout_seconds": 40
+    }
+  ]
+}

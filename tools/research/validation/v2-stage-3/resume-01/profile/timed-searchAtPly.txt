@@ -1,0 +1,80 @@
+Total: 99.12s
+ROUTINE ======================== github.com/philyawj/Pandafish.(*searcher).searchAtPly in github.com/philyawj/Pandafish/search.go
+     880ms    286.64s (flat, cum) 289.18% of Total
+      80ms       80ms     56:func (worker *searcher) searchAtPly(position *chess.Position, depth, alpha, beta int, checked bool, ply int) (int, bool) {
+      70ms      4.94s     57:	if worker.stopped() {
+         .          .     58:		return 0, false
+         .          .     59:	}
+      10ms       10ms     60:	if depth <= 0 {
+      60ms     59.20s     61:		return worker.quietAtPly(position, quiescenceDepth, alpha, beta, checked, ply)
+         .          .     62:	}
+         .          .     63:	worker.nodes++
+         .      1.13s     64:	if position.SearchStatus() != chess.NoMethod {
+         .       90ms     65:		return searchedEvaluation(position, ply), !worker.stopped()
+         .          .     66:	}
+         .      820ms     67:	if worker.pushPosition(position) {
+         .          .     68:		worker.popPosition(position)
+         .          .     69:		return 0, !worker.stopped()
+         .          .     70:	}
+         .          .     71:	defer worker.popPosition(position)
+     110ms      220ms     72:	entry, hit := worker.table.probe(position, worker.historyKey)
+         .          .     73:	// Equal depth preserves the exact fixed-depth value. Deeper entries still
+         .          .     74:	// provide move hints. Quiescence has a separate horizon and is not cached.
+         .          .     75:	if hit && int(entry.depth) == depth {
+      10ms       10ms     76:		score := scoreFromTable(int(entry.score), ply)
+         .          .     77:		if entry.bound == exactBound || (entry.bound == lowerBound && score >= beta) || (entry.bound == upperBound && score <= alpha) {
+      10ms      210ms     78:			return score, !worker.stopped()
+         .          .     79:		}
+         .          .     80:	}
+         .          .     81:	originalAlpha := alpha
+         .          .     82:	hint := uint16(0)
+         .          .     83:	if hit {
+         .          .     84:		hint = entry.move
+         .          .     85:	} else {
+      50ms      140ms     86:		hint = worker.table.boardHint(position)
+         .          .     87:	}
+      10ms      270ms     88:	picker := newMainMovePicker(worker, position, ply, hint)
+         .          .     89:	best, bestMove := -searchInfinity, uint16(0)
+         .          .     90:	moveIndex := 0
+      30ms        14s     91:	for move, ok := picker.next(); ok; move, ok = picker.next() {
+      20ms      5.10s     92:		if worker.stopped() {
+         .          .     93:			return 0, false
+         .          .     94:		}
+      10ms      6.20s     95:		child := worker.childPosition(position, &move, ply+1)
+         .          .     96:		var score int
+         .          .     97:		var complete bool
+      60ms       60ms     98:		if moveIndex == 0 {
+      30ms     92.79s     99:			score, complete = worker.childSearch(child, depth-1, -beta, -alpha, move.HasTag(chess.Check), ply+1)
+         .          .    100:		} else {
+         .          .    101:			// Scout later moves with a null window. Re-search an in-window
+         .          .    102:			// improvement at full depth; this introduces no move reductions.
+      30ms     94.32s    103:			score, complete = worker.childSearch(child, depth-1, -alpha-1, -alpha, move.HasTag(chess.Check), ply+1)
+      40ms       40ms    104:			if complete && -score > alpha && -score < beta {
+         .      3.93s    105:				score, complete = worker.childSearch(child, depth-1, -beta, -alpha, move.HasTag(chess.Check), ply+1)
+         .          .    106:			}
+         .          .    107:		}
+      80ms       80ms    108:		if !complete {
+         .          .    109:			return 0, false
+         .          .    110:		}
+         .          .    111:		score = -score
+         .          .    112:		if score > best {
+      50ms      340ms    113:			best, bestMove = score, encodeMove(move)
+         .          .    114:		}
+      10ms       10ms    115:		alpha = max(alpha, score)
+         .          .    116:		if alpha >= beta {
+         .      400ms    117:			worker.killers.remember(ply, move)
+         .          .    118:			break
+         .          .    119:		}
+         .          .    120:		moveIndex++
+         .          .    121:	}
+      20ms      1.24s    122:	if worker.stopped() {
+         .          .    123:		return 0, false
+         .          .    124:	}
+      70ms      120ms    125:	worker.table.store(position, depth, scoreToTable(best, ply), scoreToTable(originalAlpha, ply), scoreToTable(beta, ply), bestMove, worker.historyKey)
+         .       40ms    126:	worker.table.storeHint(position, bestMove)
+      20ms      850ms    127:	return best, true
+         .          .    128:}
+         .          .    129:
+         .          .    130:func quiescence(position *chess.Position, depth, alpha, beta int) int {
+         .          .    131:	score, _ := (&searcher{}).quiet(position, depth, alpha, beta, inCheck(position))
+         .          .    132:	return score

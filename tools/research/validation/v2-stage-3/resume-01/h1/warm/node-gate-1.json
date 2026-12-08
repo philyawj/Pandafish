@@ -1,0 +1,53 @@
+{
+  "created_utc": "2026-12-08T20:55:39.410822Z",
+  "input_identities": {
+    "/Users/philyawj/projects/Pandafish/tmp/v2-stage-3/resume-01/h1/warm/warm-baseline-pair-1.json": {
+      "sha256": "22b19efae7046a8ead663834ff8e32e8b30c15345d3ac070a51238fee1ccc6ac",
+      "bytes": 288487
+    },
+    "/Users/philyawj/projects/Pandafish/tmp/v2-stage-3/resume-01/h1/warm/warm-candidate-pair-1.json": {
+      "sha256": "30687e243a502c53fc240cb5ba8121cc2f5f7936bdaa54079fc4889a65483fc1",
+      "bytes": 288429
+    }
+  },
+  "issues": [],
+  "median_time_ratio": 0.9794554873379773,
+  "node_ratios": [
+    1
+  ],
+  "options": {
+    "Values": false,
+    "Parallel": false,
+    "Baseline": "/Users/philyawj/projects/Pandafish/tmp/v2-stage-3/resume-01/h1/warm/warm-baseline-pair-[1-1].json",
+    "Candidate": "/Users/philyawj/projects/Pandafish/tmp/v2-stage-3/resume-01/h1/warm/warm-candidate-pair-[1-1].json",
+    "Out": "/Users/philyawj/projects/Pandafish/tmp/v2-stage-3/resume-01/h1/warm/node-gate-1.json",
+    "Reference": "",
+    "Pairs": 1,
+    "Roots": 1145,
+    "Depth": 5,
+    "MaxTimeRatio": 0,
+    "MaxNodeRatio": 1,
+    "MinOpportunity": 0,
+    "Exact": true
+  },
+  "pairs": [
+    {
+      "baseline_ms": 19872.038861000026,
+      "baseline_nodes": 43544460,
+      "candidate_ms": 19463.777507000003,
+      "candidate_nodes": 43544460,
+      "changed_roots": 0,
+      "contradictions": 0,
+      "node_ratio": 1,
+      "opportunity_captures": 0,
+      "opportunity_fraction": 0,
+      "opportunity_nodes": 0,
+      "pair": 1,
+      "time_ratio": 0.9794554873379773
+    }
+  ],
+  "passed": true,
+  "time_ratios": [
+    0.9794554873379773
+  ]
+}

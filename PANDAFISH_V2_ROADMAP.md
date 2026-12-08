@@ -154,6 +154,9 @@ combinations against the stage-entry engine using independent families if
 multiple behavior changes are combined. A documented unchanged baseline is a
 valid outcome.
 
+The [Stage 3 handoff](docs/STAGE_3.md) records the completed profile, the
+H1 performance-gate failure and the accepted Stage 2 playing baseline.
+
 ### 4. Evaluation
 
 Start with a single tapered pawn term tied to a diagnosed failure class or a

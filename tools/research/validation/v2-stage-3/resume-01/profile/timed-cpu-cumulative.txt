@@ -1,0 +1,48 @@
+File: entry.test
+Type: cpu
+Time: 2026-12-08 12:52:28 PST
+Duration: 106.83s, Total samples = 99.12s (92.78%)
+Showing nodes accounting for 61.40s, 61.95% of 99.12s total
+Dropped 238 nodes (cum <= 0.50s)
+Showing top 40 nodes out of 104
+      flat  flat%   sum%        cum   cum%
+         0     0%     0%     95.95s 96.80%  github.com/philyawj/Pandafish.TestResearchWarmWorkload
+         0     0%     0%     95.95s 96.80%  testing.tRunner
+         0     0%     0%     95.91s 96.76%  github.com/philyawj/Pandafish.(*searcher).iterate
+         0     0%     0%     95.91s 96.76%  github.com/philyawj/Pandafish.(*searcher).root
+         0     0%     0%     95.91s 96.76%  github.com/philyawj/Pandafish.iterativeSearchWithHistory
+     0.14s  0.14%  0.14%     95.88s 96.73%  github.com/philyawj/Pandafish.(*searcher).childSearch
+     0.88s  0.89%  1.03%     95.88s 96.73%  github.com/philyawj/Pandafish.(*searcher).searchAtPly
+         0     0%  1.03%     59.14s 59.67%  github.com/philyawj/Pandafish.(*searcher).quietAtPly (inline)
+     0.91s  0.92%  1.95%     59.14s 59.67%  github.com/philyawj/Pandafish.(*searcher).quietContactAtPly
+     1.69s  1.71%  3.65%     28.06s 28.31%  github.com/philyawj/Pandafish.(*searcher).stopped
+     0.20s   0.2%  3.85%     25.45s 25.68%  github.com/philyawj/Pandafish.(*searcher).clock
+     0.49s  0.49%  4.35%     25.25s 25.47%  time.Now
+     0.29s  0.29%  4.64%     24.76s 24.98%  time.runtimeNow
+     0.83s  0.84%  5.48%     24.47s 24.69%  time.now
+     5.90s  5.95% 11.43%     24.22s 24.44%  github.com/corentings/chess/v2.(*Position).searchMoves
+     0.09s 0.091% 11.52%     23.59s 23.80%  github.com/philyawj/Pandafish.(*searcher).childContactQuiet
+     1.20s  1.21% 12.73%     17.28s 17.43%  github.com/philyawj/Pandafish.(*searcher).searchMoves
+     0.37s  0.37% 13.11%     13.06s 13.18%  github.com/philyawj/Pandafish.(*mainMovePicker).next
+     2.86s  2.89% 15.99%     12.97s 13.09%  github.com/corentings/chess/v2.searchMoveTags
+         0     0% 15.99%     12.90s 13.01%  github.com/corentings/chess/v2.(*Position).AppendSearchMoves (inline)
+    11.82s 11.92% 27.92%     12.57s 12.68%  runtime.walltime
+     0.16s  0.16% 28.08%     11.08s 11.18%  runtime.nanotime (inline)
+    10.67s 10.76% 38.84%     10.92s 11.02%  runtime.nanotime1
+     5.22s  5.27% 44.11%      9.41s  9.49%  github.com/corentings/chess/v2.searchAttackedAfterOrdinary
+     0.80s  0.81% 44.92%      9.03s  9.11%  github.com/corentings/chess/v2.(*SearchPosition).Update
+     0.23s  0.23% 45.15%      8.91s  8.99%  github.com/philyawj/Pandafish.(*searcher).childPosition
+     0.04s  0.04% 45.19%      7.05s  7.11%  github.com/corentings/chess/v2.(*Position).SearchStatus (inline)
+        5s  5.04% 50.23%      7.05s  7.11%  github.com/philyawj/Pandafish.staticScore
+     0.16s  0.16% 50.39%      7.04s  7.10%  github.com/philyawj/Pandafish.(*searcher).exchange
+     0.13s  0.13% 50.52%      7.01s  7.07%  github.com/corentings/chess/v2.(*Position).HasLegalMove
+     5.96s  6.01% 56.54%      5.96s  6.01%  runtime.duffcopy
+         0     0% 56.54%      4.44s  4.48%  github.com/corentings/chess/v2.(*Position).AppendSearchQuietMoves (inline)
+         0     0% 56.54%      4.44s  4.48%  github.com/philyawj/Pandafish.(*searcher).quietSearchMoves
+     0.10s   0.1% 56.64%      4.18s  4.22%  github.com/philyawj/Pandafish.(*searcher).pushPosition
+     0.62s  0.63% 57.26%      4.17s  4.21%  github.com/corentings/chess/v2.(*Position).updateHash
+     0.33s  0.33% 57.60%      3.71s  3.74%  github.com/philyawj/Pandafish.(*searcher).pushKey
+     0.66s  0.67% 58.26%         3s  3.03%  runtime.mapaccess1
+     0.12s  0.12% 58.38%      2.91s  2.94%  github.com/philyawj/Pandafish.(*searcher).popPosition
+     1.48s  1.49% 59.88%      2.84s  2.87%  github.com/corentings/chess/v2.bbForPossibleMoves
+     2.05s  2.07% 61.95%      2.49s  2.51%  github.com/corentings/chess/v2.hvAttack

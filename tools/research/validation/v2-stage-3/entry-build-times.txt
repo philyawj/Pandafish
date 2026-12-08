@@ -1,0 +1,38 @@
+Pure-Go darwin/arm64 builds with Go 1.25.0, -trimpath -buildvcs=false.
+The first sandboxed build did not have access to the standard Go cache.
+The engine, runner and archive reference succeeded with cache access.
+
+Stage 2 entry engine
+real 4.67
+user 7.96
+sys 2.13
+
+Stage 2 qualified runner
+real 0.44
+user 0.62
+sys 0.19
+
+v1.0 independent tagged rebuild
+real 0.41
+user 0.64
+sys 0.16
+
+Frozen entry test executable
+real 1.06
+user 4.29
+sys 1.25
+
+Go research executable
+real 0.83
+user 1.52
+sys 0.28
+
+Opportunity overlay generation
+real 0.89
+user 0.14
+sys 0.16
+
+Opportunity test executable
+real 0.77
+user 0.91
+sys 0.29
