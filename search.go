@@ -64,11 +64,12 @@ func (worker *searcher) searchAtPly(position *chess.Position, depth, alpha, beta
 	if position.SearchStatus() != chess.NoMethod {
 		return searchedEvaluation(position, ply), !worker.stopped()
 	}
-	if worker.pushPosition(position) {
-		worker.popPosition(position)
+	history := worker.pushPosition(position)
+	if history.count >= 2 {
+		worker.popPosition(history)
 		return 0, !worker.stopped()
 	}
-	defer worker.popPosition(position)
+	defer worker.popPosition(history)
 	entry, hit := worker.table.probe(position, worker.historyKey)
 	// Equal depth preserves the exact fixed-depth value. Deeper entries still
 	// provide move hints. Quiescence has a separate horizon and is not cached.
@@ -153,11 +154,12 @@ func (worker *searcher) quietContactAtPly(position *chess.Position, depth, alpha
 	if position.SearchStatus() != chess.NoMethod {
 		return searchedEvaluation(position, ply), !worker.stopped()
 	}
-	if worker.pushPosition(position) {
-		worker.popPosition(position)
+	history := worker.pushPosition(position)
+	if history.count >= 2 {
+		worker.popPosition(history)
 		return 0, !worker.stopped()
 	}
-	defer worker.popPosition(position)
+	defer worker.popPosition(history)
 	if pending != nil && depth > 0 {
 		if m, ok := position.LookupSearchMove(pending.S1(), pending.S2(), pending.Promo()); ok && m.HasTag(chess.Check) {
 			if worker.contactChild.Update(position, &m).SearchStatus() == chess.Checkmate {

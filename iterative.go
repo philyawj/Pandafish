@@ -106,8 +106,8 @@ func (worker *searcher) iterate(position *chess.Position, moves []chess.Move, de
 // slice contains exactly one move for a nonempty root; it does not enumerate
 // ties. Search each alternative separately with a full window for diagnostics.
 func (worker *searcher) root(position *chess.Position, moves []chess.Move, depth int) ([]string, int, bool) {
-	worker.pushPosition(position)
-	defer worker.popPosition(position)
+	history := worker.pushPosition(position)
+	defer worker.popPosition(history)
 	var best []string
 	bestScore := -searchInfinity
 	for _, move := range moves {
