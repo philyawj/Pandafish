@@ -1,5 +1,16 @@
 # Research checkpoint
 
+## Stage 3 entry
+
+The owner authorized Stage 3 on `development/v2-stage-3`. GitHub reports
+PR #45 merged at `42a03a6da2531107ca3f3cde72e05b3e22733491`, which matches
+remote `main` and contains the accepted Stage 2 implementation and evidence.
+Native pure-Go rebuilds reproduce the accepted Stage 2 engine, qualified
+runner and original v1.0 final reference. The Stage 3 budgets are 12 CPU-hours,
+6 benchmark host-hours and 1,200 game starts.
+[Entry plan and identities](../tools/research/validation/v2-stage-3/ENTRY_PLAN.md) ·
+[Exact owner prompt](../PROMPTS.md#stage-3--search-and-go-native-performance)
+
 ## Stage 2 review handoff
 
 The Stage 2 branch starts at verified main commit

@@ -1,0 +1,53 @@
+{
+  "created_utc": "2026-12-08T20:34:47.834157Z",
+  "input_identities": {
+    "tools/research/validation/v2-stage-3/opportunity/entry.json": {
+      "sha256": "74ee35c302e32aa7d8ed00a679d4ded7fbbf68624d3f637d0378f01cebeb6cbf",
+      "bytes": 288395
+    },
+    "tools/research/validation/v2-stage-3/opportunity/observer.json": {
+      "sha256": "09da44cc3ba874c96ebd3ab6fb1745ac01953ba74fd0d59241c492eb28f309f3",
+      "bytes": 288614
+    }
+  },
+  "issues": [],
+  "median_time_ratio": 1.0134144183485192,
+  "node_ratios": [
+    1
+  ],
+  "options": {
+    "Values": false,
+    "Parallel": false,
+    "Baseline": "tools/research/validation/v2-stage-3/opportunity/entry.json",
+    "Candidate": "tools/research/validation/v2-stage-3/opportunity/observer.json",
+    "Out": "tools/research/validation/v2-stage-3/opportunity/parity.json",
+    "Reference": "",
+    "Pairs": 1,
+    "Roots": 1145,
+    "Depth": 5,
+    "MaxTimeRatio": 0,
+    "MaxNodeRatio": 0,
+    "MinOpportunity": 0,
+    "Exact": true
+  },
+  "pairs": [
+    {
+      "baseline_ms": 19959.756513000015,
+      "baseline_nodes": 43544460,
+      "candidate_ms": 20227.505036999977,
+      "candidate_nodes": 43544460,
+      "changed_roots": 0,
+      "contradictions": 0,
+      "node_ratio": 1,
+      "opportunity_captures": 0,
+      "opportunity_fraction": 0,
+      "opportunity_nodes": 0,
+      "pair": 1,
+      "time_ratio": 1.0134144183485192
+    }
+  ],
+  "passed": true,
+  "time_ratios": [
+    1.0134144183485192
+  ]
+}
