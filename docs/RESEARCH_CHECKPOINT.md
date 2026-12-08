@@ -1,17 +1,85 @@
-# Research checkpoint: v1.0 milestone and development pause
+# Research checkpoint
 
-**Active engine development is paused.** v1.0 is the stable-engine milestone:
-a working tested UCI engine, reproducible benchmarks and preserved research,
-clear documentation/known limitations, and stable scope. GoPandaFish and other
-Panda Bots will use the engine on Lichess. Further work is paused to focus on
-other efforts. Release publication does not start a bot or change private configs.
+## Stage 1 handoff for owner review
 
-The authorized scope is documentation cleanup, version-only release validation,
-commit/PR/merge and v1.0 publication. Stop after publication/status reporting.
-No next experiment, larger confirmation, live session or deployment starts
-automatically. Research resumes only through a deliberate scope decision.
+Stage 1 is the documentation and audit change on `development/v2-stage-1`.
+The starting main and peeled v1.0 tag are both
+`27a34937c2aaee23d6e22bf60cee9b0075c16ad6`. GitHub confirmed the remote main,
+annotated tag object `97b33df657797febad348bce29e648d8d65c2c8a` and release
+asset metadata. The downloaded build manifest matched the published digest
+`4d6284f948dcc76f4392e10b64649c7102a42be468aad0b08f0ae973ca885a62` and
+identified the same source commit and CGO-disabled build flags.
+No executable was promoted or regenerated.
+[Exact owner prompt](../PROMPTS.md) · [Audit](REPOSITORY_AUDIT_V2.md) ·
+[Roadmap](../PANDAFISH_V2_ROADMAP.md)
 
-## Promoted research boundary
+| Stage 1 final artifact | SHA-256 |
+| --- | --- |
+| Roadmap | `6b4273c6f7395de03bc8dd245e145b306fe49d25d449f5e17ff9d8462fe744f5` |
+| Repository audit | `1854584235ac903c98b035cdf1c923a89b712ce3667736f2a956e4ef2e368c5c` |
+| Prompt ledger | `e785dfd33eaf869e9572fc738875adb745433ffae86147e845770569a52ee3f0` |
+
+The retained work is the staged workflow, repository audit, statistical and
+runner proposal, and search-controller/ponder plan. The stage replaces the
+project-wide v1.0 pause with explicit stage authorization. Legacy
+three-opponent screens and surrogate decisions are preserved in their own
+historical context. No candidate was implemented, rejected or promoted at
+Stage 1. The proposal sets aside a backend rewrite, unconditional legacy
+screens and speculative feature work. No new measurements or local-only
+experiment evidence were created. Charged game starts, benchmark CPU-hours
+and benchmark host wall-hours are all zero. Targeted root UCI, budget, rules
+and source-policy tests, the nested chess suite and focused research tooling
+tests passed on Go 1.25.0 darwin/arm64. The local evidence audit passed
+66 inventories and 4,436 entries, with the external v0.19 attachment outside
+this verification. No hosted workflow is tracked at the starting revision.
+The stage PR records final checks and the Git commit.
+[Documentation transition](../tools/research/validation/v2-stage-1/document-map-transition.json)
+
+Stage 2 starts only after Stage 1 is reviewed and merged and the owner
+authorizes the next stage. Use a fresh GPT-6.2-Sol High context. Open
+`development/v2-stage-2` from the verified merged main and record its exact
+starting prompt and baseline. The proposed limits are 6 CPU-hours, 4 benchmark
+host-hours and 512 starts, with no access to the Stage 6 reserve.
+
+1. Freeze the published v1.0 artifact and same-toolchain rebuild. Verify
+   checksum, source/tree and command identities, and save reproducible
+   fixed-depth UCI signatures. Run both modules' normal/race/vet checks
+   through the existing [validation-plan](RESEARCH_TOOLING.md) and check
+   pure-Go native and Linux ARM64 builds. Establish exact ordinary search
+   parity and classify the known draw-rule differences before any fixes.
+2. Extend the Go runner's clock and UCI transport first. Add fake-peer and
+   independent oracle tests for rule endings, replay, malformed output,
+   commands at the deadline and process cleanup. Reuse the existing
+   [tool boundaries](REPOSITORY_AUDIT_V2.md#native-go-runner-and-research-infrastructure).
+   Implement schedule manifests and pair recovery next, then validate
+   [fixed-sample reporting](../tools/benchmark/README.md#analysis-and-decisions)
+   against published pair bins and controlled examples.
+3. Isolate per-search session ownership and time input under the current UCI
+   controller. Preserve ordinary and legacy ponder transcripts and fixed-depth
+   decisions. Build genuine hit transition and reply prediction in Stage 5,
+   under its own feature gate. [Pondering plan](ENGINE.md#v2-pondering-plan)
+4. Pin a licensed ancestry-aware opening source, finish overlap/exclusion
+   checks, seal 192 independent final families, and run bounded incremental
+   clock and identity pilots on M2. Record paired variance, clock tails,
+   RSS and usable slots. Freeze accepted Stage 2 source and the actual
+   invocation and recovery instructions before recommending Stage 3.
+
+Open risks are the availability of adequate independent opening families and a
+pinned replay oracle, actual M2 throughput and variance, validated interval
+coverage, short-clock/stalled-process behavior and native Pi authorization.
+The published binary's parity with a rebuild and credential-free wrapper
+integration still need verification at their defined stages. Stage 2 is
+ready for authorization and implementation of foundations. It has yet to
+qualify a competitive match profile.
+
+## Historical v1.0 research checkpoint
+
+v1.0 marked the stable-engine milestone and the close of that research
+program. Release publication did not authorize a next experiment, live
+session or deployment. The following decisions retain their original gates
+and evidence.
+
+### Promoted research boundary
 
 v1.0 promotes [protected queen-contact defense](../tools/benchmark/research/v0.24-contact-threat/README.md),
 researched against tagged v0.23 (`28948e7473251d950003ec1f966f0cf26369b817`).
@@ -40,7 +108,7 @@ no SEE omissions during defense. Other evaluation/search policies remain.
   source identity, version-only integration smokes and platform build limits.
   Release archives and checksums are GitHub assets; binaries stay outside Git.
 
-## Preserved work and future starting point
+### Preserved work and consumed inputs
 
 [Investigation summary](RESEARCH_V024.md), [original audit](REPOSITORY_AUDIT_V023.md),
 [historical ranking](NEXT_ENGINE_ASSESSMENT_V023.md), [version history](HISTORY.md)
@@ -59,7 +127,5 @@ All original failures/source versions and inventories remain preserved.
 Consumed recent cohorts: streams122/123 (seeds2026112122/2026112123;142/148 roots),
 124/125 (2026112201/2026112202;144/144),126 (2026112204;129),127 (2026112205;138),
 plus all prior/public/newer/live/warm/oracle controls and contact witnesses.
-If research resumes, review resolved exclusions; a new seed alone is not
-independence. Use the [workflow](RESEARCH_WORKFLOW.md) and
-[Go tooling map](RESEARCH_TOOLING.md), with v1.0 as the released baseline.
-Preserve failed gates and avoid broad fitting or variant sweeps.
+Carry resolved exclusions into v2 family allocation. A new seed alone is
+insufficient for independence. Preserve these gates and original evidence.

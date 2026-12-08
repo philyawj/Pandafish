@@ -1,11 +1,12 @@
 # Developer tools
 
-Pandafish v1.0 is the stable milestone. Active engine development is paused;
-the tools and preserved evidence remain available for reproducibility and
-deliberately scoped future work. See the [project state](../README.md#milestones-and-plans).
+Pandafish v1.0 is the stable milestone. Use the
+[stage roadmap](../PANDAFISH_V2_ROADMAP.md) and
+[research checkpoint](../docs/RESEARCH_CHECKPOINT.md) to identify the active
+scope. Legacy tools remain available for evidence reproduction.
 
 These Go tools live in the engine's module but build as separate programs.
-Run their commands from the repository root. `go build -o pandafish .` builds
+Run their commands from the repository root. `CGO_ENABLED=0 go build -o pandafish .` builds
 only the engine, and `go test ./...` checks the root module's Go packages.
 The separate chess module also requires `go -C third_party/chess test ./...`.
 The research validation plan and benchmark validation include nested tests/vet;

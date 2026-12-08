@@ -6,7 +6,7 @@ v1.0 adds a bounded protected queen-contact query and actual-defense verificatio
 using the existing legal-move and child-state APIs. Original general rules APIs
 remain intact. See the [engine guide](ENGINE.md) and
 [implementation/evidence](../tools/benchmark/research/v0.24-contact-threat/README.md).
-Active development is paused at the [v1.0 milestone](../README.md#milestones-and-plans).
+The [v2 audit](REPOSITORY_AUDIT_V2.md) assesses the backend for the next stages.
 
 The preceding v0.23 state is summarized below; the original v0.17 account remains
 historical context rather than a current implementation specification.

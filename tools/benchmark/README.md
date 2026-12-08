@@ -1,6 +1,6 @@
 # Local benchmarks
 
-v1.0 marks the stable-engine milestone and development pause. It promotes
+v1.0 marked the stable-engine milestone and development pause. It promoted
 [protected queen-contact defense](research/v0.24-contact-threat/README.md):
 24W/6D/20L (54%) vs v0.23, 33W/0D/17L (66%) vs Skill 3, and35W/7D/8L (77%)
 vs pinned Sacrifice,50 games each, all three concurrent. All150 finish without
@@ -8,16 +8,14 @@ forfeits and replay legally. Cost rises5.180% on the fixed workload. The narrow
 direct lead is not a reliable general-strength or Elo estimate. All prior
 failures remain in the [investigation summary](../../docs/RESEARCH_V024.md).
 [Release validation](../research/v1.0-validation.md) records version-only smokes
-and platform build limits. No new experiment, larger confirmation or live play
-starts during the development pause.
+and platform build limits.
 
-
-Current baseline: **v1.0**. Routine development screens use 25 color pairs
-against v1.0, Skill 3 and pinned Sacrifice, all three concurrent on a suitable
-host. Start with [the current checkpoint](../../docs/RESEARCH_CHECKPOINT.md),
-[ranked assessment](../../docs/NEXT_ENGINE_ASSESSMENT_V023.md) and
-[storage policy](../../docs/EVIDENCE_STORAGE.md). The release narratives and
-their former next-step recommendations below are historical records.
+For v2 start with [the current checkpoint](../../docs/RESEARCH_CHECKPOINT.md),
+the [charter](../../PANDAFISH_V2_ROADMAP.md) and the protocol below. The
+existing CLI instructions, three-opponent routine, previous-release criterion
+and release narratives after this protocol describe the legacy fixed-movetime
+lane. Its archived results and decisions keep their original meaning. The
+[storage policy](../../docs/EVIDENCE_STORAGE.md) still applies.
 
 The benchmark owns match execution and writes Markdown at the results root;
 matchup subdirectories contain game evidence. Validation checks both Go modules.
@@ -32,6 +30,171 @@ This Go program runs local UCI matches separately from the engine. It reuses the
 [Live Lichess session archives and analyses](live/README.md) preserve real-game
 evidence separately from controlled matches. Capture and analysis code lives
 in `tools/lichess/`.
+
+## v2 qualification protocol
+
+Stage 2 must qualify this lane in the existing Go runner. The current CLI
+supports the legacy `go movetime` profile only. The following requirements
+describe the proposed increment lane. Freeze commands, schema and acceptance
+fixtures in its Stage 2 handoff.
+
+### Baselines and resources
+
+- The primary reference is peeled v1.0 commit
+  `27a34937c2aaee23d6e22bf60cee9b0075c16ad6`. The published darwin/arm64
+  executable digest is `085346c77e8d4e0040a9002e4182714a9ff3cab950b6ed4e88b654ffa01624e3`.
+  Retain the archive and verify its build manifest and SHA256SUMS. Prefer a
+  clean same-toolchain source rebuild for primary comparisons, preserving a
+  separate identity and checking fixed-depth parity with the shipped binary.
+  Use the accepted stage-entry baseline for candidate trials and record each
+  newly accepted parent. Keep build inputs, Go/toolchain and module/tree
+  identities, exact argv, UCI advertisements and settings, binary/runner
+  hashes, host/power/OS and package-vs-rebuild identity. Use
+  `CGO_ENABLED=0 go build -trimpath -buildvcs=false` on both engine sides.
+  [Published build manifest](https://github.com/philyawj/Pandafish/releases/download/v1.0/build-manifest.json)
+- Use fresh processes per game, one search worker per engine,
+  `GOMAXPROCS=1` for Go engines, equal clocks, books and tablebases disabled,
+  and pondering off. v1.0 advertises no settable options. Use supported options
+  for other engines and record defaults and actual settings. Start with a
+  common audited 64 MiB peak sampled process RSS target, subject to a
+  pre-game Stage 2 host check. Record sampling cadence and maxima separately
+  from the engine's fixed cache size. Use a clean awake M2 on stable power
+  without live bots or concurrent heavy work. Start at one game slot.
+- Qualify `5+0.05` screening and `10+0.1` confirmation/final games (seconds).
+  Stage 2 identity pilots use up to 8 development pairs per clock per tested
+  slot configuration, with each pair playing both colors. Test a second slot
+  only if needed, using the same non-competitive pilot pairs for timing
+  comparison. Require complete pairs, independent replay, no unexplained
+  flags or process faults, balanced slot/order counts, and stable clock
+  tails and throughput. Identity scores alone cannot diagnose fairness.
+  Predeclare tolerable throughput loss, clock/latency tails and sampled RSS
+  thresholds before expanding concurrency. Characterize 3+2 and low-clock
+  safety separately. Use fixed-depth and internal node counts for
+  fixed-work checks while v1.0 lacks a UCI node cap.
+
+### Openings, clocks and recovery
+
+1. Pin a licensed source with game ancestry and document filters, source hash,
+   selection seed, schedule hash and consumed cohorts. A complete standard
+   startpos UCI move history preserves castling, EP and repetition context.
+   A licensed EPD source needs recovered ancestry or an explicitly justified
+   common start-history treatment, never a guessed reconstruction. Use the
+   first four plies as family keys and merge keys connected by transpositions
+   from ply four through the scheduled start. Canonical identity uses pieces,
+   turn, castling rights and effective legal en passant. Check the same
+   boundary against known consumed cohorts, exact positions and earlier
+   witnesses. Disclose coverage gaps and exclude untraceable sources when
+   they compromise independence. Sample one start per remaining component
+   for each paired experiment. Prior live/corpus openings and the legacy
+   ten-start suite are development evidence. A new seed alone gives no
+   independence. Start by checking the CC0 Stockfish `8moves_v3.pgn`
+   archive for usable full histories and remaining family capacity. The
+   Lichess CC0 opening dataset supplies an alternative sequence source.
+   Record the source revision and archive digest after selection. Report the
+   mix of 1.e4, 1.d4 and other starts before sampling and inspect coverage
+   after exclusions. [Stockfish books](https://github.com/official-stockfish/books) ·
+   [Lichess chess openings](https://github.com/lichess-org/chess-openings)
+2. Preallocate disjoint family pools for calibration/development, fresh
+   screens, each confirmation, optional transfers, integrated prequalification
+   and final. Reserve 192 accepted distinct final families before Stage 3.
+   Use a deterministic seeded schedule with immutable IDs, both colors,
+   balanced first color and balanced slots within a run. The owner or an
+   approved artifact store holds the final schedule under a checksum.
+   Commit the freeze identity, construction rules, counts and overlap audit.
+   Unseal only after Stage 6 freezes the exact candidate and protocol. Consume
+   the holdout once. Recovery uses the same starts. Results never select new
+   starts or authorize another use of the holdout.
+3. Send both clocks and increments in milliseconds. Measure elapsed
+   monotonic wall time immediately before sending the move transaction
+   (`position`, then `go`) through receipt of a complete valid `bestmove`
+   response. Timestamp arrival in the reader, preserve full internal
+   precision for charging and freeze a client-facing millisecond rounding
+   convention. Check overrun before crediting increment (clock at or below
+   zero flags); only an on-time legal move receives increment. No competitive
+   grace. Audit both pre/post clocks, elapsed time, side, raw output, errors
+   and terminal reason. Check boundary and blocked-I/O cases with controlled
+   Go UCI peers and an independent replay of the trace.
+4. Use standard automatic outcomes and a uniform immediate claim at an
+   already eligible threefold or 50-move state. Document that client policy,
+   including the distinction from claims by an intended move. No score,
+   move-count, tablebase or engine-opinion adjudication for competitive
+   decisions. A safety watchdog records unfinished play and prevents a
+   primary decision with missing pairs. Illegal moves, genuine flags or
+   engine crashes during play are recorded losses. Separately investigate
+   them as correctness or reliability issues. Startup/config errors block
+   the run and retain any charged attempts.
+5. Write the frozen run manifest before starting. Record each start durably
+   before launching its child work, with pair/color/attempt IDs. Persist
+   game outcomes and complete-pair checkpoints incrementally. On host or
+   session interruption, validate hashes and reconcile the manifest,
+   start records, complete pairs and remaining budgets. Preserve all
+   logs, keep qualifying complete pairs, and replay both colors of a pair
+   affected by independently verified infrastructure failure. A recorded
+   genuine engine fault remains a counted loss even if the other color
+   needs recovery. Carry that result forward rather than replacing it.
+   Distinguish missing evidence from verified infrastructure faults. Charge
+   all actual and conservatively logged starts. Keep child exit/kill and
+   stdout/stderr evidence for diagnosis. Require a complete primary sample
+   with a documented audit trail.
+
+External rules validation is independent of the shared local chess module.
+Use frozen known perft/ending vectors and a pinned separate rules/PGN
+executable for legal lists, terminal causes and complete game replay. Record
+oracle identity and disagreements. A bounded reference-runner test can check
+matched clock traces and strict replay behavior. Keep the Go runner as the
+canonical scheduler and evidence producer. [fastchess manual](https://github.com/Disservin/fastchess/blob/master/man.md)
+
+### Analysis and decisions
+
+| Lane | Frozen sample and rule |
+| --- | --- |
+| Screen | 32 fresh pairs at 5+0.05 versus accepted parent. Correctness, no unexplained faults and score at least 53% to advance. Triage only. |
+| Independent confirmation | 128 new pairs at 10+0.1 versus the same parent. Test mean score at most 50% against above 50%. Require two-sided 95% lower score bound above 50% and observed score at least 55%. |
+| Final primary | 192 new held-out pairs at 10+0.1 versus original v1.0. Same positive lower bound and 55% minimum observed score. One primary test. |
+| Secondary | Use disjoint families for any slower or fixed external-opponent check. Describe uncertainty. A credible material rollback signal (e.g. upper bound below 47% head-to-head against the parent on a representative slower profile) triggers review. Small checks establish neither equivalence nor noninferiority. |
+
+One reversed-color pair from one independent family is one observation. Compute
+its score as total candidate points divided by two and report all five bins
+(0, .25, .5, .75, 1), W/D/L, score, family count, faults and excluded attempts.
+Use a fixed-size two-sided percentile interval for the mean, obtained by
+convolving the five-bin empirical distribution once per sampled pair. The
+2.5% and 97.5% quantiles are the first attainable means at which the cumulative
+probability meets the quantile. For fewer than ten observations outside
+the modal bin, use the conservative bounded-mean Hoeffding interval clipped
+to [0,1], with half-width `sqrt(log(40)/(2*n))`. Report method and any
+sample limits. Local logistic Elo may be reported from mean and endpoints
+where finite, with the score and interval as the primary evidence.
+
+Stage 2 validates scoring, convolution and fallback against hand-checkable
+and reference examples (including Pandatran's published bins). Use bounded
+Go simulation or small exact cases to check interval coverage and false
+promotions across balanced, draw-heavy, skewed and heterogeneous families at
+the planned N. Record assumptions and tolerances before exercising the
+decision on a candidate. If the method fails validation, resolve it before
+Stage 3 with a documented owner-reviewed rule. Opening-family independence
+and representative selection govern the scope of the inference.
+[Fishtest paired outcomes](https://official-stockfish.github.io/docs/fishtest-wiki/Fishtest-Mathematics.html) ·
+[Pandatran confirmation](https://github.com/philyawj/Pandatran/blob/9e7c4e976be2e3f3ba96eb03fcf416cc13f181b1/benchmarks/CONFIRMATION.md)
+
+No pooling screens and confirmations, outcome-triggered extensions or
+interim interval decisions. Fixed-sample intervals are per-test, so report
+all attempted candidates and require a new integrated holdout. A capped or
+incomplete run is inconclusive unless the declared fixed sample completed.
+Predeclare multiplicity handling before adding any primary claim. Keep
+Pandatran/Pandamizu and slower comparisons secondary. A necessary correctness
+fix uses a correctness gate and records playing impact. An exact-work change
+uses independent move/score/completed-depth/node/PV parity where available,
+alternating timing batches and allocation/RSS checks. For a performance
+claim freeze a meaningful threshold against measured noise before the trial.
+Neither lane establishes Elo without independent strength evidence.
+
+For planning, the normal approximation requires a lead about
+`(1.96 + 0.84) * pairSD / sqrt(n)` for 80% power against even before
+the observed-score floor. Pair SD of 0.30–0.35 implies roughly 7.4–8.7
+percentage points at 128 pairs and 6.1–7.1 at 192. These are assumptions,
+not Stage 1 measurements. Stage 2 estimates precision and runtime from
+development data and known benchmarks. Record cumulative CPU/wall/starts,
+failed trials and immutable raw evidence for each frozen run.
 
 ## Routine workflow after v0.13
 

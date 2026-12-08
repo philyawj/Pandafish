@@ -103,3 +103,72 @@ searches cancel old work. `go infinite` holds its result until `stop`.
 original limits. Pondering remains disabled in the example configuration.
 Invalid recognized search limits produce an `info string` error; unknown
 commands and unsupported engine options are ignored.
+
+## v2 pondering plan
+
+Stage 2 should establish search-session ownership under the existing controller
+and keep v1.0's non-ponder fixed-depth and transcript behavior covered.
+Stage 5 is the feature stage. Current controller serialization and worker join
+already protect mutable caches. The main changes are a hit-aware clock inside
+an active worker and verified two-ply reply reporting. Moving ownership and
+ordinary cancellation tests earlier protects the Stage 2 baseline before any
+competitive work. Keep one search worker and the same rules backend.
+
+| Transition | Proposed Go behavior |
+| --- | --- |
+| UCI handshake / setoption | Advertise `option name Ponder type check default false`. Accept the setting without launching speculative work. Start pondering only on explicit `go ponder`, including for a protocol-capable caller that did not set the hint. No unsolicited work in the default client path. |
+| Start the request | Controller snapshots the supplied root and full repetition history including the predicted move. One worker owns the position caches, game TT, mutable search data, per-ply state, nodes and completed result. Give each request a generation and one publication right. Keep the controller as sole stdout/protocol owner. |
+| Search / finish before hit | Perform actual iterative work on the supplied board without charging the engine clock. Park when the request's depth/work bound or terminal position finishes. Hold the latest legal result and remain ready for hit or stop, with no busy polling and no bestmove released. Keep a depth cap and one worker even without a deadline. |
+| Hit | Publish a synchronized hit event carrying a monotonic receipt timestamp and immutable ordinary budget derived from the supplied clock/increments. The worker observes it at iteration and node stop boundaries. Keep the same active generation, stack if live, root order, completed iteration, nodes and TT. Set soft/hard cutoffs relative to hit receipt, including handling the event after the time already ran out. Release a completed held result promptly when no further work is allowed. Apply a valid depth or infinite limit concurrently with the ordinary clock rules. |
+| Stop / miss | Cancel and drain exactly one active reply for the predicted board on explicit `stop` before or after hit. The client's miss path explicitly stops/drains, supplies actual history and starts a new generation. Superseding position/newgame/go preserves existing silent-cancellation behavior and suppresses stale output. Join before reusing cache access; clear game state on new game as today. A stray hit or repeated stop is harmless. |
+| Quit / EOF | Cancel, wake any parked worker, join and exit promptly. Suppress unfinished output on teardown, consistent with the current interface. Cover input reader cleanup with pipe/EOF tests and subprocess checks. |
+| Prediction in normal output | Keep a reply from a completed best-move line, with a disciplined two-ply PV or equivalent explicit reply path. Reapply the selected move and validate the predicted opponent reply independently against legal moves from the child board and supplied history. Omit the suffix at terminal positions or when no valid continuation is known. A TT bound or interrupted iteration alone cannot supply a prediction. Output `bestmove MOVE ponder REPLY` when qualified. |
+
+Use a single synchronization boundary for publishing hit state. Mutable search
+fields remain worker-owned, and a completed held result transfers by a
+channel. Test that cancellation, natural completion and hit cannot each
+publish a reply. Use a deterministic worker observer in Go test fixtures to
+prove generation continuity, work before the hit, retained depth/nodes and
+post-hit expansion where time permits. A warm TT after a restart cannot pass
+that test. Track speculative time and charged time separately in telemetry.
+Use stable ordinary depth, score, nodes and move comparisons to identify any
+unintended impact from tracking the predicted reply.
+
+### Pondering qualification
+
+- Use raw pipes and scripted Go peers with controlled clocks. Cover hit
+  immediately, during an iteration and after parked completion; stop before
+  and after hit; miss with disjoint legal moves; terminal and restricted
+  root output; legal special-move predictions; repeat hit/stop, replacement,
+  new game, ping and quit/EOF. Include bad/unknown options, default-off
+  transcripts and seeded randomized command sequences (target 1,000).
+  Run normal and race tests. Confirm that no parked sessions or search
+  goroutines accumulate and no premature, duplicate or stale bestmove
+  reaches the client.
+- Use a controlled clock for the boundary between pondering and own-clock
+  use, including hit at 0–10 ms remaining with and without increment on both
+  colors. Require prompt legal fallback or the completed result and verify
+  no pre-hit charge. Use native M2 real-clock smoke at low clocks and 3+2.
+  Target p99 ping/stop under 50 ms unloaded and 100 ms with one defined
+  CPU-bound competitor. Keep worst observed latency, pre-increment margins
+  and faults. Measure parked CPU over 10 seconds (target <1% of a core) and
+  report bounded RSS and goroutine counts during the Stage 6 30-minute soak.
+  These targets describe the measured tests. Real clock flags fail the
+  safety lane pending diagnosis even if latency percentiles meet target.
+- Pin the actual external lichess-bot and chess dependency. One inspected
+  candidate is lichess-bot `baa2b7e78320b99125a91c2b1805bb7a5c4fb6ea`
+  (2026.11.12.1). Use offline event/clock fixtures through the actual
+  wrapper with isolated disposable settings, no token and no network.
+  Verify the first-turn no-ponder exception, a subsequent legal predicted
+  move, wire-level hit, miss stop/drain, reconnect, teardown, and a default
+  ponder-off control. Record client and dependency pins, wire logs, case
+  IDs, budgets and legality verdict. Keep fixture/orchestration source Go
+  and execute the existing client as an optional external validation subject.
+  If the real wrapper check cannot run, report it pending at the feature
+  gate. [Pinned lichess-bot wrapper](https://github.com/lichess-bot-devs/lichess-bot/blob/baa2b7e78320b99125a91c2b1805bb7a5c4fb6ea/lib/engine_wrapper.py)
+
+Keep all primary strength matches ponder-disabled. Treat local wrapper and
+race results as feature qualification. Native Pi runtime and live operation
+require separate authorization.
+[UCI protocol](https://backscattering.de/chess/uci/) ·
+[Pandamizu's qualification design](https://github.com/philyawj/Pandamizu/blob/1d1ca651fb2a4c66e22612f3e85ad9281a0d51fe/docs/UCI.md#ponder-state-transitions)

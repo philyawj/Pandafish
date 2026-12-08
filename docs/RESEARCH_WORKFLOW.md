@@ -1,60 +1,56 @@
 # Engine improvement research workflow
 
-Active engine development is paused after the v1.0 milestone. This workflow
-applies when research is explicitly resumed; its existence does not start a new
-experiment, data collection or live session. See the
-[current checkpoint](RESEARCH_CHECKPOINT.md) for the preserved stopping point.
+The v1.0 release ended the previous research program. The
+[v2 charter](../PANDAFISH_V2_ROADMAP.md) sets the staged path forward. The
+[checkpoint](RESEARCH_CHECKPOINT.md) records current authorization, starting
+identities and next actions. A stage starts after explicit authorization and
+acceptance of the preceding gate. A request to find an improvement inherits the
+approved scope, baseline, compute limits and match protocol. Live evidence
+can suggest hypotheses, and live play requires its own authorization.
 
-“Find the next improvement” requests use this workflow unless the request states
-a different scope. Begin from the latest released engine on a research branch.
-Review recent results alongside earlier failed attempts and rank opportunities
-again. Prefer a substantive, evidence-supported opportunity; the previous ranking
-is not a checklist and a familiar feature is not automatically a new hypothesis.
-Treat live games as one evidence source alongside controlled screens, current
-profiles and earlier research directions; live-derived ideas do not automatically
-outrank those alternatives.
+1. Begin from the frozen accepted baseline. Reassess recent results and failed
+   work. Select one mechanism with a concrete opportunity, correctness
+   boundary, candidate cost, sample and decision rule. Record what changed
+   if revisiting an old idea. Separate development witnesses from untouched
+   confirmation and final families.
+2. Exercise targeted correctness and opportunity tests first. Diagnose actual
+   timed choices and reference disagreements when relevant. Accept valid
+   alternatives of comparable quality. Use cheap exact-work and equal-clock
+   controls suited to the hypothesis. Treat prior teacher-loss and cost
+   thresholds as historical gates. Adopt a surrogate for v2 only when the
+   preregistration explains its decision value.
+3. Use the [Go tooling map](RESEARCH_TOOLING.md) for deterministic execution,
+   polling, comparisons, calculations and evidence handling. Keep one canonical
+   event/observation record and compact summaries under the
+   [storage policy](EVIDENCE_STORAGE.md). Save negative, adverse and
+   inconclusive results and immutable candidate source/hash. Restore
+   the accepted playing baseline before trying a new mechanism.
+4. Apply the [v2 match protocol](../tools/benchmark/README.md#v2-qualification-protocol)
+   once Stage 2 qualifies it. Run a bounded primary screen and independent
+   confirmation only if the declared screen advances. Retain all failures.
+   The three-opponent concurrent 50-game suite and its direct practical gate
+   belong to the historical fixed-per-move lane. Apply them when explicitly
+   reproducing that lane, with unchanged labels and original decisions.
+   The v0.22 surrogate exception was a pre-game research decision and its
+   original failed gate remains false.
+5. Follow the stage budget and stop conditions. Preserve matched-work quality
+   and scope an exact-work gate independently from strength. Save progress
+   before an interruption and resume only the same protocol on the remaining
+   budget. Never use confirmed/held-out data to select the candidate.
+6. Keep the compact handoff current. Present the proposed promotion or retained
+   baseline, supporting evidence, failed alternatives and limitations in the
+   authorized stage PR. If publication is outside scope, stop with the local
+   recommendation. The earlier stop-before-commit rule still applies when
+   commit/push/PR are outside authorization. The owner reviews and merges, and
+   a new stage needs fresh authorization.
 
-Follow [the tooling map and flowchart](RESEARCH_TOOLING.md). Reuse the shared Go
-plans, runner, summaries, snapshots and inventories instead of creating duplicate
-per-attempt drivers. Read the current compact checkpoint before raw archives.
-Reserve model reasoning for selection, diagnosis and review; do not use model
-agents for polling or arithmetic. Keep all scientific gates and adverse evidence.
+## Per-trial record
 
-1. State one hypothesis, its mechanism, correctness boundary, cost/quality
-   criteria and reasons for choosing it before measuring its outcome. Diagnose
-   saved mistakes before assigning a cause. Separate development cases from
-   untouched final controls; accept comparably good moves rather than requiring
-   a particular reference move.
-2. Implement and validate correctness, realistic computational cost and actual
-   equal-time decisions. Use Go for all source, including research drivers.
-   Preserve raw measurements, source identities, controls, adverse outcomes and
-   uncertainty. Functional improvements are distinct from measured strength.
-3. Archive an unpromising implementation and its findings without promoting it.
-   Restore the released playing code before a different hypothesis. Keep every
-   attempt on the research branch, reassess the ranking and continue without
-   requesting approval merely because an attempt failed. Do not rerun unchanged
-   candidates to obtain a preferred score or relabel failed gates as passed.
-4. A promising candidate receives the standard 50-game-per-opponent screen
-   against the tagged previous release, Stockfish Skill 3 and pinned Sacrifice,
-   with all three matchups concurrent. Preserve every game and failure. Do not
-   automatically start a larger confirmation; recommend it only when justified
-   by the reviewed result. Follow the [benchmark guide](../tools/benchmark/README.md)
-   for exact profiles and the previous-release criterion.
-   For an exact-value efficiency change with a failed decision surrogate,
-   follow the tooling guide's matched-depth review and explicit pre-game
-   exception procedure before deciding whether one research screen is justified.
-   The original gate remains false and must be disclosed in the final review.
-5. When a candidate merits promotion, present the implementation, tests, equal-
-   time evidence, complete screen, rejected predecessors and material limits.
-   Stop before committing, pushing, opening a PR, merging or releasing unless
-   those actions have separate explicit authorization. Do not start live games.
-
-This authorizes continued local research within the requested investigation,
-not an unlimited publication or deployment sequence. Reassess after every
-meaningful result. If progress requires unavailable information or resources,
-state the concrete blocker and completed evidence rather than inventing a
-promotion recommendation. Publication follows [RELEASING.md](../RELEASING.md).
-
-A sufficient future request is: **“Find the next improvement using the standard
-research workflow.”** A target such as “for v0.24” may be included. The checkpoint
-remains a recommended candidate before commit unless the request changes it.
+Record stage/ID, hypothesis/rationale, parent and candidate source and binary
+identities, preregistered gates and commands, oracle and opening identifiers,
+settings, host and budgets before work. Append actual checks, complete pairs and
+W/D/L, score/interval, CPU/wall/starts, timing/RSS, faults, excluded attempts,
+artifact hashes/locations, decision (accepted, rejected, inconclusive or
+interrupted), open issues and next action. Retain resolved exclusions and the
+remaining budget in the checkpoint. Do not reset budgets or repeat a
+completed measurement after a session interruption.

@@ -34,11 +34,12 @@ Go 1.25 or newer is required:
 ```sh
 git clone https://github.com/philyawj/Pandafish.git
 cd Pandafish
-go build -o pandafish .
+CGO_ENABLED=0 go build -o pandafish .
 go test ./...
 ```
 
-On Windows, use `go build -o pandafish.exe .`. Build on the target machine or use
+On Windows, set `$env:CGO_ENABLED = "0"` in PowerShell and run
+`go build -o pandafish.exe .`. Build on the target machine or use
 the matching release archive. Contributor checks include the separate chess
 module; see [CONTRIBUTING.md](CONTRIBUTING.md).
 
@@ -77,23 +78,15 @@ configuration stay outside Git.
 | [Developer tools](tools/README.md) | Benchmarking, recording and evidence tools |
 | [Evidence storage](docs/EVIDENCE_STORAGE.md) | Existing archives and leaner future records |
 | [Contributing](CONTRIBUTING.md) | Go-only source rules and validation workflow |
+| [v2.0 roadmap](PANDAFISH_V2_ROADMAP.md) | Staged plan, audit and qualification gates |
 
 ## Milestones and plans
 
-**v1.0 marks a stable, usable engine and a pause in active development.**
-The milestone recognizes:
-
-- A working, tested UCI chess engine.
-- Reproducible benchmarks and preserved research.
-- Clear documentation and known limitations.
-- A stable scope worth preserving.
-
-Development is reaching diminishing returns within the current search and
-evaluation design. v1.0 is being released as the stability milestone for this
-work. GoPandaFish and other Panda Bots will use the engine to play on Lichess.
-Future engine development is currently on pause while effort focuses on other
-projects. Any return to development will begin with a deliberate scope review;
-no next experiment or live session starts automatically.
+**v1.0 remains the stable release and the primary reference for v2.0.**
+The milestone closed the earlier engine research program. The
+[v2 roadmap](PANDAFISH_V2_ROADMAP.md) specifies separately authorized stages,
+starting with a documentation and evidence audit. Implementation begins only
+after owner review and explicit Stage 2 authorization.
 
 The release includes bounded queen-contact threat defense. Its standard screen
 passes the project's practical gate, but the small lead does not establish a

@@ -3,10 +3,17 @@
 Use a branch and PR for each release. Keep source changes, tests, documentation,
 and benchmark evidence together. Run commands from the repository root.
 
+For v2 use the [stage gates](PANDAFISH_V2_ROADMAP.md#six-stages) and
+[held-out protocol](tools/benchmark/README.md#v2-qualification-protocol).
+The v1 comparison and smoke commands below preserve the historical profile.
+The owner reviews and merges each stage and authorizes tagging, publication
+and deployment separately. A documentation-only stage uses provenance and
+diff checks appropriate to that stage.
+
 ## Prepare and review
 
-1. Implement the increment and add focused tests. For changes to move selection
-   or time allocation, follow the
+1. Implement the increment and add focused tests. For historical reproduction
+   of changes to move selection or time allocation, follow the
    [benchmark workflow](tools/benchmark/README.md#test-a-development-candidate):
    starting after v0.13, run 50 games each against the previous release,
    Stockfish Skill 3, and pinned Sacrifice, with all three matchups concurrent.
@@ -58,16 +65,18 @@ and benchmark evidence together. Run commands from the repository root.
    Its two-game previous screen may return a blocked decision; inspect all six
    saved games for integration failures instead of rerunning for a better score.
 
-   These explicit stages check all three integrations without treating a
+   These v1.0 examples check all three integrations without treating a
    two-game smoke score as a new strength gate. They supplement the already
    reviewed candidate comparisons (100 games per opponent through v0.13;
    50 per opponent afterward).
 
    Also perform the local lichess-bot wrapper check when using that client.
    These checks do not start a live bot or play online games. If engine behavior
-   changes after testing, repeat the routine comparison for the new candidate.
-5. Inspect the staged files, commit, push, and open a PR describing the change
-   and checks performed. Review and merge the PR into `main` before tagging.
+   changes after testing, qualify the new candidate under the applicable
+   predeclared comparison protocol.
+5. Inspect the staged files, then commit, push and open the authorized PR
+   describing the change and checks performed. Owner review and merge into
+   `main` precede separate tag and publication authorization.
 
 ## Tag and publish after merge
 
