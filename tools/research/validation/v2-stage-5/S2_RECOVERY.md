@@ -26,3 +26,22 @@ with `qualified-runner increment -resume -dir DIRECTORY` after a
 quiet-host check. Retain the 51 complete pairs and add all attempts
 needed to finish the originally scheduled 128 pairs. Independently
 replay and aggregate after both slots complete.
+
+## Second interruption
+
+Both slots resumed after quiet-host checks and verified the same
+manifests. Later snapshots measured sustained Spotlight activity
+above one core. The original runners paused again after 541 additional
+occupied host-seconds. The replay input remained the original fixed
+sample.
+
+| Slot | Complete pairs retained | Charged starts | Cumulative superseded starts |
+| --- | ---: | ---: | ---: |
+| 1 | 33 | 68 | 2 |
+| 2 | 35 | 74 | 4 |
+
+The total at the second pause was 68 complete pairs, 142 starts and
+zero engine faults. After a new quiet AC preflight, the same two slots
+resumed to finish the remaining 60 pairs. All six superseded starts
+remain charged. The long idle hold stays outside occupied benchmark
+time.
