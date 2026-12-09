@@ -58,10 +58,10 @@ context. Stage 4B's direct v1.0 evidence is pending.
 ## Recovery checkpoint
 
 The last isolated screen consumed Stage 4 rows 65–96, completing all
-128 reassigned isolated development families. H5 is frozen on Stage 3
+128 reassigned isolated development families. H5 uses Stage 3
 confirmation rows 1–32 reassigned for development. macOS media
-analysis interrupted clean host availability after H4, before H5
-started. Continue controlled play only after an idle host preflight.
+analysis delayed dispatch after H4. The frozen H5 match began after
+the quiet M2 preflight at 22:37 local time.
 The two independent qualification samples remain available as
 assigned in the protocol.
 [Measurement and recovery](../tools/research/validation/v2-stage-4b/RUNBOOK.md)
