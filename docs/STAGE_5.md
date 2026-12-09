@@ -36,8 +36,9 @@ ordinary moves, scores, completed depths and nodes matched H5. The median
 search-time ratio was 1.010, within the prospective regression gate.
 [Pondering evidence](../tools/research/validation/v2-stage-5/PONDER.md)
 
-Neither marginal candidate is eligible for promotion yet. Run the frozen
-S1 guarded-null screen and the S2 root-only scout follow-up before
-selecting the integrated playing configuration. Integrated prequalification
-and release-candidate freeze remain pending. The Stage 6 schedule stays
-sealed and unplayed.
+S1 guarded null pruning scored 46.09% over 64 games against H5
+and was retired. S2 root-only scouts scored 57.03% over 64 games,
+advancing to its 256-game independent confirmation. Both screens
+independently replayed every game. Integrated prequalification
+and release-candidate freeze remain pending. The Stage 6 schedule
+stays sealed and unplayed.

@@ -1,0 +1,13 @@
+=== RUN   TestContactGeneratorOracle
+--- PASS: TestContactGeneratorOracle (0.07s)
+=== RUN   TestPonderWireRandomized
+    ponder_test.go:216: passed 1000 sequences, PCG seeds 2026120905 and 2026120906, goroutines before=2 after=2
+--- PASS: TestPonderWireRandomized (0.07s)
+=== RUN   TestSearchMoveOracle
+    research_independent_oracle_test.go:118: Independent moves/tags, child FEN/hash, status and depth2 perft pass on 596 positions
+--- PASS: TestSearchMoveOracle (0.13s)
+PASS
+ok  	github.com/philyawj/Pandafish	0.606s
+real 1.68
+user 1.29
+sys 0.35

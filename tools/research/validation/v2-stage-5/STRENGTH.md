@@ -43,6 +43,16 @@ These observations support the allocated 10+0.1 comparison.
 [Frozen source](s1-source.patch) · [Development fixture](s1-functional.txt)
 · [Deep verification](s1-deep.txt) · [Match plan](s1-screen-plan.json)
 
+S1 scored **46.09%** against H5, with 21 wins, 17 draws and 26 losses
+and a paired 95% interval of 39.06%–53.13%. The pair bins were
+3/4/21/3/1. All 64 games independently replayed with zero faults,
+exclusions or forced exits. The minimum clock margin was 863 ms and
+peak sampled RSS was 20,368 KiB. A brief Quick Look CPU spike cleared
+on recheck. The complete sample retained both colors of all families.
+Compute charged 64 launches and 64 replays. The source misses the
+screen gate and is retired.
+[Canonical match records](s1-screen) · [Match receipt](s1-match.txt)
+
 ## S2 · root scouts with equal-depth table reuse
 
 The Stage 4B H3 package combined root scouts with deeper TT cutoffs. Its
@@ -61,8 +71,26 @@ The frozen S2 source is `b54d4f0c194478cde7c23f5bd0d9cd353e94afff`,
 Darwin ARM64 SHA-256
 `553902f050fd2c6d455f873e298ad78eeda2186f111ffa83416479e9cf423f24`.
 Focused search, TT, timing, terminal and protocol fixtures passed.
+The fixed-depth warm control visited 27,242,362 nodes over 1,145
+positions versus H5's 41,497,592, a 34.35% reduction at nominal depth
+five. Choices and scores can change with the earlier selective
+decisions exposed by the scout. Time from this unpaired diagnostic
+is descriptive. The effect is large enough to justify the allocated
+equal-clock screen.
 [Frozen source](s2-source.patch) · [Focused checks](s2-functional.txt)
-· [Match plan](s2-screen-plan.json)
+· [Warm work report](s2-work-report.json) · [Match plan](s2-screen-plan.json)
+
+S2 scored **57.03%** against H5, with 30 wins, 13 draws and 21 losses
+and a paired 95% interval of 46.09%–67.97%. The pair bins were
+3/6/11/3/9. All 64 games independently replayed with zero faults,
+exclusions or forced exits. The minimum clock margin was 561 ms and
+peak sampled RSS was 18,336 KiB. The screen advances S2, the only
+advancing marginal candidate, to the single 128-pair 10+0.1 independent
+comparison. The confirmation uses the same S2 executable and H5
+reference. It consumes the freshly reserved Stage 5 confirmation
+families and shares no families with the screens or integrated sample.
+[Canonical screen records](s2-screen)
+· [Confirmation plan](s2-confirmation-plan.json)
 
 ## Further leads
 

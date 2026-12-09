@@ -65,3 +65,63 @@ Stage 5 decision rule to the measured score and intervals. The helper's
 Use the separately allocated 32-family integrated comparison only
 after selecting the accepted playing configuration. Keep every sealed
 Stage 6 family excluded and preserve the commitment.
+
+## Stage 6 handoff procedure
+
+After Stage 5 owner review, merge and separate Stage 6 authorization,
+verify the exact release candidate, the original v1.0 reference and the
+qualified runner against their source and native binary digests. The
+production source is the recorded candidate commit. Later evidence-only
+commits can carry handoff and publication records.
+
+Recheck the ciphertext commitment and reserve budget before the owner
+provides controlled access to the key. The fixed final comparison is
+192 reversed-color families, 384 games at 10+0.1, against original
+v1.0 with pondering disabled. Assign balanced 96-family shards before
+launch and freeze both runner manifests. Follow the original recovery
+procedure against the same manifests. Complete all games and run
+independent `increment-audit` for each shard with the pinned oracle.
+Compute one interval from the pooled five pair bins. The gate requires
+at least 55% observed score, a two-sided paired 95% lower bound above
+50%, and all predefined reliability checks.
+
+After authorization and schedule freeze, use these invocations for
+each already assigned slot. Supply the exact frozen source hashes,
+shard path and seed, and slot ceilings from the campaign plan.
+
+```sh
+GOMAXPROCS=1 caffeinate -i "$qualified_runner" increment \
+  -dir "$slot_directory" -openings "$frozen_slot_openings" -seed "$frozen_slot_seed" \
+  -candidate "$release_candidate" -candidate-revision "$release_candidate_commit" \
+  -reference "$original_v1" -reference-revision 27a34937c2aaee23d6e22bf60cee9b0075c16ad6 \
+  -base-ms 10000 -inc-ms 100 -rss-ms 500 -starts 240 -game-wall 110s \
+  -wall "$slot_play_wall_limit" -cpu "$slot_cpu_limit" -host "$frozen_host_description"
+
+"$qualified_runner" increment -resume -dir "$slot_directory"
+
+"$qualified_runner" increment-audit -dir "$slot_directory" \
+  -stockfish "$pinned_stockfish" \
+  -stockfish-sha256 dc2f18c34ae962dff591b66147d220ec06e61d756b93d8a4f5e04fd8e55c251f \
+  -wall "$slot_audit_wall_limit"
+```
+
+Use the resume invocation only for an interrupted shard. Carry the
+existing Stage 4B aggregation and archival logic forward with the
+authorized 192-pair sample size. The qualified runner stays frozen.
+Allocate occupied play plus replay time inside the campaign ceiling.
+
+Budget 384 primary launches plus 384 independent replays. Retain up
+to 96 replacement starts and a conservative replay allowance for those
+attempts within the 960-start campaign reservation. The remaining 240
+charged starts are for mandatory runtime and fixture checks. Check the
+measured integrated projection before dispatch alongside the full
+Stage 6 reservation of 12 aggregate CPU-hours and 6 benchmark host-hours.
+The campaign uses at most 9 CPU-hours and 4.5 host-hours of that reserve.
+
+Run the required both-module, practical-clock, offline-client and
+sustained 30-minute native M2 qualification. The Stage 5 six-target
+builds establish cross-build coverage. Native Raspberry Pi and
+other-host runtime require separately authorized hardware and checks.
+Follow the release workflow after final qualification and owner review.
+[Stage 6 gate](../../../../PANDAFISH_V2_ROADMAP.md#6-release-qualification-packaging-and-review)
+· [Opening and key custody](../../../../docs/STAGE_2.md#opening-allocations-and-final-commitment)
