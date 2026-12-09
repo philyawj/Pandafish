@@ -35,6 +35,15 @@ func (b *Board) AttacksFrom(sq Square) []Square {
 	return result
 }
 
+// AttackMask returns the geometric attacks described by AttacksFrom in the
+// board's bit order (A1 is the most significant bit), without allocating a slice.
+func (b *Board) AttackMask(sq Square) uint64 {
+	if b == nil || sq < A1 || sq > H8 {
+		return 0
+	}
+	return uint64(bbForPieceAttacks(b, b.Piece(sq), sq))
+}
+
 func bbForPieceAttacks(board *Board, piece Piece, sq Square) bitboard {
 	occupied := ^board.emptySqs
 

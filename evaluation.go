@@ -1,8 +1,9 @@
 package main
 
 import (
-	"github.com/corentings/chess/v2"
 	"math/bits"
+
+	"github.com/corentings/chess/v2"
 )
 
 // All evaluation/search scores are centipawns. Mate exceeds any legal material
@@ -77,7 +78,8 @@ func phaseWeight(piece chess.PieceType) int {
 	return 0
 }
 func staticScore(position *chess.Position, perspective chess.Color) int {
-	pieces := position.Board().EvaluationPieces()
+	board := position.Board()
+	pieces := board.EvaluationPieces()
 	phase := 0
 	for index, mask := range pieces {
 		phase += bits.OnesCount64(mask) * phaseWeight(evaluationPieceTypes[index])
@@ -91,6 +93,7 @@ func staticScore(position *chess.Position, perspective chess.Color) int {
 			score += int(basePieceScores[phase][index][sq])
 		}
 	}
+	score += mobilityScore(board, pieces, phase)
 	if perspective == chess.Black {
 		return -score
 	}
