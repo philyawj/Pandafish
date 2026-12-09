@@ -67,10 +67,13 @@ completed pairs. The original two journals resumed after the host
 cleared and finished with 68 charged launches, including four
 superseded attempts. The frozen H5 primary began on the separate
 128-family Stage 4 confirmation allocation. The direct v1.0 lane
-is conditional on primary success.
+is conditional on primary success. A verified media workload
+interruption preserved the first 51 primary pairs at 23:28.
+The original primary journals remain available for quiet-host recovery.
 [Measurement and recovery](../tools/research/validation/v2-stage-4b/RUNBOOK.md) ·
 [H5 interruption](../tools/research/validation/v2-stage-4b/H5_RECOVERY.md) ·
-[Independent plans](../tools/research/validation/v2-stage-4b/CONFIRMATION.md)
+[Independent plans](../tools/research/validation/v2-stage-4b/CONFIRMATION.md) ·
+[Primary interruption](../tools/research/validation/v2-stage-4b/PRIMARY_RECOVERY.md)
 
 ## Provisional stack verification and resources
 
