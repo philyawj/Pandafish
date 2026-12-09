@@ -22,3 +22,11 @@ overhead. Disclose these resource and clock-policy differences with
 measured RSS. Report W/D/L, score, pair bins and paired interval for
 each direct comparison. Report finite logistic relative Elo estimates
 descriptively. The two samples stay separate from all primary comparisons.
+
+The [transfer harness patch](transfer-harness-source.patch) adds the
+16-pair sample size to the existing Stage 4B dispatcher. Sharding,
+archive, reporting and runner logic are unchanged. The built Go test
+helper SHA-256 is
+`6aab9378d419d1ac1add31e0a54a7a8496f459ad849705f2eae7c04b4cb292ae`.
+[Pandatran manifest](pandatran-plan.json)
+· [Pandamizu manifest](pandamizu-plan.json)

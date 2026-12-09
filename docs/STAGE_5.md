@@ -48,3 +48,13 @@ against original v1.0 is the remaining competitive gate. The Stage 6
 schedule stays sealed and unplayed.
 [Research results](../tools/research/validation/v2-stage-5/STRENGTH.md)
 · [Recovery](../tools/research/validation/v2-stage-5/S2_RECOVERY.md)
+
+The two clean candidate builds reproduced the native and Linux ARM64
+hashes. The integrated schedule has its own frozen plan. Native media
+analysis and video decoding exceeded the quiet-host preflight at
+dispatch, so the integrated sample is waiting for stable conditions.
+Stage debit through marginal research is 2.895 CPU-hours, 1.649
+benchmark host-hours and 902 charged starts.
+[Candidate identities](../tools/research/validation/v2-stage-5/CANDIDATE.md)
+· [Integrated plan](../tools/research/validation/v2-stage-5/integrated-plan.json)
+· [Entry ledger](../tools/research/validation/v2-stage-5/integrated-entry-ledger.json)
