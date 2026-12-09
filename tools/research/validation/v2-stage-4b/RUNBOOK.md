@@ -6,6 +6,13 @@ off and no heavy competing workload. Preflight on each match and profile,
 recording power, thermal state and top CPU users. Start no builds or
 other engine analysis during controlled play.
 
+Use an accessible Go build cache for clean exports and fixtures. The first
+v1.0 rebuild encountered the protected default cache and completed after
+selecting the existing workspace cache. The first H1 archive invocation
+selected the Stage 4 dispatcher binary, which lacked the archival test.
+The Stage 4 archival binary then copied the same independently replayed
+sample. No game was repeated to repair the archive.
+
 The original Stage 4 dispatcher implements alternating two-family
 shards, two simultaneous runners and the runner's frozen schedule.
 Its aggregation helper verifies both replay reports and computes the

@@ -9,7 +9,7 @@ H5 uses the unchanged H2 evaluator. Archive the traversal fusion
 and its parity evidence for later research.
 [Controlled result](h6-controlled-report.json) · [Performance receipts](h6-performance)
 
-The controlled batch used 153.95 occupied host-seconds and 153.93
+The controlled batch used 154.14 occupied host-seconds and 154.11
 CPU-seconds across its six measured arms. Go 1.25.0 Darwin ARM64
 produced source `054e21d00d7ce2198d7fe38c427da5f51fa36818` at
 SHA-256 `af5ce423622bd34c69bcee3497d17622c628b23cb587ef22fcc0b81b32e391ff`.
