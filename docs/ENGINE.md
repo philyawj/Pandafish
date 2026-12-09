@@ -75,6 +75,40 @@ mechanism does not solve every quiet threat. Material/placement values and the
 other released search rules remain unchanged. See the
 [implementation and limits](../tools/benchmark/research/v0.24-contact-threat/README.md).
 
+## Independently qualified Stage 4B playing baseline
+
+The v2 development engine uses a contextual tapered classical
+evaluation. The 24-point phase combines remaining knights, bishops,
+rooks and queens. Middlegame and endgame material and placement
+terms share this phase with occupancy-dependent bonuses. In
+centipawns, the material contributions before placement are
+100/120 for pawns, 320/306 for knights, 332/334 for bishops,
+505/535 for rooks and 950/970 for queens. The exchange estimate
+uses its existing material values.
+
+The evaluator scores supported and passed pawns, charges isolated
+and doubled pawns, and gives a bishop pair credit when it covers
+both square colors. It counts geometric mobility for knights,
+bishops, rooks and queens, filtered by friendly occupancy and
+enemy pawn control. Rook files, actual shield pawns and coordinated
+pressure near an enemy king with heavy pieces in play add context.
+The evaluation uses occupied bitboard geometry with fixed integer
+weights and no per-evaluation heap allocation.
+[Evaluation details](../tools/research/validation/v2-stage-4b/H2.md)
+
+Each worker tracks successful quiet moves by color and from/to
+square. Its stable ordering applies to the remaining quiets after
+the table hint, tactical moves and ply hints. At a narrow non-mate
+window, a sufficiently late ordinary quiet can be reduced by one
+ply outside check and away from sparse or repetition-sensitive
+positions. A reduced improvement or mate-band value receives a
+full-depth re-search. A reduced fail-low cannot establish a
+full-depth upper table bound. The worker uses the existing
+draw-sensitive table identity, legal move generator, root time
+policy and UCI session ownership.
+[Search details](../tools/research/validation/v2-stage-4b/H1.md) ·
+[Qualification](STAGE_4B.md)
+
 ## UCI commands and time allocation
 
 The engine accepts `position startpos` or `position fen ...`, optionally

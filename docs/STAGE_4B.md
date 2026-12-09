@@ -1,8 +1,7 @@
 # Pandafish v2 Stage 4B handoff
 
-**Stage 4B is in development.** The Stage 4 engine is the accepted
-playing baseline. The selected source must pass independent paired
-confirmation before promotion.
+**The H5 playing baseline passed independent confirmation.**
+The separate direct comparison to original v1.0 is pending.
 [Exact authorization](../PROMPTS.md#pandafish-v20--stage-4b-extended-autonomous-competitive-research-and-development) ·
 [Stage protocol](../tools/research/validation/v2-stage-4b/PLAN.md)
 
@@ -69,11 +68,28 @@ superseded attempts. The frozen H5 primary began on the separate
 128-family Stage 4 confirmation allocation. The direct v1.0 lane
 is conditional on primary success. A verified media workload
 interruption preserved the first 51 primary pairs at 23:28.
-The original primary journals remain available for quiet-host recovery.
+The original journals resumed at 23:38. All 128 expected primary pairs
+finished and independently replayed. The direct v1.0 dispatch is
+awaiting a quiet preflight.
 [Measurement and recovery](../tools/research/validation/v2-stage-4b/RUNBOOK.md) ·
 [H5 interruption](../tools/research/validation/v2-stage-4b/H5_RECOVERY.md) ·
 [Independent plans](../tools/research/validation/v2-stage-4b/CONFIRMATION.md) ·
 [Primary interruption](../tools/research/validation/v2-stage-4b/PRIMARY_RECOVERY.md)
+
+## Independent primary
+
+H5 scored **80.47%** at 10+0.1 against the accepted Stage 4 engine
+over 128 fresh color-swapped pairs. The paired 95% interval was
+75.59%–85.16%. The predeclared gate passed, with independent replay
+of all 256 counted games and zero engine faults. The 259 starts
+include three superseded launches from documented host recovery.
+The tested Darwin ARM64 binary is
+`81b8495fd5a31a3bd70606bbe8a8171e2002a61318cbb3313e8c40ecda99019b`.
+The source baseline is `4257dbbc06f85cd9400d5f6f151f85f1c12f5633`,
+with the exact Go rules tree
+`193413bc24472ec97184d05c49efa98117f7dc6b`. This qualification
+applies to its sample, opponent, clock and hardware.
+[Primary decision](../tools/research/validation/v2-stage-4b/PRIMARY_DECISION.md)
 
 ## Provisional stack verification and resources
 
