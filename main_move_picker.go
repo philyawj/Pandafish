@@ -105,6 +105,7 @@ func (picker *mainMovePicker) next() (chess.Move, bool) {
 		case 3:
 			if picker.moves == nil {
 				picker.moves = picker.worker.quietSearchMoves(picker.position, picker.ply)
+				picker.worker.history.order(picker.position.Turn(), picker.moves)
 			}
 			for picker.index < len(picker.moves) {
 				move := picker.moves[picker.index]
