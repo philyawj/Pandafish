@@ -62,9 +62,13 @@ The last isolated screen consumed Stage 4 rows 65–96, completing all
 confirmation rows 1–32 reassigned for development. macOS media
 analysis delayed dispatch after H4. The frozen H5 match began after
 the quiet M2 preflight at 22:37 local time.
+The renewed competing load at 22:47 prompted a graceful stop after 22
+completed pairs. Resume the original two journals after quiet preflight,
+retaining 48 already charged launches and both interrupted attempts.
 The two independent qualification samples remain available as
 assigned in the protocol.
-[Measurement and recovery](../tools/research/validation/v2-stage-4b/RUNBOOK.md)
+[Measurement and recovery](../tools/research/validation/v2-stage-4b/RUNBOOK.md) ·
+[H5 interruption](../tools/research/validation/v2-stage-4b/H5_RECOVERY.md)
 
 ## Provisional stack verification and resources
 
