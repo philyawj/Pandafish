@@ -7,11 +7,14 @@ at `9d569796010e3b19b243746521403bf8c4850af9`. The verified Stage 4
 engine, qualified runner and original v1.0 reference reproduce their
 frozen native hashes. Stage 4B uses a separate 20 CPU-hour, 10 host-hour
 and 1,800-start allocation drawn from unused Stage 3 and 4 capacity.
-The first screen tests history-ordered selective search. Contextual
-tapered evaluation and qualified TT/root search are the next experiments.
-The accepted playing baseline remains the Stage 4 engine pending fresh
-independent confirmation. Stage 5 and the sealed Stage 6 schedule remain
-reserved.
+History-ordered reductions scored 57.81% and contextual tapered
+evaluation scored 67.19% in separate 64-game development screens.
+All 128 games independently replayed with zero faults. Both candidates
+are eligible for provisional integration. Root scouts and deeper TT
+reuse, guarded null probes, and an exact-work evaluator refinement
+have separate diagnostics. The accepted playing baseline remains the
+Stage 4 engine pending fresh independent confirmation. Stage 5 and
+the sealed Stage 6 schedule remain reserved.
 [Exact owner prompt](../PROMPTS.md#pandafish-v20--stage-4b-extended-autonomous-competitive-research-and-development) ·
 [Frozen entry](../tools/research/validation/v2-stage-4b/ENTRY.md) ·
 [Stage protocol](../tools/research/validation/v2-stage-4b/PLAN.md) ·
