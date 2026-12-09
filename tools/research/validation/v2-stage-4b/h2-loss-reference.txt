@@ -1,0 +1,63 @@
+Native 1/8
+Native 2/8
+Native 3/8
+Native 4/8
+Native 5/8
+Native 6/8
+Native 7/8
+Native 8/8
+Reference 1/8
+Reference 2/8
+Reference 3/8
+Reference 4/8
+Reference 5/8
+Reference 6/8
+Reference 7/8
+Reference 8/8
+{
+  "by_turn_mean_loss_cp": {
+    "b": {
+      "baseline": 0,
+      "candidate": 0
+    },
+    "w": {
+      "baseline": 9.25,
+      "candidate": 12.75
+    }
+  },
+  "finite_cases": 8,
+  "mean_loss_cp": {
+    "baseline": 4.625,
+    "candidate": 6.375
+  },
+  "new_candidate_losing_mate_cases": [],
+  "passed": true,
+  "severe_over_300": {
+    "baseline": 0,
+    "candidate": 0
+  },
+  "timing_overruns": 0,
+  "worst_regressions": [
+    {
+      "id": "slot-2-attempt8-ply34",
+      "mean_loss_cp": {
+        "baseline": 37,
+        "candidate": 50
+      },
+      "regression_cp": 13,
+      "turn": "w"
+    },
+    {
+      "id": "slot-1-attempt7-ply148",
+      "mean_loss_cp": {
+        "baseline": 0,
+        "candidate": 1
+      },
+      "regression_cp": 1,
+      "turn": "w"
+    }
+  ]
+}
+real 4.85
+user 4.27
+sys 0.13

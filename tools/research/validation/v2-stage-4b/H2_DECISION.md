@@ -29,3 +29,11 @@ retained the exact exhaustive check for the quiet evasion and changed
 no playing code. Search cancellation, mirror, terminal, rules oracle
 and UCI controls passed before the screen.
 [Original fixture failures](h2-focused-initial.txt) · [Passing checks](h2-focused.txt)
+
+The loss-corpus choice probe yields a mean thresholded reference loss
+of 6.375 cp for H2 and 4.625 cp for entry on eight earlier development
+roots. It retains an adverse choice without an illegal move, new mate
+or overrun. The selected games and close sample timing give this a
+diagnostic role. Equal-clock play independently replayed the larger
+67.19% screen above.
+[Reference disagreement records](h2-loss-reference)

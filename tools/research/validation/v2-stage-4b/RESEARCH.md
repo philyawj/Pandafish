@@ -141,8 +141,9 @@ session features. In the 1,145-root warm production-path workload,
 H3's combined package cut 4.59% of nodes versus entry. H4 and H1
 visited identical warm trees at depth five. The H4 null threshold
 requires deeper narrow nodes than H1 typically encounters at that
-horizon. A deeper preflight measures real activation before deciding
-whether the H4 screen is informative.
+horizon. The production depth probes found near-zero savings at six
+plies and 22.14% fewer nodes at seven. The H4 clock changes prospectively
+to 10+0.1 to exercise that activation regime.
 [Cold signatures](cold) · [H3 warm receipt](h3-hold-warm.txt) ·
 [H4 warm receipt](h4-hold-warm.txt)
 
