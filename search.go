@@ -17,22 +17,18 @@ const checkEvasionDepth = 4
 // Cancellation is distinct from a score, so unfinished nodes never affect ties.
 type searcher struct {
 	contactPass, contactChild chess.SearchPosition
-	nullPosition              chess.SearchPosition
 	positionBuffers           []*chess.SearchPosition
 	moveBuffers               [][]chess.Move
 	rankBuffers               [][]moveRank
 	repetitions               map[uint64]int
-	nullRepetitions           map[uint64]int
 	historyKey                uint64
 	nodes                     uint64
 	table                     *transpositionTable
 	killers                   *killerTable
-	history                   *quietHistory
 	ctx                       context.Context
 	deadline                  time.Time
 	now                       func() time.Time
 	unfiltered                bool // Internal reference mode for broader-quiescence ablations.
-	nullEnabled, nullBlocked  bool
 }
 
 func (worker *searcher) clock() time.Time {
@@ -73,11 +69,6 @@ func (worker *searcher) searchAtPly(position *chess.Position, depth, alpha, beta
 		return 0, !worker.stopped()
 	}
 	defer worker.popPosition(position)
-	return worker.searchEntered(position, depth, alpha, beta, checked, ply)
-}
-
-// The board is known nonterminal and its real occurrence is already counted.
-func (worker *searcher) searchEntered(position *chess.Position, depth, alpha, beta int, checked bool, ply int) (int, bool) {
 	entry, hit := worker.table.probe(position, worker.historyKey)
 	// Equal depth preserves the exact fixed-depth value. Deeper entries still
 	// provide move hints. Quiescence has a separate horizon and is not cached.
@@ -85,15 +76,6 @@ func (worker *searcher) searchEntered(position *chess.Position, depth, alpha, be
 		score := scoreFromTable(int(entry.score), ply)
 		if entry.bound == exactBound || (entry.bound == lowerBound && score >= beta) || (entry.bound == upperBound && score <= alpha) {
 			return score, !worker.stopped()
-		}
-	}
-	if worker.canProbeNull(position, depth, alpha, beta, checked) {
-		cutoff, complete := worker.nullCutoff(position, depth, alpha, beta, ply)
-		if !complete {
-			return 0, false
-		}
-		if cutoff {
-			return beta, !worker.stopped()
 		}
 	}
 	originalAlpha := alpha
@@ -105,11 +87,7 @@ func (worker *searcher) searchEntered(position *chess.Position, depth, alpha, be
 	}
 	picker := newMainMovePicker(worker, position, ply, hint)
 	best, bestMove := -searchInfinity, uint16(0)
-	moveIndex, quietIndex := 0, 0
-	reducedFailure := false
-	reduceLate := worker.history != nil && depth >= 3 && !checked && beta == alpha+1 &&
-		abs(alpha) < mateBound-1 && position.HalfMoveClock() < 80 &&
-		worker.repetitions[position.RepetitionHash()] == 1 && reductionMaterial(position)
+	moveIndex := 0
 	for move, ok := picker.next(); ok; move, ok = picker.next() {
 		if worker.stopped() {
 			return 0, false
@@ -117,25 +95,11 @@ func (worker *searcher) searchEntered(position *chess.Position, depth, alpha, be
 		child := worker.childPosition(position, &move, ply+1)
 		var score int
 		var complete bool
-		if reduceLate && ordinaryUncheckedQuiet(move) {
-			late := quietIndex >= 3 && picker.stage == 3
-			quietIndex++
-			if late {
-				scout, done := worker.childSearch(child, depth-2, -alpha-1, -alpha, false, ply+1)
-				if !done {
-					return 0, false
-				}
-				if -scout <= alpha && abs(scout) < mateBound {
-					reducedFailure = true
-					continue
-				}
-			}
-		}
 		if moveIndex == 0 {
 			score, complete = worker.childSearch(child, depth-1, -beta, -alpha, move.HasTag(chess.Check), ply+1)
 		} else {
 			// Scout later moves with a null window. Re-search an in-window
-			// improvement at full depth.
+			// improvement at full depth; this introduces no move reductions.
 			score, complete = worker.childSearch(child, depth-1, -alpha-1, -alpha, move.HasTag(chess.Check), ply+1)
 			if complete && -score > alpha && -score < beta {
 				score, complete = worker.childSearch(child, depth-1, -beta, -alpha, move.HasTag(chess.Check), ply+1)
@@ -151,7 +115,6 @@ func (worker *searcher) searchEntered(position *chess.Position, depth, alpha, be
 		alpha = max(alpha, score)
 		if alpha >= beta {
 			worker.killers.remember(ply, move)
-			worker.history.remember(position.Turn(), move, depth)
 			break
 		}
 		moveIndex++
@@ -159,11 +122,7 @@ func (worker *searcher) searchEntered(position *chess.Position, depth, alpha, be
 	if worker.stopped() {
 		return 0, false
 	}
-	// A reduced fail-low is a selective decision. It cannot establish a
-	// full-depth upper bound. A verified cutoff may still supply a lower bound.
-	if !reducedFailure || best >= beta {
-		worker.table.store(position, depth, scoreToTable(best, ply), scoreToTable(originalAlpha, ply), scoreToTable(beta, ply), bestMove, worker.historyKey)
-	}
+	worker.table.store(position, depth, scoreToTable(best, ply), scoreToTable(originalAlpha, ply), scoreToTable(beta, ply), bestMove, worker.historyKey)
 	worker.table.storeHint(position, bestMove)
 	return best, true
 }
