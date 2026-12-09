@@ -11,6 +11,18 @@ import (
 
 // TestNativeBaseline captures stable UCI fields without timing or NPS.
 func TestNativeBaseline(t *testing.T) {
+	testNativeBaseline(t, false)
+}
+
+func TestNativePonderOrdinaryParity(t *testing.T) {
+	if os.Getenv("PANDAFISH_STAGE5_PARITY") != "1" {
+		t.Skip("set PANDAFISH_STAGE5_PARITY for H5 versus pondering integration")
+	}
+	testNativeBaseline(t, true)
+}
+
+func testNativeBaseline(t *testing.T, allowPonder bool) {
+	t.Helper()
 	base, candidate := os.Getenv("PANDAFISH_BASELINE"), os.Getenv("PANDAFISH_COMPARE")
 	if base == "" || candidate == "" {
 		t.Skip("set PANDAFISH_BASELINE and PANDAFISH_COMPARE")
@@ -32,7 +44,7 @@ func TestNativeBaseline(t *testing.T) {
 	}
 	name := ""
 	var transcript []string
-	compare := func(path string) []signature {
+	compare := func(path string, candidate bool) []signature {
 		t.Helper()
 		e, err := startEngine(path, nil)
 		if err != nil {
@@ -42,7 +54,7 @@ func TestNativeBaseline(t *testing.T) {
 		if name == "" {
 			name = e.name
 		}
-		if name != e.name {
+		if name != e.name && !(allowPonder && candidate && e.name == "Pandafish v2.0-rc1") {
 			t.Fatalf("UCI name got %q want %q", e.name, name)
 		}
 		send := func(line string) {
@@ -64,12 +76,25 @@ func TestNativeBaseline(t *testing.T) {
 		}
 		send("uci")
 		var wire []string
+		foundPonderOption := false
 		for {
 			line := read()
+			if allowPonder && candidate {
+				if line == "option name Ponder type check default false" {
+					foundPonderOption = true
+					continue
+				}
+				if strings.HasPrefix(line, "id name ") {
+					line = "id name " + name
+				}
+			}
 			wire = append(wire, line)
 			if line == "uciok" {
 				break
 			}
+		}
+		if allowPonder && candidate && !foundPonderOption {
+			t.Fatal("missing default-disabled Ponder option")
 		}
 		send("position startpos")
 		send("go ponder depth 1 searchmoves e2e4")
@@ -121,7 +146,7 @@ func TestNativeBaseline(t *testing.T) {
 		}
 		return signatures
 	}
-	want, got := compare(base), compare(candidate)
+	want, got := compare(base, false), compare(candidate, true)
 	if !reflect.DeepEqual(want, got) {
 		t.Errorf("signatures differ:\nreference %+v\ncomparison %+v", want, got)
 	}

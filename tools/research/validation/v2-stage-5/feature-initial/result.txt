@@ -1,0 +1,48 @@
+=== RUN   TestPonderNativeLatency
+=== RUN   TestPonderNativeLatency/contended=false
+    ponder_safety_test.go:96: ping n=200 p50=168.125µs p95=50.033375ms p99=50.085917ms max=50.255542ms
+    ponder_safety_test.go:99: ping p99 exceeds 50ms
+    ponder_safety_test.go:96: stop n=200 p50=227.083µs p95=53.682125ms p99=64.333041ms max=64.398375ms
+    ponder_safety_test.go:99: stop p99 exceeds 50ms
+=== RUN   TestPonderNativeLatency/contended=true
+    ponder_safety_test.go:96: ping n=200 p50=98.542µs p95=35.831167ms p99=35.842291ms max=35.844958ms
+    ponder_safety_test.go:96: stop n=200 p50=130.958µs p95=39.210959ms p99=39.223958ms max=39.242417ms
+--- FAIL: TestPonderNativeLatency (16.39s)
+    --- FAIL: TestPonderNativeLatency/contended=false (9.21s)
+    --- PASS: TestPonderNativeLatency/contended=true (7.18s)
+=== RUN   TestPonderNativeResourceUse
+    ponder_safety_test.go:121: baseline rss=7744 KiB
+    ponder_safety_test.go:143: idle wall=10.15081875s cpu=0.000 core-percent=0.000 peak-rss=7744 KiB
+    ponder_safety_test.go:143: active wall=10.045795s cpu=10.040 core-percent=99.942 peak-rss=13536 KiB
+    ponder_safety_test.go:143: parked wall=10.197303041s cpu=0.000 core-percent=0.000 peak-rss=13552 KiB
+--- PASS: TestPonderNativeResourceUse (30.67s)
+=== RUN   TestPonderNativeClocks
+=== RUN   TestPonderNativeClocks/3+2/ponder=false/side=0
+    ponder_safety_test.go:322: turns=4 hits=0 misses=0 minimum pre-increment margin=2m37.093414707s maximum move=7.49492525s history=d2d4 a7a5 e2e4 a5a4 g1f3 a4a3 b1a3
+=== RUN   TestPonderNativeClocks/3+2/ponder=false/side=1
+    ponder_safety_test.go:322: turns=4 hits=0 misses=0 minimum pre-increment margin=2m37.794130959s maximum move=7.495035791s history=e2e4 b8c6 a2a3 g8f6 a1a2 f6e4 a2a1 e7e5
+=== RUN   TestPonderNativeClocks/3+2/ponder=true/side=0
+    ponder_safety_test.go:322: turns=4 hits=2 misses=1 minimum pre-increment margin=2m38.183973792s maximum move=7.494881167s history=d2d4 g8f6 g1f3 a7a5 e2e3 e7e6 f1d3
+=== RUN   TestPonderNativeClocks/3+2/ponder=true/side=1
+    ponder_safety_test.go:322: turns=4 hits=2 misses=1 minimum pre-increment margin=2m37.08212525s maximum move=7.49487475s history=e2e4 b8c6 b1c3 g8f6 a1b1 e7e5 g1f3 f8c5
+=== RUN   TestPonderNativeClocks/5+0.05/ponder=false/side=0
+    ponder_safety_test.go:322: turns=10 hits=0 misses=0 minimum pre-increment margin=3.726151373s maximum move=195.166875ms history=d2d4 a7a5 e2e4 a5a4 b1c3 a4a3 b2a3 a8a3 c1a3 b7b5 f1b5 b8a6 d1d3 a6b4 a3b4 c7c5 b4c5 c8a6 b5a6
+=== RUN   TestPonderNativeClocks/5+0.05/ponder=false/side=1
+    ponder_safety_test.go:322: turns=10 hits=0 misses=0 minimum pre-increment margin=3.6787035s maximum move=194.774667ms history=e2e4 b8c6 a2a3 g8f6 a1a2 f6e4 a2a1 d7d6 a1a2 c8e6 a2a1 c6d4 a1a2 e6a2 a3a4 a2b1 a4a5 d4c2 d1c2 b1c2
+=== RUN   TestPonderNativeClocks/5+0.05/ponder=true/side=0
+    ponder_safety_test.go:322: turns=10 hits=5 misses=4 minimum pre-increment margin=3.685540416s maximum move=207.022709ms history=d2d4 g8f6 b1c3 a7a5 e2e4 d7d5 e4e5 a5a4 e5f6 g7f6 f1b5 b8c6 b5a4 e7e5 e1f1 a8a4 c3a4 c6d4 c1e3
+=== RUN   TestPonderNativeClocks/5+0.05/ponder=true/side=1
+    ponder_safety_test.go:322: turns=10 hits=5 misses=4 minimum pre-increment margin=3.681683087s maximum move=200.745ms history=e2e4 b8c6 g1f3 e7e6 a2a3 d7d5 e4d5 e6d5 a1a2 f8d6 f1b5 g8f6 a2a1 e8g8 e1g1 c8d7 a1a2 c6b4 a3b4 d7b5
+--- PASS: TestPonderNativeClocks (123.16s)
+    --- PASS: TestPonderNativeClocks/3+2/ponder=false/side=0 (29.04s)
+    --- PASS: TestPonderNativeClocks/3+2/ponder=false/side=1 (28.34s)
+    --- PASS: TestPonderNativeClocks/3+2/ponder=true/side=0 (27.97s)
+    --- PASS: TestPonderNativeClocks/3+2/ponder=true/side=1 (29.07s)
+    --- PASS: TestPonderNativeClocks/5+0.05/ponder=false/side=0 (2.10s)
+    --- PASS: TestPonderNativeClocks/5+0.05/ponder=false/side=1 (2.15s)
+    --- PASS: TestPonderNativeClocks/5+0.05/ponder=true/side=0 (2.23s)
+    --- PASS: TestPonderNativeClocks/5+0.05/ponder=true/side=1 (2.20s)
+FAIL
+real 170.62
+user 142.99
+sys 1.00

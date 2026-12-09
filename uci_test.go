@@ -151,7 +151,7 @@ func TestUCIClockSequence(t *testing.T) {
 		if !strings.HasPrefix(line, "bestmove ") {
 			t.Fatal(line)
 		}
-		move := strings.TrimPrefix(line, "bestmove ")
+		move, _, _ := strings.Cut(strings.TrimPrefix(line, "bestmove "), " ponder ")
 		if err := game.PushNotationMove(move, chess.UCINotation{}, nil); err != nil {
 			t.Fatalf("illegal live-clock move %s: %v", move, err)
 		}

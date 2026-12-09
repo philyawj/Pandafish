@@ -1,0 +1,12 @@
+=== RUN   TestActualClientPonder
+=== RUN   TestActualClientPonder/ponder=false
+    ponder_fixture_test.go:41: enabled=false streams=1 independently legal plies=3 history=b1c3 a7a5 e2e4
+=== RUN   TestActualClientPonder/ponder=true
+    ponder_fixture_test.go:41: enabled=true streams=2 independently legal plies=7 history=b1c3 a7a5 e2e4 d7d6 g1f3 a5a4 d2d4
+--- PASS: TestActualClientPonder (22.82s)
+    --- PASS: TestActualClientPonder/ponder=false (10.97s)
+    --- PASS: TestActualClientPonder/ponder=true (11.74s)
+PASS
+real 23.16
+user 22.59
+sys 0.70

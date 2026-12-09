@@ -1,0 +1,36 @@
+# Pandafish v2 Stage 5 checkpoint
+
+**Stage 5 is in progress.** The entry source and binary hashes reproduce
+the qualified H5 playing engine, original v1.0 and qualified native
+tournament runner. PR #48 and remote main match at the Stage 4B merge.
+The charged entry debit is 6.823 CPU-hours, 4.012 benchmark host-hours
+and 2,484 starts. The Stage 6 ciphertext commitment matches.
+[Entry identities](../tools/research/validation/v2-stage-5/ENTRY.md)
+· [Prospective plan](../tools/research/validation/v2-stage-5/PLAN.md)
+· [Strength register](../tools/research/validation/v2-stage-5/STRENGTH.md)
+
+The new UCI worker switches to a hit-relative clock in place and reports
+validated replies from completed root lines. It holds depth-limited
+work until hit or stop. The controller retains the single publication
+right and joins both running and parked workers on replacement and exit.
+An interrupted search can publish its last completed legal result on
+an applicable stop. The playing search retains the H5 policy.
+[Engine behavior](ENGINE.md#v2-pondering-plan)
+
+Focused normal and race checks passed. Deterministic tests exercise
+active continuation and both colors at every remaining clock from 0
+through 10 ms, with and without increment. Fixed-depth UCI comparison
+against H5 matched seven ordinary moves, scores and work signatures.
+The initial offline client run completed its hit/miss/reconnect cases
+and exposed a fixture shutdown issue. Sending the account-stream
+keepalive after the wrapper's signal handler marks shutdown fixed the
+fixture and let the actual wrapper exit cleanly.
+
+An initial native timing run is in progress. Its unloaded p99 ping and
+stop lanes exceeded the 50 ms target. The engine-side wire intervals
+were under 15 ms. The current candidate adds bounded cooperative
+scheduling during speculative work. Preserve the initial attempt and
+repeat the controlled timing lane after the current clock run.
+
+Independent integrated prequalification, optional marginal games and
+release-candidate freeze remain pending. No Stage 6 families have played.

@@ -27,7 +27,7 @@ func TestTimeBudgets(t *testing.T) {
 		{"wtime 1", chess.White, 27 * time.Microsecond, true},
 		{"wtime 0 winc 10000", chess.White, 0, true},
 		{"infinite movetime 10", chess.White, 0, false},
-		{"ponder wtime 1000", chess.White, 0, false},
+		{"ponder wtime 1000", chess.White, 29700 * time.Microsecond, true},
 	} {
 		t.Run(tt.args, func(t *testing.T) {
 			limits, err := parseGo(strings.Fields(tt.args))

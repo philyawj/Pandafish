@@ -1,5 +1,18 @@
 # Research checkpoint
 
+## Stage 5 active
+
+The owner authorized Stage 5 after PR #48 merged at
+`3a782c8a330ea1ed9f32daae6642daff50a41abb`. Clean native builds
+reproduce H5, the qualified runner and original v1.0. The plan reserves
+pondering, integration and recovery capacity before optional marginal
+work. The implementation continues the same worker across ponderhit.
+Deterministic clock tests and an actual offline lichess-bot fixture
+have passed. Native clock and latency checks, independent integrated
+prequalification and the release-candidate freeze remain in progress.
+[Stage checkpoint](STAGE_5.md)
+· [Stage protocol](../tools/research/validation/v2-stage-5/PLAN.md)
+
 ## Stage 4B owner review
 
 The owner authorized extended competitive research after PR #47 merged

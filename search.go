@@ -2,10 +2,12 @@ package main
 
 import (
 	"context"
+	"runtime"
 	"slices"
 	"time"
 
 	"github.com/corentings/chess/v2"
+	"github.com/philyawj/Pandafish/internal/telemetry"
 )
 
 const searchDepth = 3
@@ -28,6 +30,12 @@ type searcher struct {
 	history                   *quietHistory
 	ctx                       context.Context
 	deadline                  time.Time
+	ponder                    *ponderHit
+	hitProgress               *telemetry.PonderProgress
+	ponderDepth               int
+	nextPonderYield           uint64
+	chargedAt                 time.Time
+	childReply, rootReply     uint16
 	now                       func() time.Time
 	unfiltered                bool // Internal reference mode for broader-quiescence ablations.
 }
@@ -40,6 +48,26 @@ func (worker *searcher) clock() time.Time {
 }
 
 func (worker *searcher) stopped() bool {
+	if worker.ponder != nil {
+		select {
+		case <-worker.ponder.ready:
+			worker.chargedAt = worker.ponder.at
+			worker.hitProgress = &telemetry.PonderProgress{
+				Generation: worker.table.generation, Depth: worker.ponderDepth, Nodes: worker.nodes,
+			}
+			if worker.ponder.budget.timed {
+				worker.deadline = worker.chargedAt.Add(worker.ponder.budget.hard)
+			}
+			worker.ponder = nil
+		default:
+			// On a one-P runtime, give the input and controller goroutines a
+			// scheduling opportunity during long speculative iterations.
+			if worker.nodes >= worker.nextPonderYield {
+				worker.nextPonderYield = worker.nodes + 1024
+				runtime.Gosched()
+			}
+		}
+	}
 	return (worker.ctx != nil && worker.ctx.Err() != nil) ||
 		(!worker.deadline.IsZero() && !worker.clock().Before(worker.deadline))
 }
@@ -148,6 +176,11 @@ func (worker *searcher) searchAtPly(position *chess.Position, depth, alpha, beta
 		worker.table.store(position, depth, scoreToTable(best, ply), scoreToTable(originalAlpha, ply), scoreToTable(beta, ply), bestMove, worker.historyKey)
 	}
 	worker.table.storeHint(position, bestMove)
+	// Only the exact result of a searched root child supplies a reply.
+	// A table cutoff, fail-high or unfinished child supplies no continuation.
+	if ply == 1 && best > originalAlpha && best < beta {
+		worker.childReply = bestMove
+	}
 	return best, true
 }
 
