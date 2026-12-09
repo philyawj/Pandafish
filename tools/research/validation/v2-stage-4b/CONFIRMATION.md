@@ -29,3 +29,8 @@ headroom. The plans reserve at most 4h55m jointly, with independent
 replay and closing work inside the remaining Stage 4B capacity.
 The Stage 6 holdout stays sealed.
 [Primary plan](primary-plan.json) · [Direct plan](direct-v1-plan.json) · [Stage rules](PLAN.md)
+
+Both fixed comparisons completed and passed with the same executable.
+The primary scored 80.47% over 256 games. The direct v1.0 comparison
+scored 78.39% over 192 games. Each sample independently replayed.
+[Primary decision](PRIMARY_DECISION.md) · [Direct decision](DIRECT_DECISION.md)

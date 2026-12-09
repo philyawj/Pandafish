@@ -207,6 +207,12 @@ material unresolved defects, budget exhaustion, scope exhaustion or
 diminishing returns after a substantial qualified gain. Preserve experimental
 source and adverse evidence. Submit one PR for owner review before Stage 5.
 
+Stage 4B passed with the H5 playing baseline, which combines history-ordered
+quiet reductions and contextual tapered evaluation. It scored 80.47% over
+256 games against the Stage 4 engine and 78.39% over 192 games against
+original v1.0 on independent 10+0.1 samples. The accepted source and exact
+binaries are frozen for owner review. [Stage 4B handoff](docs/STAGE_4B.md)
+
 ### 5. Integrated strength and genuine UCI pondering
 
 Finish and independently qualify default-disabled genuine pondering using the
