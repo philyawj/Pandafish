@@ -92,12 +92,30 @@ families and shares no families with the screens or integrated sample.
 [Canonical screen records](s2-screen)
 · [Confirmation plan](s2-confirmation-plan.json)
 
+The fixed independent sample scored **50.98%** at 10+0.1 over 128
+pairs, with 100 wins, 61 draws and 95 losses. Its paired 95% interval
+was 45.51%–56.45%, with bins 17/24/49/13/25. Both promotion thresholds
+failed. All 256 counted games independently replayed, with zero engine
+faults or forced exits. Peak RSS was 19,312 KiB and the smallest clock
+margin was 824 ms. The original manifests preserve the six superseded
+starts from two workload interruptions. The sample consumed all
+128 Stage 5 confirmation families. No repeat or promotion follows.
+[Independent match records](s2-confirmation)
+· [Host interruptions and recovery](S2_RECOVERY.md)
+
+An isolated provisional integration had exact moves, scores, depths
+and nodes on the 1,145-root ordinary test against the S2 binary.
+This verifies compatibility of the search change with pondering.
+The independent strength decision keeps S2 outside the candidate.
+
 ## Further leads
 
-Stage 4B's lost rook endings are retained as diagnosis positions. A
-production conversion adjustment needs evidence that links a specific
-search or evaluation decision to the observed loss. H6 retains its
-original 4.57% timing result and failed 5% exact-work gate. Either lead
-can use the last development block only after a materially distinct
-mechanism has been preregistered and sufficient capacity remains.
+Stage 4B's `...f6` loss has rooks and multiple minor pieces on both
+sides. In the distinct pure rook-ending witness, the engines and
+Stockfish shared `...Kc6` despite a large score discrepancy. These
+cases leave search horizon and evaluation as possible causes, with
+insufficient evidence for a targeted production conversion change.
+H6 retains its original 4.57% timing result and failed 5% exact-work
+gate. The two completed competitive packages and the independent
+confirmation close the marginal lane. Stage 5 retains H5.
 [Historical losses and H6](../../../../docs/STAGE_4B.md#remaining-research-and-stage-5-entry)

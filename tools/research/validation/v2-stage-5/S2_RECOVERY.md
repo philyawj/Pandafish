@@ -45,3 +45,9 @@ zero engine faults. After a new quiet AC preflight, the same two slots
 resumed to finish the remaining 60 pairs. All six superseded starts
 remain charged. The long idle hold stays outside occupied benchmark
 time.
+
+Both original slots completed this resume. Slot 1 used 130 starts
+and slot 2 used 132. Independent replay covered 128 games in each
+slot. Both source manifests still match the recorded digests. The
+total is 262 competitive starts, including the six superseded starts,
+and 256 independent replays. [Completed evidence](s2-confirmation)

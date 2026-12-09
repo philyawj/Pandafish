@@ -36,15 +36,15 @@ ordinary moves, scores, completed depths and nodes matched H5. The median
 search-time ratio was 1.010, within the prospective regression gate.
 [Pondering evidence](../tools/research/validation/v2-stage-5/PONDER.md)
 
-S1 guarded null pruning scored 46.09% over 64 games against H5
-and was retired. S2 root-only scouts scored 57.03% over 64 games,
-advancing to its 256-game independent confirmation. Both screens
-independently replayed every game. Integrated prequalification
-and release-candidate freeze remain pending. The Stage 6 schedule
-stays sealed and unplayed.
-
-The confirmation recovered from media analysis and later Spotlight
-activity. It resumed with 68 complete pairs, 142 starts and zero
-engine faults on its original manifests. The remaining run reuses the
-frozen candidate, sample and budgets.
-[Recovery checkpoint](../tools/research/validation/v2-stage-5/S2_RECOVERY.md)
+S1 guarded null pruning scored 46.09% over 64 games against H5.
+S2 root-only scouts scored 57.03% in its 64-game screen and 50.98%
+in the independent 256-game confirmation. Both playing changes stay
+outside the integrated candidate. All 384 counted marginal games
+independently replayed. The confirmation recovered from media analysis
+and Spotlight on the original manifests, charging six superseded
+starts. The integrated candidate retains H5's playing policy with
+qualified default-disabled pondering. Independent prequalification
+against original v1.0 is the remaining competitive gate. The Stage 6
+schedule stays sealed and unplayed.
+[Research results](../tools/research/validation/v2-stage-5/STRENGTH.md)
+· [Recovery](../tools/research/validation/v2-stage-5/S2_RECOVERY.md)
