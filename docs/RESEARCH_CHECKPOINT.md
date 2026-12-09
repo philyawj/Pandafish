@@ -9,12 +9,12 @@ frozen native hashes. Stage 4B uses a separate 20 CPU-hour, 10 host-hour
 and 1,800-start allocation drawn from unused Stage 3 and 4 capacity.
 History-ordered reductions scored 57.81% and contextual tapered
 evaluation scored 67.19% in separate 64-game development screens.
-All 128 games independently replayed with zero faults. Both candidates
-are eligible for provisional integration. Root scouts and deeper TT
-reuse, guarded null probes, and an exact-work evaluator refinement
-have separate diagnostics. The accepted playing baseline remains the
-Stage 4 engine pending fresh independent confirmation. Stage 5 and
-the sealed Stage 6 schedule remain reserved.
+Their integrated stack scored 80.47% at 10+0.1 on a fresh 64-game
+sample. All 320 counted development games independently replayed
+with zero engine faults. The integrated binary is in independent
+primary confirmation on the untouched Stage 4 allocation. The
+accepted baseline remains the Stage 4 engine pending that result.
+Stage 5 and the sealed Stage 6 schedule remain reserved.
 [Exact owner prompt](../PROMPTS.md#pandafish-v20--stage-4b-extended-autonomous-competitive-research-and-development) ·
 [Frozen entry](../tools/research/validation/v2-stage-4b/ENTRY.md) ·
 [Stage protocol](../tools/research/validation/v2-stage-4b/PLAN.md) ·

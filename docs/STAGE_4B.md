@@ -40,11 +40,11 @@ reference and played-loss records inform the ranked agenda.
 | H2 | Contextual tapered material, placement, pawn structure, mobility, rook and king terms | 37/12/15, 67.19%, 32 pairs at 5+0.05. Paired 95% 55.47%–78.13%. Advances to provisional integration. |
 | H3 | Root scouts with bounded deeper TT reuse | 25/15/24, 50.78%, 32 pairs at 5+0.05. Paired 95% 41.41%–59.38%. Inconclusive. |
 | H4 | Guarded null probes on H1 | 31/13/20, 58.59%, 32 pairs at 10+0.1. Paired 95% 48.44%–68.75%. Remains a separate provisional candidate. |
-| H5 | H1 with the original H2 evaluator | Frozen for integrated development play at 10+0.1. |
+| H5 | H1 with the original H2 evaluator | 48/7/9, 80.47%, 32 pairs at 10+0.1. Paired 95% 71.88%–88.28%. Selected for independent qualification. |
 | H6 | Exact-equivalent H2 traversal fusion | Complete fixed-work parity and 4.57% median controlled savings, below the 5% gate. Preserved as an experiment. |
 
-The first four screens completed and independently replayed all
-256 games with zero faults. Pandatran and Pandamizu supplied pinned
+The five screens completed and independently replayed all
+320 counted games with zero engine faults. Pandatran and Pandamizu supplied pinned
 reference decision probes on development losses. Their matches
 against original v1.0 in their own projects remain comparative
 context. Stage 4B's direct v1.0 evidence is pending.
@@ -52,7 +52,7 @@ context. Stage 4B's direct v1.0 evidence is pending.
 [H2](../tools/research/validation/v2-stage-4b/H2_DECISION.md) ·
 [H3](../tools/research/validation/v2-stage-4b/H3_DECISION.md) ·
 [H4](../tools/research/validation/v2-stage-4b/H4_DECISION.md) ·
-[H5](../tools/research/validation/v2-stage-4b/H5.md) ·
+[H5](../tools/research/validation/v2-stage-4b/H5_DECISION.md) ·
 [H6](../tools/research/validation/v2-stage-4b/H6_DECISION.md)
 
 ## Recovery checkpoint
@@ -63,12 +63,14 @@ confirmation rows 1–32 reassigned for development. macOS media
 analysis delayed dispatch after H4. The frozen H5 match began after
 the quiet M2 preflight at 22:37 local time.
 The renewed competing load at 22:47 prompted a graceful stop after 22
-completed pairs. Resume the original two journals after quiet preflight,
-retaining 48 already charged launches and both interrupted attempts.
-The two independent qualification samples remain available as
-assigned in the protocol.
+completed pairs. The original two journals resumed after the host
+cleared and finished with 68 charged launches, including four
+superseded attempts. The frozen H5 primary began on the separate
+128-family Stage 4 confirmation allocation. The direct v1.0 lane
+is conditional on primary success.
 [Measurement and recovery](../tools/research/validation/v2-stage-4b/RUNBOOK.md) ·
-[H5 interruption](../tools/research/validation/v2-stage-4b/H5_RECOVERY.md)
+[H5 interruption](../tools/research/validation/v2-stage-4b/H5_RECOVERY.md) ·
+[Independent plans](../tools/research/validation/v2-stage-4b/CONFIRMATION.md)
 
 ## Provisional stack verification and resources
 
@@ -95,11 +97,11 @@ that audit.
 The four isolated screens and validation checkpoint charge 608 starts,
 including 256 launches, 256 replays and a 96-start fixture allowance.
 The conservative debit is 1.274 CPU-hours and 0.774 occupied host-hours.
-The remaining integrated, primary and direct samples would charge
-1,024 launch and replay starts before recovery, leaving 168 under the
-ceiling. At H4's observed two-slot throughput, the primary and direct
-samples together are projected to occupy about 1.86 hours before
-headroom. The allocation remains sufficient for both tests.
+The H5 screen adds 132 starts for a total of 740. The remaining
+primary and direct samples would charge 896 launch and replay starts
+before recovery, leaving 164 under the ceiling. At H4's observed
+two-slot throughput, the primary and direct samples together are
+projected to occupy about 1.86 hours before headroom.
 [Checkpoint ledger](../tools/research/validation/v2-stage-4b/checkpoint-ledger.json)
 
 ## Opening identity
