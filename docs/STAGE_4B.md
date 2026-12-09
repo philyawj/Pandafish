@@ -39,28 +39,79 @@ reference and played-loss records inform the ranked agenda.
 | H1 | Search-local quiet cutoff history with guarded quiet reductions | 30/14/20, 57.81%, 32 pairs at 5+0.05. Paired 95% 47.66%–67.97%. Advances to provisional integration. |
 | H2 | Contextual tapered material, placement, pawn structure, mobility, rook and king terms | 37/12/15, 67.19%, 32 pairs at 5+0.05. Paired 95% 55.47%–78.13%. Advances to provisional integration. |
 | H3 | Root scouts with bounded deeper TT reuse | 25/15/24, 50.78%, 32 pairs at 5+0.05. Paired 95% 41.41%–59.38%. Inconclusive. |
-| H4 | Guarded null probes on H1 | Depth-seven diagnostics saved 22.14% of nodes. The 10+0.1 screen is in progress. |
-| H5 | Provisional integration | H1 plus the original H2 evaluator has passed focused checks. The final development configuration depends on the H4 decision. |
+| H4 | Guarded null probes on H1 | 31/13/20, 58.59%, 32 pairs at 10+0.1. Paired 95% 48.44%–68.75%. Remains a separate provisional candidate. |
+| H5 | H1 with the original H2 evaluator | Frozen for integrated development play at 10+0.1. |
 | H6 | Exact-equivalent H2 traversal fusion | Complete fixed-work parity and 4.57% median controlled savings, below the 5% gate. Preserved as an experiment. |
 
-The first three screens completed and independently replayed all
-192 games with zero faults. Pandatran and Pandamizu supplied pinned
+The first four screens completed and independently replayed all
+256 games with zero faults. Pandatran and Pandamizu supplied pinned
 reference decision probes on development losses. Their matches
 against original v1.0 in their own projects remain comparative
 context. Stage 4B's direct v1.0 evidence is pending.
 [H1](../tools/research/validation/v2-stage-4b/H1_DECISION.md) ·
 [H2](../tools/research/validation/v2-stage-4b/H2_DECISION.md) ·
 [H3](../tools/research/validation/v2-stage-4b/H3_DECISION.md) ·
-[H4](../tools/research/validation/v2-stage-4b/H4.md) ·
+[H4](../tools/research/validation/v2-stage-4b/H4_DECISION.md) ·
 [H5](../tools/research/validation/v2-stage-4b/H5.md) ·
 [H6](../tools/research/validation/v2-stage-4b/H6_DECISION.md)
 
 ## Recovery checkpoint
 
-The H4 two-slot job uses the frozen `h4-screen-plan.json` and starts
-from Stage 4's unused screen rows 65–96. Continue with that manifest
-if the host or process is interrupted. Its deeper UCI probes used
-`session_depth_test.go` through a Go overlay over `tools/research`.
-The integrated development block and two independent qualification
-samples remain available as assigned in the protocol.
+The last isolated screen consumed Stage 4 rows 65–96, completing all
+128 reassigned isolated development families. H5 is frozen on Stage 3
+confirmation rows 1–32 reassigned for development. macOS media
+analysis interrupted clean host availability after H4, before H5
+started. Continue controlled play only after an idle host preflight.
+The two independent qualification samples remain available as
+assigned in the protocol.
 [Measurement and recovery](../tools/research/validation/v2-stage-4b/RUNBOOK.md)
+
+## Provisional stack verification and resources
+
+Both Go modules passed normal, race and vet checks. The clean Darwin
+ARM64 build reproduced the H5 executable byte for byte and the pure-Go
+Linux ARM64 cross-build passed. An independent 596-position suite
+matched legal move sets and tags, child FEN/hash, terminal status and
+depth-two perft. Seven native UCI signatures and the ordinary and legacy
+ponder wire checks matched the clean rebuild. The pinned Stockfish
+rules suite and runner fixtures also passed.
+[Stack verification](../tools/research/validation/v2-stage-4b/stack-validation)
+
+The first full root checks found that the historical v0.19 corpus test
+still used the live placement formula. The test now computes the
+original labels using an explicit historical formula. The raw corpus
+and tested engine bytes were unchanged. The evidence audit passed 72
+inventories and 5,420 entries after updating the authorized Markdown
+provenance mappings. The optional v0.19 external attachment is outside
+that audit.
+[Initial root checks](../tools/research/validation/v2-stage-4b/stack-validation/root-normal-initial.txt) ·
+[Document provenance](../tools/research/validation/v2-stage-4b/document-map-transition.json) ·
+[Evidence audit](../tools/research/validation/v2-stage-4b/stack-validation/audit-preconfirmation.json)
+
+The four isolated screens and validation checkpoint charge 608 starts,
+including 256 launches, 256 replays and a 96-start fixture allowance.
+The conservative debit is 1.274 CPU-hours and 0.774 occupied host-hours.
+The remaining integrated, primary and direct samples would charge
+1,024 launch and replay starts before recovery, leaving 168 under the
+ceiling. At H4's observed two-slot throughput, the primary and direct
+samples together are projected to occupy about 1.86 hours before
+headroom. The allocation remains sufficient for both tests.
+[Checkpoint ledger](../tools/research/validation/v2-stage-4b/checkpoint-ledger.json)
+
+## Opening identity
+
+The Stage 2 ancestry and overlap audit applies to the unchanged
+licensed allocations. Stage 4B uses only the assigned slices of
+these files. No new opening source was required.
+
+| Input | SHA-256 |
+| --- | --- |
+| Stage 3 screens | `fc03eda0bd9e9a9e301bdb444a2df96cb59c0c97d3cb38bbe8d408e03ea721ff` |
+| Stage 4 screens | `8374b7168068c740bf8e90c28c6debb967764b294eb9c606f0aa2cb5933b7b96` |
+| Stage 3 confirmation | `0e5d5e91a5a6eb8333c51366bfdcd9e01812ea35d7bb7fdc247b73c4233f4527` |
+| Stage 4 confirmation | `6034b16b998f09d38bd4eb18abed7458502c12b04b7f8acd33e2939296bc28e5` |
+| Stage 6 ciphertext | `586da557c45c548d95638102dc5519efbe8f1a63625199872bcf2f8c2eb6c9f1` |
+
+Stage 5 families remain unconsumed. The Stage 6 ciphertext matches
+its original commitment and the schedule stays sealed.
+[Stage 2 allocation and commitment](STAGE_2.md#opening-allocations-and-final-commitment)

@@ -8,6 +8,10 @@ import (
 )
 
 func referenceBaseStaticScore(position *chess.Position, perspective chess.Color) int {
+	return referencePlacementScore(position, perspective, placement)
+}
+
+func referencePlacementScore(position *chess.Position, perspective chess.Color, placementScore func(chess.PieceType, int, int, int) int) int {
 	board := position.Board()
 	phase := 0
 	for square := chess.A1; square <= chess.H8; square++ {
@@ -24,7 +28,7 @@ func referenceBaseStaticScore(position *chess.Position, perspective chess.Color)
 		if piece.Color() == chess.Black {
 			rank = 7 - rank
 		}
-		value := pieceValues[piece.Type()] + placement(piece.Type(), file, rank, phase)
+		value := pieceValues[piece.Type()] + placementScore(piece.Type(), file, rank, phase)
 		if piece.Color() == perspective {
 			score += value
 		} else {
