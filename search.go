@@ -17,10 +17,12 @@ const checkEvasionDepth = 4
 // Cancellation is distinct from a score, so unfinished nodes never affect ties.
 type searcher struct {
 	contactPass, contactChild chess.SearchPosition
+	nullPosition              chess.SearchPosition
 	positionBuffers           []*chess.SearchPosition
 	moveBuffers               [][]chess.Move
 	rankBuffers               [][]moveRank
 	repetitions               map[uint64]int
+	nullRepetitions           map[uint64]int
 	historyKey                uint64
 	nodes                     uint64
 	table                     *transpositionTable
@@ -30,6 +32,7 @@ type searcher struct {
 	deadline                  time.Time
 	now                       func() time.Time
 	unfiltered                bool // Internal reference mode for broader-quiescence ablations.
+	nullEnabled, nullBlocked  bool
 }
 
 func (worker *searcher) clock() time.Time {
@@ -70,6 +73,11 @@ func (worker *searcher) searchAtPly(position *chess.Position, depth, alpha, beta
 		return 0, !worker.stopped()
 	}
 	defer worker.popPosition(position)
+	return worker.searchEntered(position, depth, alpha, beta, checked, ply)
+}
+
+// The board is known nonterminal and its real occurrence is already counted.
+func (worker *searcher) searchEntered(position *chess.Position, depth, alpha, beta int, checked bool, ply int) (int, bool) {
 	entry, hit := worker.table.probe(position, worker.historyKey)
 	// Equal depth preserves the exact fixed-depth value. Deeper entries still
 	// provide move hints. Quiescence has a separate horizon and is not cached.
@@ -77,6 +85,15 @@ func (worker *searcher) searchAtPly(position *chess.Position, depth, alpha, beta
 		score := scoreFromTable(int(entry.score), ply)
 		if entry.bound == exactBound || (entry.bound == lowerBound && score >= beta) || (entry.bound == upperBound && score <= alpha) {
 			return score, !worker.stopped()
+		}
+	}
+	if worker.canProbeNull(position, depth, alpha, beta, checked) {
+		cutoff, complete := worker.nullCutoff(position, depth, alpha, beta, ply)
+		if !complete {
+			return 0, false
+		}
+		if cutoff {
+			return beta, !worker.stopped()
 		}
 	}
 	originalAlpha := alpha
