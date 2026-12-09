@@ -7,8 +7,7 @@ var evaluationPieceTypes = [12]chess.PieceType{
 	chess.King, chess.Queen, chess.Rook, chess.Bishop, chess.Knight, chess.Pawn,
 }
 
-// Cache exactly the original integer formulas for every possible phase and
-// piece/square. This changes no material value, placement term or rounding.
+// Cache the material and placement formulas at every integer phase.
 var basePieceScores = func() [25][12][64]int16 {
 	var scores [25][12][64]int16
 	for phase := 0; phase <= 24; phase++ {
