@@ -1,0 +1,86 @@
+=== RUN   TestSearchWithoutRepliesUsesTerminalScore
+--- PASS: TestSearchWithoutRepliesUsesTerminalScore (0.00s)
+=== RUN   TestBestMoveRecognizesGameEndings
+=== RUN   TestBestMoveRecognizesGameEndings/white_mates_instead_of_taking_queen
+=== RUN   TestBestMoveRecognizesGameEndings/black_mates_instead_of_taking_queen
+=== RUN   TestBestMoveRecognizesGameEndings/white_avoids_mate_after_taking_rook
+=== RUN   TestBestMoveRecognizesGameEndings/black_avoids_mate_after_taking_rook
+=== RUN   TestBestMoveRecognizesGameEndings/white_avoids_stalemate_while_ahead
+=== RUN   TestBestMoveRecognizesGameEndings/black_avoids_stalemate_while_ahead
+--- PASS: TestBestMoveRecognizesGameEndings (0.00s)
+    --- PASS: TestBestMoveRecognizesGameEndings/white_mates_instead_of_taking_queen (0.00s)
+    --- PASS: TestBestMoveRecognizesGameEndings/black_mates_instead_of_taking_queen (0.00s)
+    --- PASS: TestBestMoveRecognizesGameEndings/white_avoids_mate_after_taking_rook (0.00s)
+    --- PASS: TestBestMoveRecognizesGameEndings/black_avoids_mate_after_taking_rook (0.00s)
+    --- PASS: TestBestMoveRecognizesGameEndings/white_avoids_stalemate_while_ahead (0.00s)
+    --- PASS: TestBestMoveRecognizesGameEndings/black_avoids_stalemate_while_ahead (0.00s)
+=== RUN   TestNullProbeEligibilityAndStateRestoration
+--- PASS: TestNullProbeEligibilityAndStateRestoration (0.00s)
+=== RUN   TestNullStage5Activation
+    null_probe_test.go:83: position="startpos" null=false nodes=177776 score=27 move=d2d4 probes=0 cutoffs=0 verifications=0
+    null_probe_test.go:83: position="startpos" null=true nodes=177148 score=27 move=d2d4 probes=8 cutoffs=8 verifications=0
+    null_probe_test.go:83: position="startpos moves e2e4 e7e5 g1f3 b8c6 f1c4 g8f6" null=false nodes=752980 score=22 move=d2d3 probes=0 cutoffs=0 verifications=0
+    null_probe_test.go:83: position="startpos moves e2e4 e7e5 g1f3 b8c6 f1c4 g8f6" null=true nodes=674351 score=22 move=d2d3 probes=651 cutoffs=537 verifications=0
+    null_probe_test.go:83: position="startpos moves d2d4 g8f6 c2c4 e7e6 b1c3 f8b4" null=false nodes=513092 score=4 move=d1c2 probes=0 cutoffs=0 verifications=0
+    null_probe_test.go:83: position="startpos moves d2d4 g8f6 c2c4 e7e6 b1c3 f8b4" null=true nodes=510191 score=4 move=d1c2 probes=68 cutoffs=51 verifications=0
+    null_probe_test.go:83: position="fen r1bq1rk1/pp1n1pbp/3p1np1/2pPp3/2P1P3/2N1BN2/PP1Q1PPP/2KR1B1R w - - 3 11" null=false nodes=622142 score=41 move=h2h3 probes=0 cutoffs=0 verifications=0
+    null_probe_test.go:83: position="fen r1bq1rk1/pp1n1pbp/3p1np1/2pPp3/2P1P3/2N1BN2/PP1Q1PPP/2KR1B1R w - - 3 11" null=true nodes=541212 score=41 move=h2h3 probes=432 cutoffs=383 verifications=0
+    null_probe_test.go:83: position="fen r2q1rk1/ppp2pbp/2np2p1/4p3/2B1P1b1/2PP1N2/PP3PPP/R1BQ1RK1 w - - 4 9" null=false nodes=663789 score=36 move=h2h3 probes=0 cutoffs=0 verifications=0
+    null_probe_test.go:83: position="fen r2q1rk1/ppp2pbp/2np2p1/4p3/2B1P1b1/2PP1N2/PP3PPP/R1BQ1RK1 w - - 4 9" null=true nodes=593852 score=36 move=h2h3 probes=512 cutoffs=424 verifications=0
+    null_probe_test.go:83: position="fen 8/1p3pk1/p3p1p1/2r4p/P1R1P2P/5PP1/1P4K1/8 w - - 4 32" null=false nodes=87780 score=654 move=c4c5 probes=0 cutoffs=0 verifications=0
+    null_probe_test.go:83: position="fen 8/1p3pk1/p3p1p1/2r4p/P1R1P2P/5PP1/1P4K1/8 w - - 4 32" null=true nodes=87780 score=654 move=c4c5 probes=0 cutoffs=0 verifications=0
+--- PASS: TestNullStage5Activation (3.66s)
+=== RUN   TestQuiescence
+=== RUN   TestQuiescence/quiet_position
+=== RUN   TestQuiescence/white_recaptures_queen
+=== RUN   TestQuiescence/black_recaptures_queen
+=== RUN   TestQuiescence/white_avoids_poisoned_pawn
+=== RUN   TestQuiescence/black_avoids_poisoned_pawn
+=== RUN   TestQuiescence/capture_and_recapture
+=== RUN   TestQuiescence/en_passant
+=== RUN   TestQuiescence/quiet_white_promotion
+=== RUN   TestQuiescence/quiet_black_promotion
+=== RUN   TestQuiescence/capture_promotion
+=== RUN   TestQuiescence/rook_promotion_avoids_stalemate
+=== RUN   TestQuiescence/quiet_king_evasions_lose_queen
+=== RUN   TestQuiescence/only_escape_is_quiet_block
+=== RUN   TestQuiescence/mate
+=== RUN   TestQuiescence/stalemate
+--- PASS: TestQuiescence (0.00s)
+    --- PASS: TestQuiescence/quiet_position (0.00s)
+    --- PASS: TestQuiescence/white_recaptures_queen (0.00s)
+    --- PASS: TestQuiescence/black_recaptures_queen (0.00s)
+    --- PASS: TestQuiescence/white_avoids_poisoned_pawn (0.00s)
+    --- PASS: TestQuiescence/black_avoids_poisoned_pawn (0.00s)
+    --- PASS: TestQuiescence/capture_and_recapture (0.00s)
+    --- PASS: TestQuiescence/en_passant (0.00s)
+    --- PASS: TestQuiescence/quiet_white_promotion (0.00s)
+    --- PASS: TestQuiescence/quiet_black_promotion (0.00s)
+    --- PASS: TestQuiescence/capture_promotion (0.00s)
+    --- PASS: TestQuiescence/rook_promotion_avoids_stalemate (0.00s)
+    --- PASS: TestQuiescence/quiet_king_evasions_lose_queen (0.00s)
+    --- PASS: TestQuiescence/only_escape_is_quiet_block (0.00s)
+    --- PASS: TestQuiescence/mate (0.00s)
+    --- PASS: TestQuiescence/stalemate (0.00s)
+=== RUN   TestQuiescenceMatchesExhaustiveOnTimeoutPositions
+--- PASS: TestQuiescenceMatchesExhaustiveOnTimeoutPositions (0.00s)
+=== RUN   TestQuiescenceCannotStandPatInCheck
+--- PASS: TestQuiescenceCannotStandPatInCheck (0.00s)
+=== RUN   TestQuiescenceDepthCapOutsideCheck
+--- PASS: TestQuiescenceDepthCapOutsideCheck (0.00s)
+=== RUN   TestQuiescenceHorizonCheckEvasions
+--- PASS: TestQuiescenceHorizonCheckEvasions (0.00s)
+=== RUN   TestQuiescenceHorizonQuietEvasion
+--- PASS: TestQuiescenceHorizonQuietEvasion (0.00s)
+=== RUN   TestQuiescenceHorizonCountercheck
+--- PASS: TestQuiescenceHorizonCountercheck (0.00s)
+=== RUN   TestQuiescenceCheckEvasionSafetyCap
+--- PASS: TestQuiescenceCheckEvasionSafetyCap (0.00s)
+=== RUN   TestQuiescenceResolvesCheckAfterCaptureAndRecapture
+--- PASS: TestQuiescenceResolvesCheckAfterCaptureAndRecapture (0.00s)
+=== RUN   TestQuiescenceContinuesOrdinaryExchanges
+--- PASS: TestQuiescenceContinuesOrdinaryExchanges (0.00s)
+PASS
+real 4.27
+user 3.66
+sys 0.01

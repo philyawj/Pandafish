@@ -7,9 +7,10 @@ The owner authorized Stage 5 after PR #48 merged at
 reproduce H5, the qualified runner and original v1.0. The plan reserves
 pondering, integration and recovery capacity before optional marginal
 work. The implementation continues the same worker across ponderhit.
-Deterministic clock tests and an actual offline lichess-bot fixture
-have passed. Native clock and latency checks, independent integrated
-prequalification and the release-candidate freeze remain in progress.
+Deterministic clock tests, native practical timing, ordinary work parity
+and the pinned offline lichess-bot fixture have passed. Marginal
+strength screens, integrated prequalification and release-candidate
+freeze remain in progress.
 [Stage checkpoint](STAGE_5.md)
 · [Stage protocol](../tools/research/validation/v2-stage-5/PLAN.md)
 

@@ -39,7 +39,8 @@ func TestRecordedSearchMetricsAndProtocol(t *testing.T) {
 				}
 			}
 			if strings.HasPrefix(line, "bestmove ") {
-				if line != "bestmove e7e5" || metrics.Depth != 2 || metrics.Nodes == 0 || metrics.Fallback || metrics.ScoreKind != "cp" || metrics.Reason != "depth" || metrics.Timed || !slices.Equal(metrics.PV, []string{"e7e5"}) {
+				move, _, _ := strings.Cut(line, " ponder ")
+				if move != "bestmove e7e5" || metrics.Depth != 2 || metrics.Nodes == 0 || metrics.Fallback || metrics.ScoreKind != "cp" || metrics.Reason != "depth" || metrics.Timed || !slices.Equal(metrics.PV, []string{"e7e5"}) {
 					t.Fatalf("move %s metrics %+v", line, metrics)
 				}
 				// Inspect only after a command-loop barrier to avoid racing the trace writer.

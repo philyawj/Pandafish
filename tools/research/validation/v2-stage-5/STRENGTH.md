@@ -31,6 +31,18 @@ before the first start. Borderline evidence requires a mechanism-specific
 diagnostic before any refinement or independent confirmation.
 [Historical H4 decision](../v2-stage-4b/H4_DECISION.md)
 
+The frozen S1 source is `3e33791da3248d8858f71a7d3554e1761ed566b6`,
+Darwin ARM64 SHA-256
+`91b7d485066350af6bcc4c3a05ef8a59c663663248570e62c9d8fdca92563bae`.
+At depth seven it activated in five of six positions, preserved the
+selected moves and scores, and saved 10%–13% of nodes in three middle
+games. The rook endgame did not activate. The deep guard witness
+separately exercised verification and cancellation, which matters
+because the depth-seven positions did not reach that verification path.
+These observations support the allocated 10+0.1 comparison.
+[Frozen source](s1-source.patch) · [Development fixture](s1-functional.txt)
+· [Deep verification](s1-deep.txt) · [Match plan](s1-screen-plan.json)
+
 ## S2 · root scouts with equal-depth table reuse
 
 The Stage 4B H3 package combined root scouts with deeper TT cutoffs. Its
@@ -44,6 +56,13 @@ and mate outcomes. Measure changes to work and decisions on cold and
 warm positions. Allow the 32-pair 5+0.05 block on rows 33–64 if correctness
 passes and root pruning saves work in relevant fixtures.
 [Historical H3 decision](../v2-stage-4b/H3_DECISION.md)
+
+The frozen S2 source is `b54d4f0c194478cde7c23f5bd0d9cd353e94afff`,
+Darwin ARM64 SHA-256
+`553902f050fd2c6d455f873e298ad78eeda2186f111ffa83416479e9cf423f24`.
+Focused search, TT, timing, terminal and protocol fixtures passed.
+[Frozen source](s2-source.patch) · [Focused checks](s2-functional.txt)
+· [Match plan](s2-screen-plan.json)
 
 ## Further leads
 

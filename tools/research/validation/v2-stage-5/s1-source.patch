@@ -1,0 +1,264 @@
+From 3e33791da3248d8858f71a7d3554e1761ed566b6 Mon Sep 17 00:00:00 2001
+From: Jordan Philyaw <jordanphilyaw@gmail.com>
+Date: Wed, 9 Dec 2026 10:06:06 -0800
+Subject: [PATCH] Test guarded null pruning on the qualified H5 baseline
+
+---
+ iterative.go       |  4 ++-
+ null_probe.go      | 73 ++++++++++++++++++++++++++++++++++++++
+ null_probe_test.go | 87 ++++++++++++++++++++++++++++++++++++++++++++++
+ search.go          | 24 +++++++++++++
+ 4 files changed, 187 insertions(+), 1 deletion(-)
+ create mode 100644 null_probe.go
+ create mode 100644 null_probe_test.go
+
+diff --git a/iterative.go b/iterative.go
+index 30fc37d..1d87d65 100644
+--- a/iterative.go
++++ b/iterative.go
+@@ -36,7 +36,9 @@ func iterativeSearchWithTable(ctx context.Context, position *chess.Position, lim
+ 
+ func iterativeSearchWithHistory(ctx context.Context, position *chess.Position, limits goLimits, budget timeBudget, start time.Time, table *transpositionTable, history []uint64) searchResult {
+ 	table.generation++
+-	worker := searcher{ctx: ctx, table: table, killers: new(killerTable), history: new(quietHistory)}
++	worker := searcher{
++		ctx: ctx, table: table, killers: new(killerTable), history: new(quietHistory), nullEnabled: true,
++	}
+ 	for _, key := range history {
+ 		worker.pushKey(key)
+ 	}
+diff --git a/null_probe.go b/null_probe.go
+new file mode 100644
+index 0000000..73d4a3c
+--- /dev/null
++++ b/null_probe.go
+@@ -0,0 +1,73 @@
++package main
++
++import (
++	"math/bits"
++
++	"github.com/corentings/chess/v2"
++)
++
++type nullProbeStats struct {
++	probes, cutoffs, verifications int
++}
++
++func (worker *searcher) canProbeNull(position *chess.Position, depth, alpha, beta int, checked bool) bool {
++	if !worker.nullEnabled || worker.nullBlocked || depth < 4 || checked ||
++		beta != alpha+1 || abs(beta) >= mateBound-1 || position.HalfMoveClock() >= 80 ||
++		worker.repetitions[position.RepetitionHash()] != 1 || position.EnPassantSquare() != chess.NoSquare {
++		return false
++	}
++	pieces := position.Board().EvaluationPieces()
++	side := 0
++	if position.Turn() == chess.Black {
++		side = 6
++	}
++	heavy := pieces[side+1] | pieces[side+2]
++	nonPawn := heavy | pieces[side+3] | pieces[side+4]
++	if pieces[side+5] == 0 || bits.OnesCount64(nonPawn) < 2 {
++		return false
++	}
++	margin := 48
++	if depth < 6 {
++		// At shallow depths no verification follows. Keep that lane
++		// out of minor-piece endings and require a wider static margin.
++		if heavy == 0 {
++			return false
++		}
++		margin = 64
++	}
++	return staticScore(position, position.Turn()) >= beta+margin
++}
++
++// The passed position and its descendants use private repetition state.
++// The real board, table and history are restored before legal continuations.
++func (worker *searcher) nullCutoff(position *chess.Position, depth, alpha, beta, ply int) (cutoff, complete bool) {
++	worker.nullBlocked = true
++	history, killers := worker.history, worker.killers
++	worker.history, worker.killers = nil, nil
++	defer func() {
++		worker.history, worker.killers = history, killers
++		worker.nullBlocked = false
++	}()
++
++	table, repetitions, key := worker.table, worker.repetitions, worker.historyKey
++	worker.table, worker.repetitions, worker.historyKey = nil, worker.nullRepetitions, 0
++	passed := worker.nullPosition.Update(position, nil)
++	score, complete := worker.searchAtPly(passed, depth-3, -beta, 1-beta, false, ply+1)
++	worker.nullRepetitions = worker.repetitions
++	worker.table, worker.repetitions, worker.historyKey = table, repetitions, key
++	if !complete || -score < beta || abs(score) >= mateBound {
++		return false, complete
++	}
++	if depth < 6 {
++		return true, true
++	}
++
++	// The caller already pushed the real position. Verification must use
++	// that same occurrence count and retain its actual terminal precedence.
++	if worker.nullStats != nil {
++		worker.nullStats.verifications++
++	}
++	worker.nodes++
++	score, complete = worker.searchEntered(position, depth-2, alpha, beta, false, ply)
++	return complete && score >= beta && abs(score) < mateBound, complete
++}
+diff --git a/null_probe_test.go b/null_probe_test.go
+new file mode 100644
+index 0000000..a37224f
+--- /dev/null
++++ b/null_probe_test.go
+@@ -0,0 +1,87 @@
++package main
++
++import (
++	"context"
++	"strings"
++	"testing"
++	"time"
++
++	"github.com/corentings/chess/v2"
++)
++
++func TestNullProbeEligibilityAndStateRestoration(t *testing.T) {
++	position := chess.StartingPosition()
++	table := newTable()
++	worker := searcher{nullEnabled: true, table: table, history: new(quietHistory), killers: new(killerTable)}
++	worker.pushPosition(position)
++	key, hash := worker.historyKey, position.RepetitionHash()
++	if !worker.canProbeNull(position, 4, -251, -250, false) {
++		t.Fatal("uncontested starting-position null scout did not activate")
++	}
++	if worker.canProbeNull(position, 4, -251, -249, false) ||
++		worker.canProbeNull(position, 4, mateBound, mateBound+1, false) ||
++		worker.canProbeNull(position, 4, -251, -250, true) {
++		t.Fatal("null scout ignores window or check restrictions")
++	}
++	if cutoff, complete := worker.nullCutoff(position, 4, -251, -250, 0); !complete || !cutoff {
++		t.Fatalf("null scout completed=%t cutoff=%t", complete, cutoff)
++	}
++	if worker.table != table || worker.history == nil || worker.killers == nil ||
++		worker.nullBlocked || worker.historyKey != key || worker.repetitions[hash] != 1 ||
++		len(worker.nullRepetitions) != 0 || position.RepetitionHash() != hash {
++		t.Fatal("null scout changed real search state")
++	}
++	worker.pushPosition(position)
++	if worker.canProbeNull(position, 4, -251, -250, false) {
++		t.Fatal("null scout activated on repeated history")
++	}
++	for _, fen := range []string{
++		"8/8/8/8/8/4k3/4p3/4K3 b - - 0 1",
++		"rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 80 41",
++		"r3k2r/8/8/3pP3/8/8/8/R3K2R w KQkq d6 0 1",
++		"rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq e3 0 1",
++		"4k3/2pppp2/8/8/8/8/2PPPP2/1NB1K3 w - - 0 1",
++	} {
++		p := evalFEN(t, fen)
++		worker.pushPosition(p)
++		if worker.canProbeNull(p, 4, -251, -250, false) {
++			t.Errorf("unsafe null scout on %s", fen)
++		}
++		worker.popPosition(p)
++	}
++}
++
++func TestNullStage5Activation(t *testing.T) {
++	for _, command := range []string{
++		"startpos",
++		"startpos moves e2e4 e7e5 g1f3 b8c6 f1c4 g8f6",
++		"startpos moves d2d4 g8f6 c2c4 e7e6 b1c3 f8b4",
++		"fen r1bq1rk1/pp1n1pbp/3p1np1/2pPp3/2P1P3/2N1BN2/PP1Q1PPP/2KR1B1R w - - 3 11",
++		"fen r2q1rk1/ppp2pbp/2np2p1/4p3/2B1P1b1/2PP1N2/PP3PPP/R1BQ1RK1 w - - 4 9",
++		"fen 8/1p3pk1/p3p1p1/2r4p/P1R1P2P/5PP1/1P4K1/8 w - - 4 32",
++	} {
++		game, err := parsePosition(strings.Fields(command))
++		if err != nil {
++			t.Fatal(err)
++		}
++		stats := new(nullProbeStats)
++		for _, enabled := range []bool{false, true} {
++			tbl := newTable()
++			tbl.generation++
++			w := searcher{
++				ctx: context.Background(), table: tbl, history: new(quietHistory), killers: new(killerTable),
++				nullEnabled: enabled, nullStats: stats,
++			}
++			for _, key := range repetitionHistory(game) {
++				w.pushKey(key)
++			}
++			p := game.Position()
++			r := w.iterate(p, rootMoves(p, nil), 7, timeBudget{}, time.Now())
++			if r.depth != 7 {
++				t.Fatalf("incomplete activation fixture: %+v", r)
++			}
++			t.Logf("position=%q null=%t nodes=%d score=%d move=%s probes=%d cutoffs=%d verifications=%d",
++				command, enabled, r.metrics.Nodes, r.score, r.move, stats.probes, stats.cutoffs, stats.verifications)
++		}
++	}
++}
+diff --git a/search.go b/search.go
+index 85c7e08..48d71d3 100644
+--- a/search.go
++++ b/search.go
+@@ -17,10 +17,13 @@ const checkEvasionDepth = 4
+ // Cancellation is distinct from a score, so unfinished nodes never affect ties.
+ type searcher struct {
+ 	contactPass, contactChild chess.SearchPosition
++	nullPosition              chess.SearchPosition
+ 	positionBuffers           []*chess.SearchPosition
+ 	moveBuffers               [][]chess.Move
+ 	rankBuffers               [][]moveRank
+ 	repetitions               map[uint64]int
++	nullRepetitions           map[uint64]int
++	nullStats                 *nullProbeStats
+ 	historyKey                uint64
+ 	nodes                     uint64
+ 	table                     *transpositionTable
+@@ -30,6 +33,7 @@ type searcher struct {
+ 	deadline                  time.Time
+ 	now                       func() time.Time
+ 	unfiltered                bool // Internal reference mode for broader-quiescence ablations.
++	nullEnabled, nullBlocked  bool
+ }
+ 
+ func (worker *searcher) clock() time.Time {
+@@ -70,6 +74,11 @@ func (worker *searcher) searchAtPly(position *chess.Position, depth, alpha, beta
+ 		return 0, !worker.stopped()
+ 	}
+ 	defer worker.popPosition(position)
++	return worker.searchEntered(position, depth, alpha, beta, checked, ply)
++}
++
++// The board is known nonterminal and its real occurrence is already counted.
++func (worker *searcher) searchEntered(position *chess.Position, depth, alpha, beta int, checked bool, ply int) (int, bool) {
+ 	entry, hit := worker.table.probe(position, worker.historyKey)
+ 	// Equal depth preserves the exact fixed-depth value. Deeper entries still
+ 	// provide move hints. Quiescence has a separate horizon and is not cached.
+@@ -79,6 +88,21 @@ func (worker *searcher) searchAtPly(position *chess.Position, depth, alpha, beta
+ 			return score, !worker.stopped()
+ 		}
+ 	}
++	if worker.canProbeNull(position, depth, alpha, beta, checked) {
++		if worker.nullStats != nil {
++			worker.nullStats.probes++
++		}
++		cutoff, complete := worker.nullCutoff(position, depth, alpha, beta, ply)
++		if !complete {
++			return 0, false
++		}
++		if cutoff {
++			if worker.nullStats != nil {
++				worker.nullStats.cutoffs++
++			}
++			return beta, !worker.stopped()
++		}
++	}
+ 	originalAlpha := alpha
+ 	hint := uint16(0)
+ 	if hit {
+-- 
+2.40.1
+

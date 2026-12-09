@@ -139,7 +139,11 @@ func runActualClient(t *testing.T, ctx context.Context, python, client, engine s
 			reply(map[string]bool{"ok": true})
 		default:
 			if move, ok := strings.CutPrefix(r.URL.Path, gamePath+fixtureID+"/move/"); ok && r.Method == http.MethodPost {
-				moves <- move
+				select {
+				case moves <- move:
+				case <-r.Context().Done():
+					return
+				}
 				reply(map[string]bool{"ok": true})
 				return
 			}
@@ -155,7 +159,7 @@ func runActualClient(t *testing.T, ctx context.Context, python, client, engine s
 	defer server.Close()
 	defer server.CloseClientConnections()
 
-	config := fmt.Sprintf("token: ''\nurl: %q\nmove_overhead: 0\nengine:\n  dir: %q\n  name: %q\n  protocol: uci\n  ponder: %t\n  go_commands:\n    depth: 5\nchallenge:\n  concurrency: 1\n  variants: [standard]\n",
+	config := fmt.Sprintf("token: ''\nurl: %q\nmove_overhead: 0\nengine:\n  dir: %q\n  name: %q\n  protocol: uci\n  ponder: %t\nchallenge:\n  concurrency: 1\n  variants: [standard]\n",
 		server.URL, filepath.Dir(engine), filepath.Base(engine), enabled)
 	if err := os.WriteFile(filepath.Join(dir, "fixture.yml"), []byte(config), 0600); err != nil {
 		t.Fatal(err)
@@ -240,7 +244,7 @@ func runActualClient(t *testing.T, ctx context.Context, python, client, engine s
 			add(move)
 		case path := <-failures:
 			t.Fatalf("unexpected offline endpoint %s", path)
-		case <-time.After(10 * time.Second):
+		case <-time.After(18 * time.Second):
 			t.Fatalf("no move; see %s", log.Name())
 		}
 	}

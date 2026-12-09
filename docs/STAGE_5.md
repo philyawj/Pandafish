@@ -26,11 +26,18 @@ and exposed a fixture shutdown issue. Sending the account-stream
 keepalive after the wrapper's signal handler marks shutdown fixed the
 fixture and let the actual wrapper exit cleanly.
 
-An initial native timing run is in progress. Its unloaded p99 ping and
-stop lanes exceeded the 50 ms target. The engine-side wire intervals
-were under 15 ms. The current candidate adds bounded cooperative
-scheduling during speculative work. Preserve the initial attempt and
-repeat the controlled timing lane after the current clock run.
+The initial latency run exceeded the 50 ms unloaded targets. The revised
+worker gives protocol goroutines a scheduling opportunity during deep
+speculative work. Both traced and untraced native latency runs pass.
+The revised binary passed the 3+2 and 5+0.05 fixtures for both colors
+with pondering on and off. The pinned client qualified with hit, miss,
+reconnect and teardown. Across three alternating 1,145-position batches,
+ordinary moves, scores, completed depths and nodes matched H5. The median
+search-time ratio was 1.010, within the prospective regression gate.
+[Pondering evidence](../tools/research/validation/v2-stage-5/PONDER.md)
 
-Independent integrated prequalification, optional marginal games and
-release-candidate freeze remain pending. No Stage 6 families have played.
+Neither marginal candidate is eligible for promotion yet. Run the frozen
+S1 guarded-null screen and the S2 root-only scout follow-up before
+selecting the integrated playing configuration. Integrated prequalification
+and release-candidate freeze remain pending. The Stage 6 schedule stays
+sealed and unplayed.

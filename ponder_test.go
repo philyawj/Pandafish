@@ -132,8 +132,8 @@ func TestPonderWireRandomized(t *testing.T) {
 	const seed = 2026120905
 	random := rand.New(rand.NewPCG(seed, seed+1))
 	const trials = 1000
-	session := newUCISession(t)
 	before := runtime.NumGoroutine()
+	session := newUCISession(t)
 	result := func(move string) {
 		t.Helper()
 		if got := session.read(); got != "bestmove "+move {
@@ -199,6 +199,15 @@ func TestPonderWireRandomized(t *testing.T) {
 			session.send("setoption name PONDER value invalid")
 			ping()
 		}
+	}
+	session.input.Close()
+	select {
+	case line, ok := <-session.lines:
+		if ok {
+			t.Fatalf("EOF emitted a result: %s", line)
+		}
+	case <-time.After(time.Second):
+		t.Fatal("EOF left the engine or wire reader running")
 	}
 	after := runtime.NumGoroutine()
 	if after > before+1 {

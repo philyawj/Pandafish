@@ -1,0 +1,14 @@
+=== RUN   TestPonderNativeLatency
+=== RUN   TestPonderNativeLatency/contended=false
+    ponder_safety_test.go:96: ping n=200 p50=217.292µs p95=11.272958ms p99=11.402292ms max=13.027208ms
+    ponder_safety_test.go:96: stop n=200 p50=365.75µs p95=8.265417ms p99=8.351875ms max=14.644459ms
+=== RUN   TestPonderNativeLatency/contended=true
+    ponder_safety_test.go:96: ping n=200 p50=64.584µs p95=4.815584ms p99=4.819583ms max=4.824959ms
+    ponder_safety_test.go:96: stop n=200 p50=118.375µs p95=676.042µs p99=891.167µs max=949.584µs
+--- PASS: TestPonderNativeLatency (3.45s)
+    --- PASS: TestPonderNativeLatency/contended=false (2.16s)
+    --- PASS: TestPonderNativeLatency/contended=true (1.29s)
+PASS
+real 3.46
+user 2.46
+sys 0.20

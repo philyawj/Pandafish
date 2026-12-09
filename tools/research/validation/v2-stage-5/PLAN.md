@@ -12,6 +12,9 @@ independently qualified H5 playing source. [Stage 4B handoff](../../../../docs/S
 2. On H5 implement hit-aware time and completed-line reply reporting. Retain
    ordinary search traversal, clocks, root ordering, evaluator and rules.
    Compare fixed-depth moves, scores, and nodes against the frozen H5 binary.
+   Require exact completed depth, move, score and nodes across the 1,145
+   historical warm roots. Investigate a controlled median search-time
+   increase greater than 5% across three alternating pairs.
 3. Qualify pondering separately. Exercise deterministic worker and clock
    transitions, including both colors, every remaining clock from 0 to 10 ms
    and increments of 0 and 5 ms. Cover pipe and subprocess lifecycle and 1,000
