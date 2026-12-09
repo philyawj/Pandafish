@@ -36,7 +36,7 @@ func iterativeSearchWithTable(ctx context.Context, position *chess.Position, lim
 
 func iterativeSearchWithHistory(ctx context.Context, position *chess.Position, limits goLimits, budget timeBudget, start time.Time, table *transpositionTable, history []uint64) searchResult {
 	table.generation++
-	worker := searcher{ctx: ctx, table: table, killers: new(killerTable), history: new(quietHistory)}
+	worker := searcher{ctx: ctx, table: table, killers: new(killerTable)}
 	for _, key := range history {
 		worker.pushKey(key)
 	}
