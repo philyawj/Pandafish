@@ -18,6 +18,8 @@ require their own authorization.
 
 Reuse the [Go tools](docs/RESEARCH_TOOLING.md) and
 [native runner](tools/benchmark/README.md). Test one hypothesis at a time.
+For Stage 4B this includes preregistered coherent packages, provisional
+stacks and the prospective [Stage 4B protocol](tools/research/validation/v2-stage-4b/PLAN.md).
 Preserve failed attempts, raw evidence, historical gates and provenance.
 Distinguish correctness, exact-work efficiency, strength and integration.
 Run the applicable checks in both the root and nested chess module when

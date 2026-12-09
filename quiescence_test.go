@@ -24,8 +24,8 @@ func TestQuiescence(t *testing.T) {
 		{"quiet black promotion", "k7/8/8/8/8/8/p7/7K b - - 0 1", 9},
 		{"capture promotion", "r6k/1P6/8/8/8/8/8/7K w - - 0 1", 9},
 		{"rook promotion avoids stalemate", "8/k1P5/2K5/8/8/8/8/8 w - - 0 1", 5},
-		{"quiet king evasions lose queen", "k6r/p7/8/8/8/8/1b6/Q6K w - - 0 1", -9},
-		{"only escape is quiet block", "7r/8/8/8/8/6k1/8/6BK w - - 0 1", -5},
+		{"quiet king evasions lose queen", "k6r/p7/8/8/8/8/1b6/Q6K w - - 0 1", -10},
+		{"only escape is quiet block", "7r/8/8/8/8/6k1/8/6BK w - - 0 1", -6},
 		{"mate", "7k/6Q1/5K2/8/8/8/8/8 b - - 0 1", -mateScore},
 		{"stalemate", "7k/5K2/6Q1/8/8/8/8/8 b - - 0 1", 0},
 	} {
@@ -155,7 +155,7 @@ func TestQuiescenceHorizonQuietEvasion(t *testing.T) {
 	// resulting line, rather than treating the checked position as quiet.
 	// Bh2 also gives check; Black can answer Kxh2, winning the bishop.
 	want := exhaustiveQuietScore(position, 0)
-	if got := quiescence(position, 0, -searchInfinity, searchInfinity); got != want || abs(got+500) > 90 {
+	if got := quiescence(position, 0, -searchInfinity, searchInfinity); got != want || got >= -400 {
 		t.Fatalf("score %d, want forced quiet evasion score %d", got, want)
 	}
 }

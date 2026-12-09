@@ -1,0 +1,28 @@
+File: entry.test
+Type: cpu
+Time: 2026-12-08 18:23:07 PST
+Duration: 8.62s, Total samples = 7310ms (84.79%)
+Showing nodes accounting for 4500ms, 61.56% of 7310ms total
+Dropped 95 nodes (cum <= 36.55ms)
+Showing top 20 nodes out of 127
+      flat  flat%   sum%        cum   cum%
+     680ms  9.30%  9.30%      680ms  9.30%  runtime.kevent
+     610ms  8.34% 17.65%     1960ms 26.81%  github.com/corentings/chess/v2.(*Position).searchMoves
+     530ms  7.25% 24.90%      530ms  7.25%  runtime.duffcopy
+     370ms  5.06% 29.96%      570ms  7.80%  github.com/corentings/chess/v2.searchAttackedAfterOrdinary
+     310ms  4.24% 34.20%      510ms  6.98%  github.com/philyawj/Pandafish.staticScore
+     190ms  2.60% 36.80%      190ms  2.60%  runtime.madvise
+     170ms  2.33% 39.12%      170ms  2.33%  github.com/philyawj/Pandafish.(*exchangeBoard).attackers
+     160ms  2.19% 41.31%     2000ms 27.36%  github.com/philyawj/Pandafish.(*searcher).searchMoves
+     150ms  2.05% 43.37%      240ms  3.28%  runtime.mapaccess1_fast64
+     140ms  1.92% 45.28%      170ms  2.33%  github.com/philyawj/Pandafish.newExchangeBoard
+     130ms  1.78% 47.06%      130ms  1.78%  aeshashbody
+     130ms  1.78% 48.84%      130ms  1.78%  github.com/corentings/chess/v2.Piece.Color (inline)
+     130ms  1.78% 50.62%      130ms  1.78%  github.com/corentings/chess/v2.Piece.Type (inline)
+     130ms  1.78% 52.39%      150ms  2.05%  github.com/corentings/chess/v2.diaAttack
+     130ms  1.78% 54.17%      750ms 10.26%  github.com/corentings/chess/v2.searchMoveTags
+     120ms  1.64% 55.81%      250ms  3.42%  internal/runtime/maps.(*Map).getWithKeySmall
+     110ms  1.50% 57.32%      110ms  1.50%  github.com/philyawj/Pandafish.(*exchangeBoard).put
+     110ms  1.50% 58.82%      110ms  1.50%  internal/runtime/atomic.(*UnsafePointer).Load (inline)
+     100ms  1.37% 60.19%      130ms  1.78%  github.com/philyawj/Pandafish.(*searcher).stopped
+     100ms  1.37% 61.56%      100ms  1.37%  internal/runtime/maps.ctrlGroupMatchH2 (inline)

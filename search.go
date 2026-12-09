@@ -25,6 +25,7 @@ type searcher struct {
 	nodes                     uint64
 	table                     *transpositionTable
 	killers                   *killerTable
+	history                   *quietHistory
 	ctx                       context.Context
 	deadline                  time.Time
 	now                       func() time.Time
@@ -87,7 +88,11 @@ func (worker *searcher) searchAtPly(position *chess.Position, depth, alpha, beta
 	}
 	picker := newMainMovePicker(worker, position, ply, hint)
 	best, bestMove := -searchInfinity, uint16(0)
-	moveIndex := 0
+	moveIndex, quietIndex := 0, 0
+	reducedFailure := false
+	reduceLate := worker.history != nil && depth >= 3 && !checked && beta == alpha+1 &&
+		abs(alpha) < mateBound-1 && position.HalfMoveClock() < 80 &&
+		worker.repetitions[position.RepetitionHash()] == 1 && reductionMaterial(position)
 	for move, ok := picker.next(); ok; move, ok = picker.next() {
 		if worker.stopped() {
 			return 0, false
@@ -95,11 +100,25 @@ func (worker *searcher) searchAtPly(position *chess.Position, depth, alpha, beta
 		child := worker.childPosition(position, &move, ply+1)
 		var score int
 		var complete bool
+		if reduceLate && ordinaryUncheckedQuiet(move) {
+			late := quietIndex >= 3 && picker.stage == 3
+			quietIndex++
+			if late {
+				scout, done := worker.childSearch(child, depth-2, -alpha-1, -alpha, false, ply+1)
+				if !done {
+					return 0, false
+				}
+				if -scout <= alpha && abs(scout) < mateBound {
+					reducedFailure = true
+					continue
+				}
+			}
+		}
 		if moveIndex == 0 {
 			score, complete = worker.childSearch(child, depth-1, -beta, -alpha, move.HasTag(chess.Check), ply+1)
 		} else {
 			// Scout later moves with a null window. Re-search an in-window
-			// improvement at full depth; this introduces no move reductions.
+			// improvement at full depth.
 			score, complete = worker.childSearch(child, depth-1, -alpha-1, -alpha, move.HasTag(chess.Check), ply+1)
 			if complete && -score > alpha && -score < beta {
 				score, complete = worker.childSearch(child, depth-1, -beta, -alpha, move.HasTag(chess.Check), ply+1)
@@ -115,6 +134,7 @@ func (worker *searcher) searchAtPly(position *chess.Position, depth, alpha, beta
 		alpha = max(alpha, score)
 		if alpha >= beta {
 			worker.killers.remember(ply, move)
+			worker.history.remember(position.Turn(), move, depth)
 			break
 		}
 		moveIndex++
@@ -122,7 +142,11 @@ func (worker *searcher) searchAtPly(position *chess.Position, depth, alpha, beta
 	if worker.stopped() {
 		return 0, false
 	}
-	worker.table.store(position, depth, scoreToTable(best, ply), scoreToTable(originalAlpha, ply), scoreToTable(beta, ply), bestMove, worker.historyKey)
+	// A reduced fail-low is a selective decision. It cannot establish a
+	// full-depth upper bound. A verified cutoff may still supply a lower bound.
+	if !reducedFailure || best >= beta {
+		worker.table.store(position, depth, scoreToTable(best, ply), scoreToTable(originalAlpha, ply), scoreToTable(beta, ply), bestMove, worker.historyKey)
+	}
 	worker.table.storeHint(position, bestMove)
 	return best, true
 }

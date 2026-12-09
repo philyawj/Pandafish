@@ -1,5 +1,28 @@
 # Research checkpoint
 
+## Stage 4B owner review
+
+The owner authorized extended competitive research after PR #47 merged
+at `9d569796010e3b19b243746521403bf8c4850af9`. The verified Stage 4
+engine, qualified runner and original v1.0 reference reproduce their
+frozen native hashes. Stage 4B uses a separate 20 CPU-hour, 10 host-hour
+and 1,800-start allocation drawn from unused Stage 3 and 4 capacity.
+History-ordered reductions scored 57.81% and contextual tapered
+evaluation scored 67.19% in separate 64-game development screens.
+Their integrated stack scored 80.47% at 10+0.1 on a fresh 64-game
+sample. The same binary passed independent confirmation at 80.47%
+over 256 games against the Stage 4 playing engine, with a paired 95%
+interval of 75.59%–85.16%. It then passed the direct comparison against
+original v1.0 at 78.39% over 192 games, with a paired 95% interval of
+72.92%–83.59%. All 768 counted games from seven samples independently
+replayed with zero engine faults. Stage 4B passed with H5 as its accepted
+playing baseline. Stage 5 and the sealed Stage 6 schedule remain reserved.
+[Exact owner prompt](../PROMPTS.md#pandafish-v20--stage-4b-extended-autonomous-competitive-research-and-development) ·
+[Frozen entry](../tools/research/validation/v2-stage-4b/ENTRY.md) ·
+[Stage protocol](../tools/research/validation/v2-stage-4b/PLAN.md) ·
+[Comparative research](../tools/research/validation/v2-stage-4b/RESEARCH.md) ·
+[Stage 4B handoff](STAGE_4B.md)
+
 ## Stage 4 owner review
 
 PR #46 merged at `384f677f2c0d326684623fb3c4309fbe0f81da78`, verified

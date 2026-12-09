@@ -1004,3 +1004,608 @@ Do not merge the pull request.
 Do not begin Stage 5.
 
 Stop at the Stage 4 owner review gate.
+
+# Pandafish v2.0 — Stage 4B: Extended Autonomous Competitive Research and Development
+
+Begin a newly authorized Stage 4B of the Pandafish v2.0 development project.
+
+This is a fresh Codex context using GPT-6.2-Sol at High reasoning effort.
+
+I explicitly authorize an extensive, ambitious, autonomous research, engineering and competitive experimentation campaign to substantially improve Pandafish's playing strength.
+
+I authorize research, external reference inspection, implementation, architectural improvements within the boundaries below, iterative experimentation, local computation, controlled engine tournaments, documentation updates, commits, pushing the dedicated branch and opening the Stage 4B pull request.
+
+## 1. Why this additional stage exists
+
+Stages 1 through 4 established excellent research infrastructure, correctness foundations, reproducibility, documentation and experimental methodology.
+
+However, they have produced no demonstrated competitive strength improvement over the original Pandafish v1.0 release.
+
+Stage 3 rejected an exact-work optimization that achieved a 2.09% improvement against a 5% performance threshold. Other search candidates were deferred without competitive testing.
+
+Stage 4 tested two isolated evaluation mechanisms:
+
+- Tapered passed pawns: 52.34% over 64 games.
+- Pawn-safe minor mobility: 50.78% over 64 games.
+
+Neither advanced to independent confirmation.
+
+Across Stages 3 and 4, only 128 competitive games were played, despite extensive available computational capacity.
+
+The previous stages were scientifically disciplined but excessively conservative in their exploration of potential improvements.
+
+I want this stage to meaningfully change that approach.
+
+Pandafish v2.0 should not merely be Pandafish v1.0 with improved infrastructure, documentation and pondering.
+
+The central objective of this stage is to produce a substantially stronger chess engine through sustained, creative, evidence-driven engineering.
+
+Do not confuse compliance with the research procedure with accomplishment of the competitive objective.
+
+## 2. Establish context and amend the roadmap
+
+Verify that Stage 4 PR #47 has been merged and that current main contains all accepted Stage 1–4 work.
+
+Read:
+
+- AGENTS.md
+- PANDAFISH_V2_ROADMAP.md
+- PROMPTS.md
+- docs/RESEARCH_CHECKPOINT.md
+- docs/REPOSITORY_AUDIT_V2.md
+- docs/STAGE_2.md
+- docs/STAGE_3.md
+- docs/STAGE_4.md
+- Relevant linked engine, benchmarking, research, evidence and release documentation.
+
+Review the actual engine source and the historical experiments relevant to the new campaign.
+
+Create development/v2-stage-4b from the verified merged main baseline.
+
+Record this exact prompt in the existing prompt ledger.
+
+Freeze the Stage 4 accepted engine, qualified tournament runner and original Pandafish v1.0 reference.
+
+Amend the roadmap and active research instructions to incorporate this explicitly authorized Stage 4B extension between Stages 4 and 5.
+
+This authorization supersedes the previous narrow separation between search and evaluation research for this stage only.
+
+It also supersedes the previous three-hypothesis stopping limit, single-confirmation default and overly restrictive development screening procedure, subject to the new requirements below.
+
+Do not weaken historical gates retroactively or alter recorded experiment outcomes.
+
+Stage 5 and Stage 6 retain their existing requirements.
+
+## 3. Competitive objectives
+
+The mandatory project objective remains demonstrably outperforming the original Pandafish v1.0.
+
+For Stage 4B, aim considerably higher than a marginal improvement.
+
+An independently verified score of 60–70% against original v1.0 at equal time would be an excellent outcome. Stronger results are welcome.
+
+This is an aspirational development target, not a mandatory statistical threshold or permission to continue indefinitely.
+
+Pandatran and Pandamizu should be useful independent benchmark opponents, diagnostic references and optional competitive milestones.
+
+Beating them is not a mandatory requirement, but their substantially stronger performance demonstrates that additional playing-strength potential is worth investigating.
+
+Do not assume that Pandafish's current architecture is already near its practical strength ceiling.
+
+## 4. Preserve the Go-native identity
+
+Pandafish must remain entirely Go.
+
+All first-party engine, tooling, testing, benchmarking, research and diagnostic source must remain Go.
+
+Production builds must use CGO_ENABLED=0.
+
+Preserve the existing custom Go tournament runner and research infrastructure. Extend them only when needed for reliable experimentation.
+
+Do not replace the engine with another engine, directly port Pandamizu, introduce foreign-language production components or depend on an external chess engine for playing decisions.
+
+Pinned external executables remain permitted for independent development validation and benchmarking.
+
+Preserve Pandafish's own architectural identity, but do not treat every existing internal implementation decision as immutable.
+
+Substantial localized architectural improvements are explicitly authorized where evidence supports their value.
+
+## 5. Conduct extensive research before and during implementation
+
+Perform a substantive comparative research investigation into how stronger classical chess engines achieve their playing strength.
+
+Review Pandamizu's complete relevant development history, successful and unsuccessful mechanisms, experiment evidence and final architecture:
+
+https://github.com/philyawj/Pandamizu
+
+Review Pandatran's research, architecture and performance improvements:
+
+https://github.com/philyawj/Pandatran
+
+Study additional relevant open-source chess engines, particularly strong handcrafted-evaluation engines and engines with architectures that offer useful lessons for Go.
+
+Potential references include Stockfish's search techniques, historical classical evaluation designs, Arasan, Ethereal's handcrafted evaluation history, strong Go chess engines, Chess Programming Wiki and relevant technical literature.
+
+Select references based on actual relevance rather than treating this as a fixed reading list.
+
+Inspect relevant source implementations, not merely high-level feature descriptions. Respect licenses and source attribution. Develop independent Go-native implementations rather than copying incompatible source.
+
+Research should include:
+
+- Search architecture and selective search.
+- Effective branching factor.
+- Move ordering and history heuristics.
+- Transposition-table design and utilization.
+- Repetition-aware search and cache semantics.
+- Quiescence and tactical extensions.
+- Position representation and state transitions.
+- Handcrafted positional evaluation.
+- Incremental evaluation opportunities.
+- Go-specific memory, allocation and CPU performance.
+- Practical time management.
+- Interactions between search, evaluation and computational efficiency.
+- Experimental methodology for detecting chess-engine strength improvements.
+
+Identify architectural differences between Pandafish and substantially stronger engines that plausibly explain their performance gap.
+
+Investigate why mechanisms successful in Pandamizu or other engines have previously failed in Pandafish.
+
+A previous failed implementation does not establish that the underlying technique is inherently unsuitable. Determine whether the failure was caused by implementation cost, incorrect integration, overly conservative activation, unfavorable parameterization, interactions with other mechanisms, inadequate sample size or a genuinely ineffective idea.
+
+Do not repeat unchanged experiments merely because they failed previously.
+
+Maintain a ranked research agenda that evolves as evidence accumulates.
+
+## 6. Diagnose the actual engine rather than relying on isolated surrogates
+
+Use a combination of:
+
+- Controlled fixed-depth and timed searches.
+- CPU and allocation profiling.
+- Search-tree instrumentation.
+- Historical and newly generated development games.
+- Independent Stockfish reference analysis.
+- Tactical and endgame suites.
+- Positional failure cases.
+- Comparisons against Pandatran and Pandamizu where informative.
+- Actual competitive tournament results.
+
+Investigate why Pandafish loses games, fails to recognize positional advantages, reaches insufficient search depths or makes inferior decisions under practical clocks.
+
+Consider whether historical research has focused disproportionately on very narrow mechanisms with insufficient potential impact.
+
+Identify opportunities capable of producing meaningful improvements, rather than concentrating exclusively on incremental code optimizations.
+
+The fact that Pandafish has a sophisticated implementation of several search mechanisms does not necessarily mean those mechanisms are effective or optimally integrated.
+
+Challenge existing assumptions using evidence.
+
+## 7. Broad implementation authority
+
+Unlike Stages 3 and 4, Stage 4B is not restricted to either search or evaluation.
+
+You may investigate and implement substantial improvements across both areas and their interactions.
+
+Potential research directions include, but are not limited to:
+
+### Search
+
+- Quiet cutoff history and broader history-based move ordering.
+- Guarded late-move reductions.
+- Conservative null-move pruning.
+- Futility and reverse futility pruning.
+- Aspiration windows.
+- Principal variation search refinement.
+- Transposition-table sizing, replacement, entry semantics and search integration.
+- More effective tactical move ordering.
+- Quiescence improvements.
+- Selective search extensions and reductions.
+- Search depth and branching-factor improvements.
+- Practical time allocation and iteration management.
+
+### Evaluation
+
+- Coherent tapered evaluation.
+- Improved piece-square tables.
+- Phase-dependent material and positional values.
+- Passed, isolated, doubled, backward and connected pawn terms.
+- Rook activity and open or semi-open files.
+- Bishop pair and minor-piece coordination.
+- Pawn-safe and broader piece mobility.
+- King safety and shelter.
+- Threats, piece safety and positional activity.
+- Endgame evaluation and scaling.
+- Low-cost contextual evaluation.
+- Incremental evaluation where justified.
+
+### Go-native architecture and efficiency
+
+- More efficient search-state representation.
+- Reduced allocation and garbage-collection pressure.
+- Cache-friendly data structures.
+- More efficient attack and move-generation queries.
+- Search-critical state ownership.
+- Incremental hashing and repetition bookkeeping.
+- More efficient evaluation data access.
+- Hot-path specialization.
+- Removal of unnecessary repeated work.
+- Localized refactoring that enables stronger search mechanisms at acceptable cost.
+
+These are research directions, not a mandatory implementation checklist.
+
+You have authority to identify better approaches independently.
+
+Substantial localized changes are allowed when profiling, comparative research or competitive evidence demonstrates their potential.
+
+Do not undertake a wholesale rewrite or introduce NNUE, Chess960, parallel search or unrelated feature development during this stage.
+
+## 8. Allow coherent combinations and iterative development
+
+The previous requirement to investigate narrowly isolated changes remains useful for attribution, but it must not prevent meaningful engineering progress.
+
+You are explicitly authorized to investigate coherent packages of related improvements where their interactions are important.
+
+For example, a coordinated selective-search package, a coherent tapered evaluation package or a combination of improved ordering and reductions may be treated as a single preregistered experimental hypothesis.
+
+Use component-level tests, controlled comparisons and selective ablations where useful to understand why a package succeeds or fails.
+
+Do not require every small component of a coherent package to independently demonstrate a statistically significant Elo gain before investigating the package.
+
+You may establish provisional exploratory branches and stacks of promising changes that have not individually passed the production promotion gate.
+
+These are development candidates, not accepted playing baselines.
+
+Clearly distinguish:
+
+- Frozen accepted baseline.
+- Experimental branch.
+- Provisional integrated candidate.
+- Independently qualified promotion.
+
+A promising exploratory result may justify further refinement, investigation or integration.
+
+A failed experiment may justify a materially different implementation of the same underlying mechanism if the new hypothesis addresses the diagnosed failure.
+
+Targeted parameter calibration and bounded tuning are authorized where supported by a concrete hypothesis and development-only evidence.
+
+Avoid blind parameter sweeps, repeated testing until a favorable result appears or uncontrolled accumulation of speculative changes.
+
+The goal is to build a stronger engine, not merely to complete a sequence of disconnected experiments.
+
+## 9. Revise development screening prospectively
+
+Review the previous 32-pair screening protocol critically.
+
+The Stage 4 passed-pawn candidate missed the 53% advancement threshold by half a game point while its confidence interval remained extremely wide.
+
+Such a result is insufficient for promotion, but it also does not establish that the mechanism is ineffective.
+
+For Stage 4B, establish a more informative, flexible and statistically defensible exploratory testing protocol before running new competitive experiments.
+
+You may use:
+
+- Larger initial development screens.
+- Smaller exploratory screens followed by prospectively defined follow-up tests.
+- Properly implemented sequential testing.
+- Different development time controls.
+- Independent follow-up samples for promising borderline results.
+- Direct comparisons against the original v1.0 engine.
+- Independent opponent comparisons where they provide meaningful diagnostic value.
+
+Retain the qualified 5+0.05 and 10+0.1 profiles as the primary available profiles.
+
+Use 10+0.1 or slower development checks where a short-clock screen may obscure a mechanism's value and the budget permits.
+
+New profiles or concurrency settings require appropriate qualification before their results support a strength claim.
+
+Define advancement, rejection, continuation and promotion rules before the relevant games.
+
+Do not automatically reject a promising mechanism solely because a noisy exploratory result narrowly misses an arbitrary point-estimate threshold.
+
+Borderline candidates with sound correctness, acceptable costs and a plausible mechanism may receive additional independent testing under the new predeclared protocol.
+
+Do not retroactively promote the previous Stage 4 candidates.
+
+Reconsidering those mechanisms requires new authorization under this Stage 4B protocol, fresh evidence and a justified new research plan.
+
+Do not reuse consumed confirmation families, extend fixed-sample tests in response to outcomes or manufacture statistical significance through repeated comparisons.
+
+Preserve the existing production strength-promotion requirement of an observed score of at least 55% and a paired 95% lower score bound above 50%, with appropriate multiplicity handling when necessary.
+
+Smaller promising effects may remain in explicitly experimental candidates for subsequent integrated testing.
+
+The final Stage 6 qualification requirements remain unchanged.
+
+## 10. Sustained autonomous experimentation
+
+I want this to be an extensive engineering campaign, not a short audit followed by one or two conservative experiments.
+
+You are authorized to pursue multiple cycles of:
+
+1. Research and diagnosis.
+2. Hypothesis selection.
+3. Implementation.
+4. Correctness validation.
+5. Performance measurement.
+6. Competitive testing.
+7. Result interpretation.
+8. Refinement or rejection.
+9. Candidate integration.
+10. Independent qualification.
+
+Continue developing and testing promising candidates rather than stopping at the first failed attempt.
+
+As a planning expectation, investigate approximately 6–10 substantive hypotheses or experimental packages, with multiple competitive screens where technically justified.
+
+This is not a rigid quota. A complex, promising research direction may warrant more attention than several superficial experiments.
+
+Reserve sufficient budget for at least one full independent confirmation campaign and, where affordable, a second confirmation or integrated strength comparison.
+
+Prioritize the strongest opportunities rather than evenly distributing resources across a checklist.
+
+When a candidate shows promising results:
+
+- Investigate why it improved.
+- Assess whether the mechanism is robust.
+- Identify complementary improvements.
+- Continue developing it where the evidence supports further gains.
+- Independently qualify the resulting candidate.
+
+When a candidate fails:
+
+- Determine why.
+- Preserve adverse evidence.
+- Reconsider implementation cost, activation, parameterization and architectural interactions.
+- Pursue a materially changed approach when justified.
+- Otherwise move to the next promising research direction.
+
+Do not stop merely because three experiments have failed.
+
+Do not prematurely conclude that the engine has exhausted its improvement opportunities after a small number of narrow tests.
+
+Do not substitute an increasingly elaborate theoretical audit for actual engine development and tournament experimentation.
+
+The substantial available budget is intended to give you room to research deeply, iterate and test candidates properly.
+
+Use it intelligently.
+
+## 11. Computational authorization and budget reallocation
+
+The Stage 4B ceilings are:
+
+- 20 aggregate local CPU-hours.
+- 10 benchmark host wall-hours.
+- 1,800 charged game starts.
+
+These resources are explicitly reallocated from the unused Stage 3 and Stage 4 allocations.
+
+The conservative recorded debits for those stages were:
+
+- Stage 3: 0.21 CPU-hours, 0.10 host-hours and 120 charged starts.
+- Stage 4: 0.571 CPU-hours, 0.339 host-hours and 400 charged starts.
+
+Their original combined ceilings were 24 CPU-hours, 12 host-hours and 2,400 starts.
+
+Verify the actual ledgers and record the reallocation in the roadmap before substantial work.
+
+Do not increase the original overall project ceilings of 58 CPU-hours, 30 benchmark host-hours and 5,712 charged starts.
+
+Do not borrow from Stage 5 or Stage 6.
+
+Preserve the existing conservative accounting conventions, including applicable fixture, replay and recovery charges.
+
+Do not interpret 1,800 charged starts as authorization for 1,800 competitive games if other required charges reduce that capacity.
+
+Prepare an initial resource plan that supports meaningful exploration while reserving adequate capacity for independent confirmation, final integration checks and required regression validation.
+
+Dynamically reallocate resources within Stage 4B as evidence warrants.
+
+These are ceilings, not mandatory expenditure targets. Nevertheless, do not treat minimal computational consumption as a measure of project success.
+
+Reserve enough capacity to investigate promising mechanisms properly.
+
+## 12. Opening allocations and evidence independence
+
+The unconsumed Stage 3 and Stage 4 opening allocations may be reassigned to Stage 4B.
+
+Preserve all consumed-family exclusions.
+
+If more independent development families are necessary, you are authorized to extend the existing opening allocation through the established licensed source, ancestry-aware selection and overlap-audit procedures.
+
+Freeze any new allocations and their intended use before the corresponding experiments.
+
+Keep screening, tuning, confirmation and integrated comparison data appropriately separated.
+
+Do not use Stage 5 allocations without separate authorization.
+
+Keep the entire Stage 6 final schedule sealed and unplayed.
+
+Do not access its decryption key, inspect its plaintext or use final qualification families during Stage 4B.
+
+Maintain independent replay, strict clock enforcement, reproducible binary identities, durable recovery and pair-aware statistical reporting.
+
+## 13. Practical competitive comparison
+
+Use the accepted Stage 4 entry engine as the primary development parent until a stronger candidate independently qualifies.
+
+Also maintain the original v1.0 reference throughout the campaign.
+
+Once credible improvements emerge, evaluate their practical cumulative effect.
+
+Where justified, compare the integrated candidate against:
+
+- The Stage 4B entry engine.
+- Original Pandafish v1.0.
+- Pandatran.
+- Pandamizu.
+- A suitably calibrated independent engine.
+
+Prioritize the original v1.0 and accepted development baseline comparisons.
+
+External opponents are useful for detecting narrow self-play overfitting, tactical regressions and style-dependent weaknesses.
+
+Do not infer absolute Elo from a single opponent or a Stockfish skill setting.
+
+Use optional comparisons selectively so they do not consume resources required for the primary strength objective.
+
+## 14. Controlled hardware conditions
+
+Use the qualified Apple Silicon M2 environment established in Stage 2.
+
+Before controlled profiling or competitive testing, verify AC power, Low Power Mode status, competing workloads, host stability and qualified resource settings.
+
+Use the qualified one-slot or two-slot match topology as appropriate.
+
+Do not increase concurrency without bounded validation.
+
+Do not terminate unrelated processes or change system settings yourself.
+
+If background activity temporarily prevents controlled testing, continue research, implementation and safe functional validation where practical.
+
+Notify me when intervention is necessary rather than silently abandoning promising research.
+
+Preserve incremental checkpoints so interruptions do not require repeating completed experiments.
+
+## 15. Correctness and quality requirements
+
+Scientific and engineering rigor remain mandatory.
+
+Do not compromise:
+
+- Legal move generation.
+- Repetition and draw correctness.
+- Mate and terminal-state semantics.
+- Search cancellation.
+- UCI protocol correctness.
+- Clock safety.
+- State ownership and race safety.
+- Independent game replay.
+- Tournament recovery guarantees.
+- Pure-Go production builds.
+- Existing platform compatibility.
+
+Run focused checks during experimentation and comprehensive checks before accepting changes.
+
+Maintain both root and nested chess-module validation.
+
+Preserve exact-work parity where claiming an exact-equivalent optimization.
+
+Investigate genuine engine failures rather than concealing or excluding them.
+
+Keep all negative, inconclusive and adverse evidence.
+
+Distinguish speculative hypotheses, development results, exact-work improvements and independently qualified playing-strength gains.
+
+## 16. Stopping conditions
+
+The previous three-failed-hypothesis stopping rule is explicitly suspended for Stage 4B.
+
+Continue autonomously until one of the following applies:
+
+- A substantial competitive improvement has been independently qualified, and further work has materially diminishing expected value.
+- The authorized computational budget cannot accommodate another meaningful experiment and the required closing checks.
+- Extensive research and competitive experimentation demonstrate that the remaining opportunities lack a reasonable expected return.
+- An unresolved material correctness, infrastructure or resource blocker prevents trustworthy continuation.
+- The authorized scope has been genuinely exhausted.
+
+A first successful promotion does not automatically require ending the campaign if additional substantial improvements remain plausible and the budget can support them.
+
+Similarly, one or several failed experiments do not establish that further research is unjustified.
+
+Before ending without a meaningful competitive gain, provide a substantive research-exhaustion assessment covering:
+
+- Which major engine weaknesses were investigated.
+- Which alternative implementations were attempted.
+- Which promising candidates received competitive testing.
+- Why borderline candidates were or were not pursued.
+- Which architectural constraints prevented progress.
+- Whether a deeper architectural modernization would be justified.
+- Why the remaining available budget cannot reasonably be used to answer another meaningful question.
+
+Do not use an early stopping justification merely to avoid complex engineering work.
+
+Equally, do not perform pointless experiments just to satisfy an activity quota.
+
+## 17. Preserve later-stage boundaries
+
+Genuine default-disabled UCI pondering remains a mandatory Stage 5 feature.
+
+Preserve the Stage 2 search-session ownership foundations and avoid interfering with the future pondering implementation.
+
+Do not implement the complete pondering feature during Stage 4B.
+
+Do not start live Lichess games, access production Raspberry Pi systems, modify bot configurations, publish a release or proceed to Stage 5 or Stage 6.
+
+Do not perform final holdout qualification.
+
+The purpose of Stage 4B is competitive development and independently supported strength improvement before integration and release preparation.
+
+## 18. Deliverables and owner review
+
+Complete an extensive, evidence-backed competitive development campaign.
+
+Retain only independently qualified playing changes in the accepted production baseline.
+
+Preserve promising but unqualified candidates separately, with clear evidence and instructions for future investigation.
+
+Run comprehensive normal, race and vet checks in both Go modules, pure-Go native and Linux ARM64 builds, independent correctness validation, UCI regression checks and evidence audits.
+
+Freeze the accepted Stage 4B playing baseline and record exact source and binary identities.
+
+Update the roadmap, AGENTS.md and supporting documentation as necessary to accurately reflect the new research procedures and completed work.
+
+Preserve historical documentation mappings, provenance and repository writing conventions.
+
+Prepare a durable Stage 4B handoff covering:
+
+- Extensive comparative research findings.
+- Diagnosed engine limitations.
+- Research agenda and prioritization.
+- All experimental hypotheses and implementations.
+- Candidate refinements and combinations.
+- Rejected and inconclusive experiments.
+- Search and evaluation improvements.
+- Performance and resource measurements.
+- Competitive match results.
+- Pair-aware statistical evidence.
+- Independent confirmation results.
+- Integrated comparisons.
+- Direct competitive evidence against original v1.0.
+- Comparisons against other engines where performed.
+- Accepted production baseline.
+- Remaining experimental candidates.
+- Computational budget consumption and remaining resources.
+- Opening allocation and consumption records.
+- Remaining risks and prioritized Stage 5 starting actions.
+
+Explicitly assess whether the resulting engine represents a meaningful competitive improvement over Pandafish v1.0.
+
+If the campaign succeeds, provide the strongest defensible evidence for the improvement.
+
+If it does not succeed, report that honestly and provide a substantive explanation of what the extensive research revealed. Do not claim that procedural completion alone satisfies the competitive objective.
+
+Commit the authorized changes, push development/v2-stage-4b and open one focused pull request against main.
+
+Provide a concise completion report with the PR link, actual strength outcomes, retained improvements, rejected experiments, verification results, cumulative resource consumption and explicit Stage 4B gate status.
+
+Do not merge the pull request.
+
+Do not begin Stage 5.
+
+Stop at the Stage 4B owner review gate.
+
+## Final direction
+
+Be ambitious, creative, scientifically rigorous and autonomous.
+
+Do not be excessively conservative about exploring plausible improvements. Use the testing infrastructure we built.
+
+Give promising candidates the research, implementation effort, refinement and competitive testing they deserve.
+
+The objective is not to produce another impressive collection of research documentation with an unchanged playing engine.
+
+The objective is to substantially improve Pandafish while preserving its identity as an entirely Go-native chess engine.
+
+Make a serious, sustained effort to accomplish that objective.
+
+#GOCOOKING

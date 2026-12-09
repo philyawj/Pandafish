@@ -1,0 +1,12 @@
+# github.com/philyawj/Pandafish [github.com/philyawj/Pandafish.test]
+./quiet_history_test.go:33:5: invalid operation: quiet[0] != first (struct containing map[string]string cannot be compared)
+./quiet_history_test.go:33:26: invalid operation: quiet[1] != second (struct containing map[string]string cannot be compared)
+./quiet_history_test.go:33:48: invalid operation: quiet[2] != pawn (struct containing map[string]string cannot be compared)
+./quiet_history_test.go:37:5: invalid operation: quiet[0] != pawn (struct containing map[string]string cannot be compared)
+./quiet_history_test.go:37:25: invalid operation: quiet[1] != first (struct containing map[string]string cannot be compared)
+./quiet_history_test.go:37:46: invalid operation: quiet[2] != second (struct containing map[string]string cannot be compared)
+FAIL	github.com/philyawj/Pandafish [build failed]
+FAIL
+real 0.14
+user 0.11
+sys 0.21

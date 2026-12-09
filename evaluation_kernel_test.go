@@ -8,6 +8,10 @@ import (
 )
 
 func referenceBaseStaticScore(position *chess.Position, perspective chess.Color) int {
+	return referencePlacementScore(position, perspective, placement)
+}
+
+func referencePlacementScore(position *chess.Position, perspective chess.Color, placementScore func(chess.PieceType, int, int, int) int) int {
 	board := position.Board()
 	phase := 0
 	for square := chess.A1; square <= chess.H8; square++ {
@@ -24,7 +28,7 @@ func referenceBaseStaticScore(position *chess.Position, perspective chess.Color)
 		if piece.Color() == chess.Black {
 			rank = 7 - rank
 		}
-		value := pieceValues[piece.Type()] + placement(piece.Type(), file, rank, phase)
+		value := pieceValues[piece.Type()] + placementScore(piece.Type(), file, rank, phase)
 		if piece.Color() == perspective {
 			score += value
 		} else {
@@ -61,10 +65,9 @@ func TestPrecomputedBaseEvaluationIsExact(t *testing.T) {
 	}
 	for _, c := range input.Cases {
 		p := evalFEN(t, c.FEN)
-		for _, color := range []chess.Color{chess.White, chess.Black} {
-			if staticScore(p, color) != referenceBaseStaticScore(p, color) {
-				t.Fatal("base evaluation drift", c.FEN)
-			}
+		pieces := p.Board().EvaluationPieces()
+		if baseEvaluation(pieces, evaluationPhase(pieces)) != referenceBaseStaticScore(p, chess.White) {
+			t.Fatal("base evaluation drift", c.FEN)
 		}
 	}
 }
@@ -96,10 +99,9 @@ func TestEvaluationPiecesValueCopyAndPromotedPhase(t *testing.T) {
 		if p.String() != before || p.Board().EvaluationPieces()[0] == 0 {
 			t.Fatal("changing returned value mutated the board")
 		}
-		for _, color := range []chess.Color{chess.White, chess.Black} {
-			if staticScore(p, color) != referenceBaseStaticScore(p, color) {
-				t.Fatal("phase cap or perspective differs from original", fen, color)
-			}
+		pieces = p.Board().EvaluationPieces()
+		if baseEvaluation(pieces, evaluationPhase(pieces)) != referenceBaseStaticScore(p, chess.White) {
+			t.Fatal("phase cap differs from scalar evaluation", fen)
 		}
 		if allocations := testing.AllocsPerRun(1000, func() { _ = staticScore(p, chess.White) }); allocations != 0 {
 			t.Fatal("evaluation allocates", allocations)

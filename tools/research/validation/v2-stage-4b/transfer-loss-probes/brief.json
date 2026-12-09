@@ -1,0 +1,35 @@
+{
+  "by_turn_mean_loss_cp": {
+    "b": {
+      "baseline": 0,
+      "candidate": 0
+    },
+    "w": {
+      "baseline": 0.25,
+      "candidate": 9.5
+    }
+  },
+  "finite_cases": 8,
+  "mean_loss_cp": {
+    "baseline": 0.125,
+    "candidate": 4.75
+  },
+  "new_candidate_losing_mate_cases": [],
+  "passed": true,
+  "severe_over_300": {
+    "baseline": 0,
+    "candidate": 0
+  },
+  "timing_overruns": 0,
+  "worst_regressions": [
+    {
+      "id": "slot-2-attempt8-ply34",
+      "mean_loss_cp": {
+        "baseline": 0,
+        "candidate": 37
+      },
+      "regression_cp": 37,
+      "turn": "w"
+    }
+  ]
+}

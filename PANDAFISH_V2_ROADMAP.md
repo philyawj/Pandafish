@@ -99,6 +99,19 @@ do not reset it. Stop early for a concrete loss of diagnostic value and preserve
 the evidence. An inconclusive result retains the baseline. Finish required
 scoped checks and the handoff within the remaining budget.
 
+### Stage 4B reallocation
+
+Stage 3 charged 0.210 CPU-hours, 0.100 occupied host-hours and 120 starts.
+Stage 4 charged 0.571 CPU-hours, 0.339 occupied host-hours and 400 starts.
+Their combined 24 CPU-hours, 12 host-hours and 2,400 starts therefore had
+23.219 CPU-hours, 11.561 host-hours and 1,880 starts unspent. Stage 4B draws
+20 CPU-hours, 10 host-hours and 1,800 charged starts from that balance.
+The residual 3.219 CPU-hours, 1.561 host-hours and 80 starts remain
+unassigned. The project ceilings remain 58 CPU-hours, 30 host-hours and
+5,712 starts. The Stage 5 and Stage 6 allocations are unchanged.
+[Stage 3 ledger](tools/research/validation/v2-stage-3/resume-01/ledger.json) ·
+[Stage 4 ledger](tools/research/validation/v2-stage-4/ledger.json)
+
 ## Six stages
 
 ### 1. Research, repository audit and documentation modernization
@@ -173,6 +186,32 @@ Stage 4 completed two isolated, independently replayed screens. The front
 passed-pawn and pawn-safe minor mobility trials both missed the 53% rule.
 The Stage 2 playing baseline remains accepted for owner review.
 [Stage 4 handoff](docs/STAGE_4.md)
+
+### 4B. Extended competitive research and development
+
+Research search, evaluation and their interaction on the frozen Stage 4
+playing engine. Comparative source inspection, native profiling, engine
+diagnostics and paired development play guide a ranked agenda. Predeclare
+coherent packages, refinements, ablations and independent samples. A
+provisional stack may use exploratory winners while the accepted baseline
+continues to require independent qualification.
+
+The three-miss stopping rule and historical Stage 4 screening thresholds
+do not apply here. Use fixed fresh samples and the prospective
+[Stage 4B protocol](tools/research/validation/v2-stage-4b/PLAN.md). Promotion
+still requires at least 55% observed and a paired 95% lower score bound
+above 50%, with multiplicity handled where applicable. Prioritize a direct
+qualified comparison against original v1.0. Continue while a meaningful
+experiment fits the budget and has reasonable expected value. Stop for
+material unresolved defects, budget exhaustion, scope exhaustion or
+diminishing returns after a substantial qualified gain. Preserve experimental
+source and adverse evidence. Submit one PR for owner review before Stage 5.
+
+Stage 4B passed with the H5 playing baseline, which combines history-ordered
+quiet reductions and contextual tapered evaluation. It scored 80.47% over
+256 games against the Stage 4 engine and 78.39% over 192 games against
+original v1.0 on independent 10+0.1 samples. The accepted source and exact
+binaries are frozen for owner review. [Stage 4B handoff](docs/STAGE_4B.md)
 
 ### 5. Integrated strength and genuine UCI pondering
 

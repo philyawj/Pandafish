@@ -1,0 +1,13 @@
+--- FAIL: TestQuiescence (0.00s)
+    --- FAIL: TestQuiescence/quiet_king_evasions_lose_queen (0.00s)
+        quiescence_test.go:43: quiescence score = -995, want -9
+    --- FAIL: TestQuiescence/only_escape_is_quiet_block (0.00s)
+        quiescence_test.go:43: quiescence score = -593, want -5
+--- FAIL: TestQuiescenceHorizonQuietEvasion (0.00s)
+    quiescence_test.go:159: score -593, want forced quiet evasion score -593
+FAIL
+FAIL	github.com/philyawj/Pandafish	5.957s
+FAIL
+real 6.58
+user 6.80
+sys 0.51

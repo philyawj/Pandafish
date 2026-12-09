@@ -1,0 +1,23 @@
+File: entry.test
+Type: alloc_space
+Time: 2026-12-08 18:23:16 PST
+Showing nodes accounting for 2281.97MB, 99.54% of 2292.45MB total
+Dropped 38 nodes (cum <= 11.46MB)
+Showing top 16 nodes out of 27
+      flat  flat%   sum%        cum   cum%
+ 2149.33MB 93.76% 93.76%  2149.33MB 93.76%  github.com/philyawj/Pandafish.newTable
+   46.51MB  2.03% 95.79%    48.01MB  2.09%  github.com/corentings/chess/v2.castleMoves
+   41.63MB  1.82% 97.60%    80.64MB  3.52%  github.com/corentings/chess/v2.(*Position).searchMoves
+   25.50MB  1.11% 98.71%    25.50MB  1.11%  github.com/corentings/chess/v2.(*Position).AppendSearchProtectedQueenContacts
+      15MB  0.65% 99.37%       15MB  0.65%  strings.(*Builder).grow
+    2.50MB  0.11% 99.48%    15.50MB  0.68%  github.com/philyawj/Pandafish.(*searcher).childPosition
+    1.50MB 0.065% 99.54%    23.54MB  1.03%  github.com/philyawj/Pandafish.(*searcher).searchMoves
+         0     0% 99.54%    22.04MB  0.96%  github.com/corentings/chess/v2.(*Position).AppendSearchMoves (inline)
+         0     0% 99.54%    58.60MB  2.56%  github.com/corentings/chess/v2.(*Position).AppendSearchQuietMoves (inline)
+         0     0% 99.54%       13MB  0.57%  github.com/corentings/chess/v2.(*Position).updateCastleRights
+         0     0% 99.54%       13MB  0.57%  github.com/corentings/chess/v2.(*SearchPosition).Update
+         0     0% 99.54%    69.61MB  3.04%  github.com/philyawj/Pandafish.(*mainMovePicker).next
+         0     0% 99.54%    49.59MB  2.16%  github.com/philyawj/Pandafish.(*searcher).childContactQuiet
+         0     0% 99.54%   135.74MB  5.92%  github.com/philyawj/Pandafish.(*searcher).childSearch
+         0     0% 99.54%    57.61MB  2.51%  github.com/philyawj/Pandafish.(*searcher).quietAtPly (inline)
+         0     0% 99.54%    57.61MB  2.51%  github.com/philyawj/Pandafish.(*searcher).quietContactAtPly
