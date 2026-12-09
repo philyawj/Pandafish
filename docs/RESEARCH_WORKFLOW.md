@@ -46,6 +46,13 @@ can suggest hypotheses, and live play requires its own authorization.
 
 ## Per-trial record
 
+During Stage 4B, the [stage protocol](../tools/research/validation/v2-stage-4b/PLAN.md)
+defines exploration, advancement, independent qualification and stopping.
+Coherent packages can be the unit of a hypothesis. A frozen exploratory
+stack can provide a development parent, while the accepted playing baseline
+changes only after independent qualification. Prior stage gates remain in
+their historical records. Stage 5 and Stage 6 retain their own procedures.
+
 Record stage/ID, hypothesis/rationale, parent and candidate source and binary
 identities, preregistered gates and commands, oracle and opening identifiers,
 settings, host and budgets before work. Append actual checks, complete pairs and
