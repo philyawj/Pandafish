@@ -42,3 +42,9 @@ advancing to its 256-game independent confirmation. Both screens
 independently replayed every game. Integrated prequalification
 and release-candidate freeze remain pending. The Stage 6 schedule
 stays sealed and unplayed.
+
+The confirmation paused during sustained macOS media analysis. It
+retained 51 complete pairs and charged 105 starts. The original
+journals, manifests, replay obligations and remaining budgets carry
+through the pause.
+[Recovery checkpoint](../tools/research/validation/v2-stage-5/S2_RECOVERY.md)
