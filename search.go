@@ -29,7 +29,6 @@ type searcher struct {
 	deadline                  time.Time
 	now                       func() time.Time
 	unfiltered                bool // Internal reference mode for broader-quiescence ablations.
-	deeperTT                  bool // Narrow scouts may use a nearby deeper bound.
 }
 
 func (worker *searcher) clock() time.Time {
@@ -71,9 +70,11 @@ func (worker *searcher) searchAtPly(position *chess.Position, depth, alpha, beta
 	}
 	defer worker.popPosition(position)
 	entry, hit := worker.table.probe(position, worker.historyKey)
-	if hit {
-		allowDeeper := worker.deeperTT && !checked
-		if score, cutoff := entry.cutoff(depth, ply, alpha, beta, allowDeeper); cutoff {
+	// Equal depth preserves the exact fixed-depth value. Deeper entries still
+	// provide move hints. Quiescence has a separate horizon and is not cached.
+	if hit && int(entry.depth) == depth {
+		score := scoreFromTable(int(entry.score), ply)
+		if entry.bound == exactBound || (entry.bound == lowerBound && score >= beta) || (entry.bound == upperBound && score <= alpha) {
 			return score, !worker.stopped()
 		}
 	}

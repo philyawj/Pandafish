@@ -23,21 +23,6 @@ type tableEntry struct {
 	bound      bound
 }
 
-// A deeper entry can guide a narrow non-mate scout. Full windows keep
-// fixed-depth value semantics, and decisive values require the exact depth.
-func (entry tableEntry) cutoff(depth, ply, alpha, beta int, allowDeeper bool) (int, bool) {
-	score := scoreFromTable(int(entry.score), ply)
-	if extra := int(entry.depth) - depth; extra != 0 {
-		if !allowDeeper || extra < 1 || extra > 2 || beta != alpha+1 ||
-			abs(alpha) >= mateBound-1 || abs(score) >= mateBound {
-			return 0, false
-		}
-	}
-	ok := entry.bound == exactBound || (entry.bound == lowerBound && score >= beta) ||
-		(entry.bound == upperBound && score <= alpha)
-	return score, ok
-}
-
 type transpositionTable struct {
 	hints      []boardHint
 	entries    []tableEntry

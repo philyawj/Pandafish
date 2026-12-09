@@ -77,30 +77,6 @@ func TestTableEnPassantAndTransposedPositions(t *testing.T) {
 	}
 }
 
-func TestDeeperTableScoutConditions(t *testing.T) {
-	entry := tableEntry{depth: 5, score: 120, bound: lowerBound}
-	for _, tc := range []struct {
-		depth, alpha, beta int
-		deeper, want       bool
-	}{
-		{5, 99, 100, false, true},
-		{4, 99, 100, true, true},
-		{3, 99, 100, true, true},
-		{2, 99, 100, true, false},
-		{4, 99, 101, true, false},
-		{4, 120, 121, true, false},
-		{4, 99, 100, false, false},
-	} {
-		if _, ok := entry.cutoff(tc.depth, 1, tc.alpha, tc.beta, tc.deeper); ok != tc.want {
-			t.Errorf("depth %d window [%d,%d] deeper %t: cutoff %t", tc.depth, tc.alpha, tc.beta, tc.deeper, ok)
-		}
-	}
-	entry.score = mateScore - 5
-	if _, ok := entry.cutoff(4, 1, 99, 100, true); ok {
-		t.Fatal("deeper mate used to cut a scout")
-	}
-}
-
 func TestCachedSearchMatchesUncachedWindows(t *testing.T) {
 	for _, command := range []string{"startpos", "fen 4k3/1q6/8/5N2/8/8/8/K7 w - - 0 1", "fen k7/8/8/8/5n2/8/1Q6/4K3 b - - 0 1", "fen 7k/8/5KQ1/8/8/8/8/8 w - - 0 1"} {
 		game, err := parsePosition(strings.Fields(command))

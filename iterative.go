@@ -36,7 +36,7 @@ func iterativeSearchWithTable(ctx context.Context, position *chess.Position, lim
 
 func iterativeSearchWithHistory(ctx context.Context, position *chess.Position, limits goLimits, budget timeBudget, start time.Time, table *transpositionTable, history []uint64) searchResult {
 	table.generation++
-	worker := searcher{ctx: ctx, table: table, killers: new(killerTable), deeperTT: true}
+	worker := searcher{ctx: ctx, table: table, killers: new(killerTable)}
 	for _, key := range history {
 		worker.pushKey(key)
 	}
@@ -110,24 +110,13 @@ func (worker *searcher) root(position *chess.Position, moves []chess.Move, depth
 	defer worker.popPosition(position)
 	var best []string
 	bestScore := -searchInfinity
-	for i, move := range moves {
+	for _, move := range moves {
 		if worker.stopped() {
 			return nil, 0, false
 		}
-		child := worker.childPosition(position, &move, 1)
-		checked := move.HasTag(chess.Check)
-		var score int
-		var complete bool
-		if i != 0 {
-			score, complete = worker.childSearch(child, depth-1, -bestScore-1, -bestScore, checked, 1)
-			if !complete {
-				return nil, 0, false
-			}
-			if -score <= bestScore {
-				continue
-			}
-		}
-		score, complete = worker.childSearch(child, depth-1, -searchInfinity, -bestScore, checked, 1)
+		// A fail-high in the child proves the move cannot beat the incumbent.
+		// Only a strict improvement replaces it; ties need no exact re-search.
+		score, complete := worker.childSearch(worker.childPosition(position, &move, 1), depth-1, -searchInfinity, -bestScore, move.HasTag(chess.Check), 1)
 		if !complete {
 			return nil, 0, false
 		}
