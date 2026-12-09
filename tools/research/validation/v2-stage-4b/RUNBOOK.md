@@ -1,0 +1,36 @@
+# Stage 4B reproducibility and recovery
+
+Use the frozen native runner and Stockfish pin recorded at [entry](ENTRY.md).
+Run one two-slot sample at a time on qualified M2 AC with Low Power Mode
+off and no heavy competing workload. Preflight on each match and profile,
+recording power, thermal state and top CPU users. Start no builds or
+other engine analysis during controlled play.
+
+The original Stage 4 dispatcher implements alternating two-family
+shards, two simultaneous runners and the runner's frozen schedule.
+Its aggregation helper verifies both replay reports and computes the
+same fixed-sample interval used by the production gate. The historical
+`Advance` field in those records retains its original rule. Apply
+the [Stage 4B protocol](PLAN.md) to the archived statistics and reliability
+fields. The runner's manifests contain exact engine and opening identities.
+Build the original dispatcher and archive helper with the
+[Stage 4 commands](../v2-stage-4/RUNBOOK.md).
+
+Use the per-trial JSON as `STAGE4_MATCH_PLAN`. Set `GOMAXPROCS=1` and
+launch the dispatch via `caffeinate -i` under an aggregate timer. After
+both slots finish, independently replay each with `increment-audit`
+using the pinned Stockfish binary. Apply the pair aggregation once.
+Archive the chronological journal, canonical results containing PGNs
+and clocks, replay reports, receipts and public manifests. The raw local
+journals under `tmp/v2-stage-4b` retain the identical move trace stream,
+binary snapshots and exact unredacted manifest bytes. The committed
+result contains the clock-turn records, so the canonical replay inputs
+can be checked independently of the local copies. Hash and inventory
+closed evidence once.
+
+After any interruption, verify the host condition and the durable
+start/replay ledger. Resume the same slot directory using only
+`increment -resume -dir DIRECTORY` and the original qualified runner.
+Keep original fault and recovery observations. Use a new pair sample
+only if the prospective protocol authorizes a new claim. Track consumed
+opening families before moving to another trial.
