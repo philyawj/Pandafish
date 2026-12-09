@@ -81,7 +81,8 @@ func phaseWeight(piece chess.PieceType) int {
 func staticScore(position *chess.Position, perspective chess.Color) int {
 	pieces := position.Board().EvaluationPieces()
 	phase := evaluationPhase(pieces)
-	score := baseEvaluation(pieces, phase) + contextualEvaluation(position.Board(), pieces, phase)
+	base, context := positionalEvaluation(position.Board(), pieces, phase)
+	score := base + context
 	if perspective == chess.Black {
 		return -score
 	}
@@ -94,18 +95,6 @@ func evaluationPhase(pieces [12]uint64) int {
 		phase += bits.OnesCount64(mask) * phaseWeight(evaluationPieceTypes[index])
 	}
 	return min(24, phase)
-}
-
-func baseEvaluation(pieces [12]uint64, phase int) int {
-	score := 0
-	for index, mask := range pieces {
-		for mask != 0 {
-			sq := bits.LeadingZeros64(mask)
-			mask &^= uint64(1) << uint(63-sq)
-			score += int(basePieceScores[phase][index][sq])
-		}
-	}
-	return score
 }
 
 // Retained separately for material invariants and diagnostics.
