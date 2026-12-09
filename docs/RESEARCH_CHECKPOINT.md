@@ -18,7 +18,8 @@ the sealed Stage 6 schedule remain reserved.
 [Exact owner prompt](../PROMPTS.md#pandafish-v20--stage-4b-extended-autonomous-competitive-research-and-development) ·
 [Frozen entry](../tools/research/validation/v2-stage-4b/ENTRY.md) ·
 [Stage protocol](../tools/research/validation/v2-stage-4b/PLAN.md) ·
-[Comparative research](../tools/research/validation/v2-stage-4b/RESEARCH.md)
+[Comparative research](../tools/research/validation/v2-stage-4b/RESEARCH.md) ·
+[Stage 4B handoff](STAGE_4B.md)
 
 ## Stage 4 owner review
 
