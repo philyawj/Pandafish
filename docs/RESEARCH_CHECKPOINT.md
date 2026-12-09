@@ -1,5 +1,22 @@
 # Research checkpoint
 
+## Stage 4B active research
+
+The owner authorized extended competitive research after PR #47 merged
+at `9d569796010e3b19b243746521403bf8c4850af9`. The verified Stage 4
+engine, qualified runner and original v1.0 reference reproduce their
+frozen native hashes. Stage 4B uses a separate 20 CPU-hour, 10 host-hour
+and 1,800-start allocation drawn from unused Stage 3 and 4 capacity.
+The first screen tests history-ordered selective search. Contextual
+tapered evaluation and qualified TT/root search are the next experiments.
+The accepted playing baseline remains the Stage 4 engine pending fresh
+independent confirmation. Stage 5 and the sealed Stage 6 schedule remain
+reserved.
+[Exact owner prompt](../PROMPTS.md#pandafish-v20--stage-4b-extended-autonomous-competitive-research-and-development) ·
+[Frozen entry](../tools/research/validation/v2-stage-4b/ENTRY.md) ·
+[Stage protocol](../tools/research/validation/v2-stage-4b/PLAN.md) ·
+[Comparative research](../tools/research/validation/v2-stage-4b/RESEARCH.md)
+
 ## Stage 4 owner review
 
 PR #46 merged at `384f677f2c0d326684623fb3c4309fbe0f81da78`, verified

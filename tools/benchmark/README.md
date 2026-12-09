@@ -147,6 +147,10 @@ canonical scheduler and evidence producer. [fastchess manual](https://github.com
 
 ### Analysis and decisions
 
+Stage 4B uses its [prospective development protocol](../research/validation/v2-stage-4b/PLAN.md)
+for screen and confirmation allocation. Historical gates and the final
+primary rules below retain their existing scope.
+
 | Lane | Frozen sample and rule |
 | --- | --- |
 | Screen | 32 fresh pairs at 5+0.05 versus accepted parent. Correctness, no unexplained faults and score at least 53% to advance. Triage only. |

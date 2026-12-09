@@ -112,7 +112,7 @@ unassigned. The project ceilings remain 58 CPU-hours, 30 host-hours and
 [Stage 3 ledger](tools/research/validation/v2-stage-3/resume-01/ledger.json) ·
 [Stage 4 ledger](tools/research/validation/v2-stage-4/ledger.json)
 
-## Stages
+## Six stages
 
 ### 1. Research, repository audit and documentation modernization
 
