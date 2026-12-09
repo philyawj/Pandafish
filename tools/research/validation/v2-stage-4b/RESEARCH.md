@@ -168,6 +168,28 @@ policy while isolating the current candidates.
 [H1 game records](h1-screen) ·
 [Historical clock decision](../../../../docs/RESEARCH_V022.md)
 
+### Agenda after the first three screens
+
+1. Integrate H2's stronger leaf score with H1's cheaper late-quiet
+   search. The separate advancing screens justify the interaction
+   test. The expected gain is a hypothesis for fresh longer-clock games.
+2. Resolve H4 at a clock that reaches its observed activation depth.
+   The depth-seven effect and shallow near-equivalence explain why
+   repeating an old shallow Stage 3-style surrogate could miss it.
+3. Keep the original H2 kernel after H6's exact-work miss. A different
+   future optimization such as caching occupancy-independent pawn
+   features would target the cost added by H2 more directly than
+   another traversal-only adjustment.
+4. Preserve H3 for a rooted scout-only ablation on the stronger search
+   context. The combined package's confidence interval and small warm
+   benefit give it lower priority than the two advancing components.
+5. Defer further check extensions, adaptive time and larger state
+   modernization. The historical compact search experiment cut exact
+   work but scored 46% direct. A future incremental state change needs
+   measured warm legality or evaluation cost, explicit castle, capture
+   and promotion transitions, and the same move/score/node proofs.
+   None of these directions requires replacing the rules backend.
+
 ## Experimental interpretation
 
 The five pair bins preserve the color correlation of each opening. At
