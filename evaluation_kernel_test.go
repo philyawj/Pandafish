@@ -61,9 +61,10 @@ func TestPrecomputedBaseEvaluationIsExact(t *testing.T) {
 	}
 	for _, c := range input.Cases {
 		p := evalFEN(t, c.FEN)
-		pieces := p.Board().EvaluationPieces()
-		if baseEvaluation(pieces, evaluationPhase(pieces)) != referenceBaseStaticScore(p, chess.White) {
-			t.Fatal("base evaluation drift", c.FEN)
+		for _, color := range []chess.Color{chess.White, chess.Black} {
+			if staticScore(p, color) != referenceBaseStaticScore(p, color) {
+				t.Fatal("base evaluation drift", c.FEN)
+			}
 		}
 	}
 }
@@ -95,9 +96,10 @@ func TestEvaluationPiecesValueCopyAndPromotedPhase(t *testing.T) {
 		if p.String() != before || p.Board().EvaluationPieces()[0] == 0 {
 			t.Fatal("changing returned value mutated the board")
 		}
-		pieces = p.Board().EvaluationPieces()
-		if baseEvaluation(pieces, evaluationPhase(pieces)) != referenceBaseStaticScore(p, chess.White) {
-			t.Fatal("phase cap differs from scalar evaluation", fen)
+		for _, color := range []chess.Color{chess.White, chess.Black} {
+			if staticScore(p, color) != referenceBaseStaticScore(p, color) {
+				t.Fatal("phase cap or perspective differs from original", fen, color)
+			}
 		}
 		if allocations := testing.AllocsPerRun(1000, func() { _ = staticScore(p, chess.White) }); allocations != 0 {
 			t.Fatal("evaluation allocates", allocations)
