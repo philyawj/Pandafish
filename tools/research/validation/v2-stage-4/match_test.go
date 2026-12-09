@@ -3,6 +3,7 @@
 package main
 
 import (
+	"crypto/sha256"
 	"errors"
 	"fmt"
 	"os"
@@ -161,5 +162,70 @@ func TestStage4MatchResult(t *testing.T) {
 			p.Pairs == 128 && aggregate.Statistics.Score >= .55 && aggregate.Statistics.Lower > .50)
 	if err := writeRunJSON(filepath.Join(p.Directory, "stage4-result.json"), aggregate); err != nil {
 		t.Fatal(err)
+	}
+}
+
+func TestStage4Archive(t *testing.T) {
+	p := readStage4MatchPlan(t)
+	destination := os.Getenv("STAGE4_ARCHIVE")
+	if destination == "" {
+		t.Fatal("STAGE4_ARCHIVE is required")
+	}
+	if err := os.Mkdir(destination, 0750); err != nil {
+		t.Fatal(err)
+	}
+	copyRecord := func(path, output string) {
+		t.Helper()
+		data, err := os.ReadFile(path)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if err := os.WriteFile(output, data, 0640); err != nil {
+			t.Fatal(err)
+		}
+	}
+	copyRecord(filepath.Join(p.Directory, "dispatch.json"), filepath.Join(destination, "dispatch.json"))
+	if _, err := os.Stat(filepath.Join(p.Directory, "stage4-result.json")); err == nil {
+		copyRecord(filepath.Join(p.Directory, "stage4-result.json"), filepath.Join(destination, "stage4-result.json"))
+	}
+	for i := 1; i <= 2; i++ {
+		name := fmt.Sprintf("slot-%d", i)
+		source, target := filepath.Join(p.Directory, name), filepath.Join(destination, name)
+		if err := os.Mkdir(target, 0750); err != nil {
+			t.Fatal(err)
+		}
+		copyRecord(source+".txt", target+".txt")
+		copyRecord(source+".log", target+"-runner.txt")
+		entries, err := os.ReadDir(source)
+		if err != nil {
+			t.Fatal(err)
+		}
+		for _, entry := range entries {
+			file := entry.Name()
+			if entry.IsDir() || filepath.Ext(file) != ".json" {
+				continue
+			}
+			path := filepath.Join(source, file)
+			if file != "manifest.json" {
+				copyRecord(path, filepath.Join(target, file))
+				continue
+			}
+			var manifest incrementManifest
+			if err := readRunJSON(path, &manifest); err != nil {
+				t.Fatal(err)
+			}
+			raw, err := os.ReadFile(path)
+			if err != nil {
+				t.Fatal(err)
+			}
+			manifest.Hostname = ""
+			if err := writeRunJSON(filepath.Join(target, "manifest-public.json"), manifest); err != nil {
+				t.Fatal(err)
+			}
+			digest := map[string]string{"sha256": fmt.Sprintf("%x", sha256.Sum256(raw))}
+			if err := writeRunJSON(filepath.Join(target, "manifest-sha256.json"), digest); err != nil {
+				t.Fatal(err)
+			}
+		}
 	}
 }
