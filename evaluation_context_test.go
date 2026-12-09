@@ -34,8 +34,7 @@ func TestContextualEvaluationWitnesses(t *testing.T) {
 		t.Run(c.name, func(t *testing.T) {
 			score := func(fen string) int {
 				p := evalFEN(t, fen)
-				_, context := positionalEvaluation(p.Board(), p.Board().EvaluationPieces(), c.phase)
-				return context
+				return contextualEvaluation(p.Board(), p.Board().EvaluationPieces(), c.phase)
 			}
 			if good, bad := score(c.better), score(c.worse); good <= bad {
 				t.Fatalf("matched contextual scores %d and %d", good, bad)

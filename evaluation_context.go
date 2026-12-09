@@ -12,8 +12,7 @@ const evaluationLightSquares uint64 = 0x55aa55aa55aa55aa
 
 type evaluationMasks struct {
 	file, adjacent, forward, passers uint64
-	shield, secondShield             uint64
-	kingFiles                        uint8
+	shield, secondShield, kingFiles  uint64
 }
 
 var positionMasks = func() [2][64]evaluationMasks {
@@ -47,7 +46,7 @@ var positionMasks = func() [2][64]evaluationMasks {
 						m.secondShield |= bit
 					}
 				}
-				m.kingFiles |= uint8(128 >> nearFile)
+				m.kingFiles |= nearMask
 			}
 		}
 	}
@@ -61,24 +60,15 @@ func evaluationPawnAttacks(pawns uint64, side int) uint64 {
 	return ((pawns &^ evaluationFileA) << 9) | ((pawns &^ evaluationFileH) << 7)
 }
 
-func positionalEvaluation(board *chess.Board, pieces [12]uint64, phase int) (int, int) {
+func contextualEvaluation(board *chess.Board, pieces [12]uint64, phase int) int {
 	white := pieces[0] | pieces[1] | pieces[2] | pieces[3] | pieces[4] | pieces[5]
 	black := pieces[6] | pieces[7] | pieces[8] | pieces[9] | pieces[10] | pieces[11]
-	placement := &basePieceScores[phase]
-	whiteBase, whiteMG, whiteEG := positionalTerms(board, &pieces, placement, 0, white, black)
-	blackBase, blackMG, blackEG := positionalTerms(board, &pieces, placement, 1, black, white)
-	context := ((whiteMG-blackMG)*phase + (whiteEG-blackEG)*(24-phase)) / 24
-	return whiteBase + blackBase, context
+	whiteMG, whiteEG := positionalTerms(board, &pieces, 0, white, black)
+	blackMG, blackEG := positionalTerms(board, &pieces, 1, black, white)
+	return ((whiteMG-blackMG)*phase + (whiteEG-blackEG)*(24-phase)) / 24
 }
 
-func pawnOccupiedFiles(pawns uint64) uint8 {
-	pawns |= pawns >> 32
-	pawns |= pawns >> 16
-	pawns |= pawns >> 8
-	return uint8(pawns)
-}
-
-func positionalTerms(board *chess.Board, pieces *[12]uint64, placement *[12][64]int16, side int, ours, theirs uint64) (base, mg, eg int) {
+func positionalTerms(board *chess.Board, pieces *[12]uint64, side int, ours, theirs uint64) (mg, eg int) {
 	offset, enemy := 6*side, 6*(1-side)
 	pawns, enemyPawns := pieces[offset+5], pieces[enemy+5]
 	pawnControl := evaluationPawnAttacks(pawns, side)
@@ -93,7 +83,6 @@ func positionalTerms(board *chess.Board, pieces *[12]uint64, placement *[12][64]
 		sq := bits.LeadingZeros64(remaining)
 		bit := uint64(1) << (63 - sq)
 		remaining &^= bit
-		base += int(placement[offset+5][sq])
 		m := positionMasks[side][sq]
 		rank := sq / 8
 		next := bit >> 8
@@ -133,7 +122,6 @@ func positionalTerms(board *chess.Board, pieces *[12]uint64, placement *[12][64]
 		for remaining := pieces[offset+i+1]; remaining != 0; {
 			sq := bits.LeadingZeros64(remaining)
 			remaining &^= uint64(1) << (63 - sq)
-			base += int(placement[offset+i+1][sq])
 			attacks := board.EvaluationAttacks(chess.Square(sq), kind)
 			mobility := bits.OnesCount64(attacks&available) - [4]int{8, 6, 5, 4}[i]
 			mg += mobility * [4]int{1, 2, 4, 4}[i]
@@ -158,18 +146,18 @@ func positionalTerms(board *chess.Board, pieces *[12]uint64, placement *[12][64]
 	if attackers >= 2 {
 		mg += min(96, pressure*min(attackers, 4))
 	}
-	kings := pieces[offset]
-	king := bits.LeadingZeros64(kings)
-	for kings != 0 {
-		sq := bits.LeadingZeros64(kings)
-		kings &^= uint64(1) << (63 - sq)
-		base += int(placement[offset][sq])
-	}
+	king := bits.LeadingZeros64(pieces[offset])
 	if king < 64 && pieces[enemy+1]|pieces[enemy+2] != 0 {
 		m := positionMasks[side][king]
 		mg += 11*bits.OnesCount64(pawns&m.shield) + 5*bits.OnesCount64(pawns&m.secondShield)
-		exposed := m.kingFiles &^ pawnOccupiedFiles(pawns)
-		mg -= 7*bits.OnesCount8(exposed) + 6*bits.OnesCount8(exposed&^pawnOccupiedFiles(enemyPawns))
+		for file := evaluationFileA; file != 0; file = (file >> 1) &^ evaluationFileA {
+			if file&m.kingFiles != 0 && file&pawns == 0 {
+				mg -= 7
+				if file&enemyPawns == 0 {
+					mg -= 6
+				}
+			}
+		}
 	}
-	return base, mg, eg
+	return mg, eg
 }
