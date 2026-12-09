@@ -97,6 +97,76 @@ passes and quiescence. The 26 changed choices and 1.7% elapsed saving
 show why tree size alone does not resolve practical strength.
 [Entry workload](entry-warm.txt) · [H1 workload](h1-warm.txt)
 
+### Played losses
+
+The first checkmate loss of each color in each H1 shard supplies two
+earlier probe positions, near one and two thirds of the actual played
+line. The sampler preserves the complete UCI history. On these eight
+roots, H1 reproduced all eight played choices and the entry reproduced
+seven under a separate 100 ms request. Stockfish 19 at 100,000 nodes
+preferred H1's move outright on seven. In the only actor disagreement,
+H1 repeated 18.Bd5 and matched the reference, while the entry chose
+18.c3 with 37 cp of thresholded loss. H1 reached one further iteration
+on two positions. The media workload was active during these replay
+probes, so their equal-time depth and response durations are descriptive.
+
+The lost second-shard Black game was already +370 cp for Black at ply
+43 and only +14 cp at ply 87 by the independent reference. Both sampled
+moves matched Stockfish. The samples locate a promising interval for
+conversion diagnosis without attributing the loss to either observed
+decision. In the first-shard rook ending at ply 119, both engines and
+Stockfish preferred ...Kc6, yet the independent relative score was
+−289 cp versus −91 cp from H1. This supports inspecting pawn/rook
+conversion and search horizon separately from basic move legality.
+[Sampler](loss_controls.go) · [Played histories](h1-loss-controls.json) ·
+[Independent references](h1-loss-reference/references.jsonl)
+
+The pinned Pandatran checkpoint 10 and Pandamizu v1.0 binaries matched
+seven and six of H1's eight choices respectively. Both chose 75.Ra2
+instead of 75.Kb4 in the
+already lost queen-versus-rook position. Pandamizu chose 18.c3 where
+the 100,000-node Stockfish and H1 choices were 18.Bd5. These no-book
+position probes display some cross-engine disagreements without
+establishing a transfer score. The eight-position selector deliberately
+samples observed defeats, so it cannot estimate a general error rate.
+[Binary pins](transfer-identities.txt) · [Probe records](transfer-loss-probes)
+
+### Follow-up work and host hold
+
+All 18 cold controls completed at depths five and six. H3's root scout
+alone cut 22.44% and 22.56% of nodes respectively, with identical
+choices and scores at depth six. The cold fixture uses a zero-value
+worker, so it disables H3's deeper TT policy and H1/H4's selective
+session features. In the 1,145-root warm production-path workload,
+H3's combined package cut 4.59% of nodes versus entry. H4 and H1
+visited identical warm trees at depth five. The H4 null threshold
+requires deeper narrow nodes than H1 typically encounters at that
+horizon. A deeper preflight measures real activation before deciding
+whether the H4 screen is informative.
+[Cold signatures](cold) · [H3 warm receipt](h3-hold-warm.txt) ·
+[H4 warm receipt](h4-hold-warm.txt)
+
+Two H2 cost attempts captured media/indexing activity at their start.
+Their complete fixed-depth signatures match each other at 44,868,763
+nodes. Their apparent throughput ratios versus the earlier clean
+entry sample were 0.781 and 0.787. These values describe the recorded
+runs and have no controlled throughput weight. H6 reproduces all H2
+moves, scores and nodes in the 1,145-root sample. Its first timing
+comparison also ran during the host hold, so its 0.955 elapsed ratio
+has no promotion weight.
+[First H2 attempt](h2-warm.txt) · [Resumed H2 attempt](h2-warm-resume-contended.txt) ·
+[H6 exact-work report](h6-warm-parity.json)
+
+H1's games ended with 50 checkmates, nine repetitions, two fifty-move
+draws and three insufficient-material draws. The median clock
+remaining at the last recorded turn, pooled over both clocks, was
+1.056 seconds. That observation and the previously negative v0.22
+clock screen offer weaker evidence for increasing the time budget than
+for improving move quality and search width. Preserve the clock
+policy while isolating the current candidates.
+[H1 game records](h1-screen) ·
+[Historical clock decision](../../../../docs/RESEARCH_V022.md)
+
 ## Experimental interpretation
 
 The five pair bins preserve the color correlation of each opening. At

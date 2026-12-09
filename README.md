@@ -84,9 +84,9 @@ configuration stay outside Git.
 
 **v1.0 remains the stable release and the primary reference for v2.0.**
 The milestone closed the earlier engine research program. The
-[v2 roadmap](PANDAFISH_V2_ROADMAP.md) specifies separately authorized stages,
-starting with a documentation and evidence audit. Implementation begins only
-after owner review and explicit Stage 2 authorization.
+[v2 roadmap](PANDAFISH_V2_ROADMAP.md) specifies separately authorized stages
+and their review gates. The [research checkpoint](docs/RESEARCH_CHECKPOINT.md)
+records the accepted baseline and current Stage 4B work.
 
 The release includes bounded queen-contact threat defense. Its standard screen
 passes the project's practical gate, but the small lead does not establish a

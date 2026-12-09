@@ -1,0 +1,19 @@
+diff --git a/stage4_match_test.go b/stage4_match_test.go
+--- a/stage4_match_test.go
++++ b/stage4_match_test.go
+@@ -30,5 +30,5 @@
+-	if plan.Pairs != 32 && plan.Pairs != 128 || plan.Offset < 0 ||
+-		plan.Starts < plan.Pairs || plan.Starts%2 != 0 || plan.Wall <= 0 || plan.CPU <= 0 ||
+-		plan.Game <= 0 || !(plan.Pairs == 32 && plan.BaseMS == 5000 && plan.IncrementMS == 50 ||
+-		plan.Pairs == 128 && plan.BaseMS == 10000 && plan.IncrementMS == 100) {
+-		t.Fatal("invalid Stage 4 lane")
++	if plan.Offset < 0 || plan.Starts < 2*plan.Pairs || plan.Starts%2 != 0 ||
++		plan.Wall <= 0 || plan.CPU <= 0 || plan.Game <= 0 ||
++		!(plan.Pairs == 32 && plan.BaseMS == 5000 && plan.IncrementMS == 50 ||
++			(plan.Pairs == 32 || plan.Pairs == 96 || plan.Pairs == 128) && plan.BaseMS == 10000 && plan.IncrementMS == 100) {
++		t.Fatal("invalid Stage 4B lane")
+@@ -170,2 +170,2 @@
+-		(p.Pairs == 32 && aggregate.Statistics.Score >= .53 ||
+-			p.Pairs == 128 && aggregate.Statistics.Score >= .55 && aggregate.Statistics.Lower > .50)
++		(p.Pairs == 32 && aggregate.Statistics.Score >= .55 ||
++			p.Pairs > 32 && aggregate.Statistics.Score >= .55 && aggregate.Statistics.Lower > .50)
