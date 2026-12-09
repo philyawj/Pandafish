@@ -1,0 +1,143 @@
+{
+  "match": true,
+  "signatures": [
+    {
+      "Request": {
+        "Position": "position startpos",
+        "Go": "go depth 4"
+      },
+      "Move": "g1f3",
+      "Score": {
+        "cp": 0,
+        "mate": null,
+        "depth": 4,
+        "nodes": 2396,
+        "pv": [
+          "g1f3"
+        ],
+        "lowerbound": false,
+        "upperbound": false,
+        "multipv": 1
+      }
+    },
+    {
+      "Request": {
+        "Position": "position startpos moves e2e4 c7c5 g1f3 d7d6",
+        "Go": "go depth 4"
+      },
+      "Move": "b1c3",
+      "Score": {
+        "cp": 39,
+        "mate": null,
+        "depth": 4,
+        "nodes": 6292,
+        "pv": [
+          "b1c3"
+        ],
+        "lowerbound": false,
+        "upperbound": false,
+        "multipv": 1
+      }
+    },
+    {
+      "Request": {
+        "Position": "position startpos moves g1f3 g8f6 f3g1 f6g8 g1f3 g8f6 f3g1",
+        "Go": "go depth 4"
+      },
+      "Move": "b8c6",
+      "Score": {
+        "cp": 30,
+        "mate": null,
+        "depth": 4,
+        "nodes": 2672,
+        "pv": [
+          "b8c6"
+        ],
+        "lowerbound": false,
+        "upperbound": false,
+        "multipv": 1
+      }
+    },
+    {
+      "Request": {
+        "Position": "position fen r3k2r/p1ppqpb1/bn2pnp1/3PN3/1p2P3/2N2Q1p/PPPBBPPP/R3K2R w KQkq - 0 1",
+        "Go": "go depth 3"
+      },
+      "Move": "d5e6",
+      "Score": {
+        "cp": 24,
+        "mate": null,
+        "depth": 3,
+        "nodes": 11391,
+        "pv": [
+          "d5e6"
+        ],
+        "lowerbound": false,
+        "upperbound": false,
+        "multipv": 1
+      }
+    },
+    {
+      "Request": {
+        "Position": "position fen 4k3/8/8/3pP3/8/8/8/4K3 w - d6 0 1",
+        "Go": "go depth 4 searchmoves e5d6"
+      },
+      "Move": "e5d6",
+      "Score": {
+        "cp": -8,
+        "mate": null,
+        "depth": 4,
+        "nodes": 67,
+        "pv": [
+          "e5d6"
+        ],
+        "lowerbound": false,
+        "upperbound": false,
+        "multipv": 1
+      }
+    },
+    {
+      "Request": {
+        "Position": "position fen 7k/5Q2/6K1/8/8/8/8/8 b - - 0 1",
+        "Go": "go depth 4"
+      },
+      "Move": "0000",
+      "Score": {
+        "cp": null,
+        "mate": null,
+        "depth": 0,
+        "nodes": 0,
+        "pv": null,
+        "lowerbound": false,
+        "upperbound": false,
+        "multipv": 0
+      }
+    },
+    {
+      "Request": {
+        "Position": "position fen 7k/6Q1/6K1/8/8/8/8/8 b - - 0 1",
+        "Go": "go depth 4"
+      },
+      "Move": "0000",
+      "Score": {
+        "cp": null,
+        "mate": null,
+        "depth": 0,
+        "nodes": 0,
+        "pv": null,
+        "lowerbound": false,
+        "upperbound": false,
+        "multipv": 0
+      }
+    }
+  ],
+  "transcript": [
+    "id name Pandafish v1.0",
+    "id author philyawj",
+    "uciok",
+    "readyok",
+    "bestmove e2e4",
+    "readyok"
+  ],
+  "uci_name": "Pandafish v1.0"
+}

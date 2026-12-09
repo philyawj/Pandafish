@@ -734,3 +734,273 @@ Do not merge the pull request.
 Do not begin Stage 4.
 
 Stop at the Stage 3 owner review gate.
+
+## Stage 4 — Evaluation Improvements
+
+Starting main commit: `384f677f2c0d326684623fb3c4309fbe0f81da78` (merged PR #46).
+
+Begin Stage 4 of the Pandafish v2.0 development project: Evaluation Improvements.
+
+This is a fresh Codex context using GPT-6.2-Sol at High reasoning effort.
+
+I explicitly authorize Stage 4 implementation, autonomous experimentation, local testing, bounded computational experiments, documentation updates, commits, pushing the dedicated branch and opening the Stage 4 pull request.
+
+## 1. Establish context and scope
+
+Verify that Stage 3 PR #46 has been merged and that the current main branch contains the accepted Stage 3 handoff and research evidence.
+
+Read AGENTS.md, PANDAFISH_V2_ROADMAP.md, PROMPTS.md, docs/RESEARCH_CHECKPOINT.md, docs/STAGE_2.md, docs/STAGE_3.md, docs/REPOSITORY_AUDIT_V2.md and the relevant linked research, engine, benchmarking and release documentation.
+
+Treat the approved roadmap, benchmark protocol and latest handoff as authoritative.
+
+Create development/v2-stage-4 from the verified merged main baseline. Record the exact starting commit and this prompt in the existing prompt ledger.
+
+Freeze the accepted Stage 3 playing engine, which retains the Stage 2 playing baseline, and the qualified tournament runner. Verify their reproducible source and binary identities.
+
+Preserve the original Pandafish v1.0 reference for final qualification.
+
+Stage 4 is exclusively concerned with improving Pandafish's evaluation and positional understanding through evidence-driven, Go-native development.
+
+## 2. Preserve Pandafish's identity
+
+Maintain the strict Go-only requirements established in AGENTS.md.
+
+All first-party engine, tooling, testing, benchmarking and research source must remain Go. Production builds must use CGO_ENABLED=0.
+
+Preserve the existing engine architecture, chess backend, custom Go tournament runner and research infrastructure.
+
+Reuse existing tools and qualified procedures. Delegate deterministic execution, measurement, statistical analysis and evidence processing to Go.
+
+Reserve model reasoning for hypothesis selection, implementation, diagnosis and interpretation.
+
+Avoid unnecessary rewrites, duplicate infrastructure and speculative complexity.
+
+Do not approach evaluation development as a direct port of Pandamizu.
+
+## 3. Diagnose evaluation weaknesses and rank opportunities
+
+Audit the current Pandafish material-and-placement evaluation, existing positional terms, score scales, phase handling, computational cost and interactions with search.
+
+Use development-only positions, historical games, existing research evidence and appropriately bounded independent reference analysis to identify meaningful evaluation failure classes.
+
+Distinguish evaluation weaknesses from insufficient search depth, tactical errors, move-ordering limitations and time-management behavior.
+
+Review Pandamizu's relevant research and experimental evidence:
+
+https://github.com/philyawj/Pandamizu
+
+Pay particular attention to its successfully promoted tapered pawn-structure and pawn-safe mobility improvements, as well as unsuccessful or inconclusive evaluation experiments.
+
+The historical Pandamizu results provide promising research leads, not evidence that equivalent mechanisms will improve Pandafish.
+
+The leading Stage 4 candidates are:
+
+- A small tapered pawn-structure term.
+- A computationally efficient pawn-safe mobility term.
+
+Other focused evaluation improvements may be investigated if current evidence supports a higher expected benefit.
+
+Determine which mechanisms are already implemented, which have previously failed, and which have sufficient activation and plausible practical benefit in Pandafish's architecture.
+
+Rank candidates by expected playing-strength benefit, computational cost, implementation complexity, correctness risk and validation cost.
+
+Prefer modest, interpretable evaluation changes with coherent score scales rather than a broad evaluation rewrite.
+
+## 4. Conduct autonomous, bounded evaluation experiments
+
+Follow the approved experimental workflow and stopping conditions.
+
+For each hypothesis:
+
+1. Preregister the mechanism, diagnosed failure class, rationale, frozen baseline, expected benefit, evaluation scale, correctness boundaries, adverse cases, primary metrics, acceptance criteria and computational budget.
+
+2. Implement the smallest coherent Go-native evaluation change capable of testing the hypothesis.
+
+3. Validate applicable symmetry, mirrored ranks, color orientation, phase transitions, endgame behavior, position-state consistency and tactical boundaries.
+
+4. Measure activation, evaluation cost, allocation behavior, search throughput and practical computational overhead.
+
+5. Use development-only diagnostics to determine whether the mechanism addresses the intended failure class.
+
+6. Advance promising candidates to the approved competitive screening protocol.
+
+7. Independently confirm candidates that satisfy the screening requirements.
+
+8. Preserve all evidence, including negative, adverse, interrupted and inconclusive results.
+
+9. Restore the last accepted playing baseline whenever a candidate fails qualification.
+
+Choose reasonable evaluation weights before competitive testing. Do not broadly fit weights, sweep large parameter spaces or repeatedly retune candidates to obtain favorable results.
+
+Keep evaluation terms isolated sufficiently to attribute their effects.
+
+If a mechanism has previously failed, establish a materially changed rationale before reconsidering it.
+
+Reassess priorities after each meaningful result.
+
+## 5. Pursue meaningful strength development
+
+Stage 3 completed successfully from a methodological perspective but produced no promoted playing-strength improvement. The accepted engine remains the Stage 2 playing baseline.
+
+The primary objective of Pandafish v2.0 remains a demonstrably stronger engine than Pandafish v1.0.
+
+Stage 4 represents an important opportunity to improve practical playing strength, particularly given the current evaluator's relative simplicity.
+
+Be resource-conscious, but do not prematurely conclude that all promising evaluation opportunities are exhausted based solely on limited surrogate measurements or historical failures under different conditions.
+
+Where a candidate has meaningful activation, acceptable computational cost, sound correctness boundaries and a plausible practical benefit, use the approved bounded competitive screening process to test its actual playing strength.
+
+Do not require certainty of improvement before an inexpensive screen; screening exists to resolve that uncertainty.
+
+Make a reasonable effort to investigate the highest-value candidates, particularly tapered pawn structure and pawn-safe mobility where justified.
+
+Continue autonomously within the approved scope until the evidence supports a promotion, the ranked opportunities are reasonably exhausted, or the approved stopping conditions are reached.
+
+Do not manufacture positive results, weaken gates, force unjustified experiments or consume resources merely because they are available.
+
+An unchanged accepted baseline remains a valid Stage 4 outcome, provided the research and stopping rationale are substantive and well documented.
+
+## 6. Competitive testing and qualification
+
+Use the qualified Go tournament runner, approved Stage 2 host profiles and assigned Stage 4 opening families.
+
+Follow the existing benchmark protocol without weakening its requirements.
+
+The approved primary development profiles are:
+
+- Screening: 32 opening pairs, 64 games, at 5+0.05. Require at least 53% score and all applicable correctness and reliability criteria to advance.
+- Independent confirmation: 128 fresh opening pairs, 256 games, at 10+0.1. Require an observed score of at least 55% and the lower bound of the predeclared paired 95% confidence interval above 50%.
+
+Use the qualified one-slot or two-slot screening profile as appropriate. Use the qualified two-slot confirmation profile.
+
+Plan one full independent confirmation campaign by default.
+
+Do not pool screening and confirmation results, extend fixed samples in response to outcomes, repeatedly inspect interim confidence intervals for promotion decisions, or reuse consumed opening families.
+
+If multiple evaluation improvements are retained, reserve an appropriate independent integrated comparison against the Stage 4 entry baseline before additional promotions.
+
+Do not assume that individually successful evaluation terms combine additively.
+
+Assess interactions between evaluation changes, search behavior, computational cost and practical equal-time strength.
+
+Preserve all genuine engine failures and independently replay every counted competitive game.
+
+Use slower or independent-opponent comparisons only when justified by the approved protocol and remaining resources.
+
+Pandatran and Pandamizu remain optional benchmark opponents, not mandatory strength targets.
+
+Keep pondering disabled in controlled strength benchmarks.
+
+## 7. Controlled hardware conditions
+
+Use the qualified Apple Silicon M2 benchmark environment established in Stage 2.
+
+Before controlled profiling, performance measurements or competitive matches, verify that:
+
+- The Mac is connected to AC power.
+- Low Power Mode is disabled.
+- No competing heavy workloads are active.
+- The intended concurrency and resource settings match the qualified profile.
+- Background system activity does not materially compromise reproducibility.
+
+Do not terminate unrelated processes or change system settings yourself.
+
+If competing workloads are present, continue safe implementation and functional testing where practical and notify me when exclusive access is required.
+
+Do not present measurements collected under materially contaminated conditions as qualified evidence.
+
+Preserve the Stage 2 clock, replay, recovery and resource-accounting requirements.
+
+## 8. Computational budgets and stopping conditions
+
+The authorized Stage 4 ceilings are:
+
+- 12 aggregate local CPU-hours.
+- 6 benchmark host wall-hours.
+- 1,200 total game starts.
+
+These are maximums, not consumption targets.
+
+Account for substantial profiling, computational validation, screening, confirmation, failed attempts, fixtures and recovery according to the approved roadmap.
+
+Do not borrow resources or opening allocations from other stages without explicit authorization.
+
+Protect the entire Stage 6 qualification reserve.
+
+Keep the encrypted final qualification schedule sealed and unplayed. Do not access its decryption key or use final qualification families for development.
+
+Follow the approved stopping conditions, including the rule concerning three consecutive unsuccessful preregistered strength hypotheses.
+
+Stop when planned objectives are complete, the next experiment cannot fit the remaining budget, a material correctness or measurement defect remains unresolved, or further experimentation is no longer justified.
+
+Persist incremental progress, immutable evidence and cumulative computational accounting so a context or usage-limit interruption does not reset work or budgets.
+
+Operate autonomously within the authorized scope. Do not request approval for routine engineering decisions, failed experiments or ordinary progression through the approved protocol.
+
+## 9. Preserve correctness and stage boundaries
+
+Maintain the Stage 2 correctness improvements, UCI behavior, search-session ownership, independent replay capabilities and tournament recovery guarantees.
+
+Preserve the accepted Stage 3 search behavior except where evaluation changes naturally affect search decisions.
+
+Do not reintroduce rejected Stage 3 optimizations or begin a separate search-development campaign.
+
+Necessary narrow supporting changes may be made only where directly required by the evaluation mechanism and independently justified and tested.
+
+Do not implement genuine UCI pondering during this stage. Preserve its established lifecycle foundations for Stage 5.
+
+Do not introduce NNUE, Chess960, parallel search, personality development or unrelated features.
+
+Do not undertake a wholesale engine, evaluation or chess-backend rewrite.
+
+Do not start live Lichess games, access production Raspberry Pi systems, modify bot configurations, publish a release or proceed to Stage 5.
+
+## 10. Qualification and deliverables
+
+Complete the Stage 4 gate defined in the approved roadmap.
+
+All retained evaluation changes must pass their applicable invariants, correctness requirements, predeclared acceptance criteria and independent competitive qualification.
+
+Run applicable normal, race and vet checks in both Go modules, pure-Go builds, independent validation, UCI regression checks and evidence audits.
+
+Freeze the accepted Stage 4 playing baseline and record its exact source and binary identities.
+
+Preserve rejected and inconclusive experiments, raw evidence, historical documentation mappings and provenance.
+
+Update the roadmap, experiment records, research checkpoint and supporting documentation where necessary.
+
+Prepare a compact, durable Stage 5 handoff covering:
+
+- Stage 4 starting and accepted baseline identities.
+- Diagnosed evaluation weaknesses.
+- Ranked hypotheses and their rationale.
+- Implemented and retained evaluation terms.
+- Evaluation scales and phase behavior.
+- Rejected and inconclusive experiments.
+- Correctness, symmetry and tactical regression results.
+- Computational overhead and performance measurements.
+- Competitive match results and pair-aware statistical evidence.
+- Integrated comparison results where applicable.
+- Actual computational budget consumption.
+- Consumed and remaining opening allocations.
+- Remaining risks and prioritized Stage 5 starting actions.
+
+Explicitly assess whether the accepted engine now has credible evidence of competitive improvement relative to the original v1.0 release, distinguishing direct evidence from indirect evidence and unverified expectations.
+
+If no meaningful strength improvement has qualified across Stages 3 and 4, identify the most promising remaining research opportunities and whether a separately authorized competitive research extension would be justified before final release qualification.
+
+Do not begin that extension yourself.
+
+Commit the authorized changes, push development/v2-stage-4 and open one focused pull request against main.
+
+Provide a concise completion report with the PR link, actual outcomes, measured resource consumption, verification results and explicit Stage 4 gate status.
+
+Distinguish measured strength improvements, correctness changes, computational costs and unsuccessful experiments.
+
+If the gate remains unresolved, report the blocker rather than weakening the requirements or claiming success.
+
+Do not merge the pull request.
+
+Do not begin Stage 5.
+
+Stop at the Stage 4 owner review gate.

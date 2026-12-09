@@ -1,0 +1,20 @@
+{
+  "identities_sha256": {
+    "baseline": "1ec9c9d3d648f80d57e150ab11abdd51843091e89588c052e1e85099c0422725",
+    "candidate": "c1cf9473a86d968de8d28763d014d3a3bf2a8cc12cacd09e0f9fc9f61ab18400",
+    "input": "04533a4b1d44feeb514caa025c2c0809fba57a6e10b5a90bbe53146a21bda34d",
+    "reference": "dc2f18c34ae962dff591b66147d220ec06e61d756b93d8a4f5e04fd8e55c251f"
+  },
+  "milliseconds": 100,
+  "quality": "Per-position mean clamp(referenceCP-selectedCP-25,0,1000); retain mate cases separately; no forced candidate roots; native phase completes before reference queries.",
+  "reference_nodes": 100000,
+  "reference_options": {
+    "Hash": "64",
+    "MultiPV": "1",
+    "Skill Level": "20",
+    "Threads": "1",
+    "UCI_LimitStrength": "false"
+  },
+  "trials": 1,
+  "workers": 1
+}

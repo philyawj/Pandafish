@@ -1,0 +1,839 @@
+[
+  {
+    "case": {
+      "ID": "corridor-black-clear",
+      "Position": "position fen 8/8/5k2/8/4p3/7P/5K2/8 b - - 0 1",
+      "FEN": "8/8/5k2/8/4p3/7P/5K2/8 b - - 0 1"
+    },
+    "trials": [
+      {
+        "actor": "candidate",
+        "trial": 0,
+        "query": {
+          "position": "position fen 8/8/5k2/8/4p3/7P/5K2/8 b - - 0 1",
+          "command": "go movetime 100",
+          "move": "f6e5",
+          "response_ms": 95.178875,
+          "lines": [
+            "info depth 11 nodes 159431 time 95 score cp -16 pv f6e5",
+            "info string pandafish {\"depth\":11,\"nodes\":159431,\"elapsed_ms\":95.001084,\"timed\":true,\"soft_ms\":71.25,\"hard_ms\":95,\"reason\":\"deadline\",\"fallback\":false,\"score_kind\":\"cp\",\"score\":-16,\"pv\":[\"f6e5\"]}",
+            "bestmove f6e5"
+          ],
+          "last_exact": {
+            "cp": -16,
+            "mate": null,
+            "depth": 11,
+            "nodes": 159431,
+            "pv": [
+              "f6e5"
+            ],
+            "lowerbound": false,
+            "upperbound": false,
+            "multipv": 1
+          },
+          "metrics": {
+            "depth": 11,
+            "nodes": 159431,
+            "elapsed_ms": 95.001084,
+            "timed": true,
+            "soft_ms": 71.25,
+            "hard_ms": 95,
+            "reason": "deadline",
+            "fallback": false,
+            "score_kind": "cp",
+            "score": -16,
+            "pv": [
+              "f6e5"
+            ]
+          }
+        }
+      },
+      {
+        "actor": "baseline",
+        "trial": 0,
+        "query": {
+          "position": "position fen 8/8/5k2/8/4p3/7P/5K2/8 b - - 0 1",
+          "command": "go movetime 100",
+          "move": "f6e5",
+          "response_ms": 95.159209,
+          "lines": [
+            "info depth 10 nodes 151154 time 95 score cp 20 pv f6e5",
+            "info string pandafish {\"depth\":10,\"nodes\":151154,\"elapsed_ms\":95.0015,\"timed\":true,\"soft_ms\":71.25,\"hard_ms\":95,\"reason\":\"deadline\",\"fallback\":false,\"score_kind\":\"cp\",\"score\":20,\"pv\":[\"f6e5\"]}",
+            "bestmove f6e5"
+          ],
+          "last_exact": {
+            "cp": 20,
+            "mate": null,
+            "depth": 10,
+            "nodes": 151154,
+            "pv": [
+              "f6e5"
+            ],
+            "lowerbound": false,
+            "upperbound": false,
+            "multipv": 1
+          },
+          "metrics": {
+            "depth": 10,
+            "nodes": 151154,
+            "elapsed_ms": 95.0015,
+            "timed": true,
+            "soft_ms": 71.25,
+            "hard_ms": 95,
+            "reason": "deadline",
+            "fallback": false,
+            "score_kind": "cp",
+            "score": 20,
+            "pv": [
+              "f6e5"
+            ]
+          }
+        }
+      }
+    ]
+  },
+  {
+    "case": {
+      "ID": "corridor-black-contested",
+      "Position": "position fen 8/8/5k2/8/4p3/3P4/5K2/8 b - - 0 1",
+      "FEN": "8/8/5k2/8/4p3/3P4/5K2/8 b - - 0 1"
+    },
+    "trials": [
+      {
+        "actor": "baseline",
+        "trial": 0,
+        "query": {
+          "position": "position fen 8/8/5k2/8/4p3/3P4/5K2/8 b - - 0 1",
+          "command": "go movetime 100",
+          "move": "e4d3",
+          "response_ms": 95.130666,
+          "lines": [
+            "info depth 10 nodes 160936 time 95 score cp 8 pv e4d3",
+            "info string pandafish {\"depth\":10,\"nodes\":160936,\"elapsed_ms\":95.000625,\"timed\":true,\"soft_ms\":71.25,\"hard_ms\":95,\"reason\":\"deadline\",\"fallback\":false,\"score_kind\":\"cp\",\"score\":8,\"pv\":[\"e4d3\"]}",
+            "bestmove e4d3"
+          ],
+          "last_exact": {
+            "cp": 8,
+            "mate": null,
+            "depth": 10,
+            "nodes": 160936,
+            "pv": [
+              "e4d3"
+            ],
+            "lowerbound": false,
+            "upperbound": false,
+            "multipv": 1
+          },
+          "metrics": {
+            "depth": 10,
+            "nodes": 160936,
+            "elapsed_ms": 95.000625,
+            "timed": true,
+            "soft_ms": 71.25,
+            "hard_ms": 95,
+            "reason": "deadline",
+            "fallback": false,
+            "score_kind": "cp",
+            "score": 8,
+            "pv": [
+              "e4d3"
+            ]
+          }
+        }
+      },
+      {
+        "actor": "candidate",
+        "trial": 0,
+        "query": {
+          "position": "position fen 8/8/5k2/8/4p3/3P4/5K2/8 b - - 0 1",
+          "command": "go movetime 100",
+          "move": "e4d3",
+          "response_ms": 95.149208,
+          "lines": [
+            "info depth 10 nodes 158347 time 95 score cp 8 pv e4d3",
+            "info string pandafish {\"depth\":10,\"nodes\":158347,\"elapsed_ms\":95.001125,\"timed\":true,\"soft_ms\":71.25,\"hard_ms\":95,\"reason\":\"deadline\",\"fallback\":false,\"score_kind\":\"cp\",\"score\":8,\"pv\":[\"e4d3\"]}",
+            "bestmove e4d3"
+          ],
+          "last_exact": {
+            "cp": 8,
+            "mate": null,
+            "depth": 10,
+            "nodes": 158347,
+            "pv": [
+              "e4d3"
+            ],
+            "lowerbound": false,
+            "upperbound": false,
+            "multipv": 1
+          },
+          "metrics": {
+            "depth": 10,
+            "nodes": 158347,
+            "elapsed_ms": 95.001125,
+            "timed": true,
+            "soft_ms": 71.25,
+            "hard_ms": 95,
+            "reason": "deadline",
+            "fallback": false,
+            "score_kind": "cp",
+            "score": 8,
+            "pv": [
+              "e4d3"
+            ]
+          }
+        }
+      }
+    ]
+  },
+  {
+    "case": {
+      "ID": "corridor-clear",
+      "Position": "position fen 8/5k2/7p/4P3/8/5K2/8/8 w - - 0 1",
+      "FEN": "8/5k2/7p/4P3/8/5K2/8/8 w - - 0 1"
+    },
+    "trials": [
+      {
+        "actor": "baseline",
+        "trial": 0,
+        "query": {
+          "position": "position fen 8/5k2/7p/4P3/8/5K2/8/8 w - - 0 1",
+          "command": "go movetime 100",
+          "move": "f3e4",
+          "response_ms": 87.945625,
+          "lines": [
+            "info depth 11 nodes 158489 time 87 score cp -16 pv f3e4",
+            "info string pandafish {\"depth\":11,\"nodes\":158489,\"elapsed_ms\":87.773834,\"timed\":true,\"soft_ms\":71.25,\"hard_ms\":95,\"reason\":\"soft_limit\",\"fallback\":false,\"score_kind\":\"cp\",\"score\":-16,\"pv\":[\"f3e4\"]}",
+            "bestmove f3e4"
+          ],
+          "last_exact": {
+            "cp": -16,
+            "mate": null,
+            "depth": 11,
+            "nodes": 158489,
+            "pv": [
+              "f3e4"
+            ],
+            "lowerbound": false,
+            "upperbound": false,
+            "multipv": 1
+          },
+          "metrics": {
+            "depth": 11,
+            "nodes": 158489,
+            "elapsed_ms": 87.773834,
+            "timed": true,
+            "soft_ms": 71.25,
+            "hard_ms": 95,
+            "reason": "soft_limit",
+            "fallback": false,
+            "score_kind": "cp",
+            "score": -16,
+            "pv": [
+              "f3e4"
+            ]
+          }
+        }
+      },
+      {
+        "actor": "candidate",
+        "trial": 0,
+        "query": {
+          "position": "position fen 8/5k2/7p/4P3/8/5K2/8/8 w - - 0 1",
+          "command": "go movetime 100",
+          "move": "f3e4",
+          "response_ms": 95.149417,
+          "lines": [
+            "info depth 10 nodes 159932 time 95 score cp -20 pv f3e4",
+            "info string pandafish {\"depth\":10,\"nodes\":159932,\"elapsed_ms\":95.000834,\"timed\":true,\"soft_ms\":71.25,\"hard_ms\":95,\"reason\":\"deadline\",\"fallback\":false,\"score_kind\":\"cp\",\"score\":-20,\"pv\":[\"f3e4\"]}",
+            "bestmove f3e4"
+          ],
+          "last_exact": {
+            "cp": -20,
+            "mate": null,
+            "depth": 10,
+            "nodes": 159932,
+            "pv": [
+              "f3e4"
+            ],
+            "lowerbound": false,
+            "upperbound": false,
+            "multipv": 1
+          },
+          "metrics": {
+            "depth": 10,
+            "nodes": 159932,
+            "elapsed_ms": 95.000834,
+            "timed": true,
+            "soft_ms": 71.25,
+            "hard_ms": 95,
+            "reason": "deadline",
+            "fallback": false,
+            "score_kind": "cp",
+            "score": -20,
+            "pv": [
+              "f3e4"
+            ]
+          }
+        }
+      }
+    ]
+  },
+  {
+    "case": {
+      "ID": "corridor-contested",
+      "Position": "position fen 8/5k2/3p4/4P3/8/5K2/8/8 w - - 0 1",
+      "FEN": "8/5k2/3p4/4P3/8/5K2/8/8 w - - 0 1"
+    },
+    "trials": [
+      {
+        "actor": "candidate",
+        "trial": 0,
+        "query": {
+          "position": "position fen 8/5k2/3p4/4P3/8/5K2/8/8 w - - 0 1",
+          "command": "go movetime 100",
+          "move": "e5d6",
+          "response_ms": 95.1905,
+          "lines": [
+            "info depth 10 nodes 157337 time 95 score cp 8 pv e5d6",
+            "info string pandafish {\"depth\":10,\"nodes\":157337,\"elapsed_ms\":95.000583,\"timed\":true,\"soft_ms\":71.25,\"hard_ms\":95,\"reason\":\"deadline\",\"fallback\":false,\"score_kind\":\"cp\",\"score\":8,\"pv\":[\"e5d6\"]}",
+            "bestmove e5d6"
+          ],
+          "last_exact": {
+            "cp": 8,
+            "mate": null,
+            "depth": 10,
+            "nodes": 157337,
+            "pv": [
+              "e5d6"
+            ],
+            "lowerbound": false,
+            "upperbound": false,
+            "multipv": 1
+          },
+          "metrics": {
+            "depth": 10,
+            "nodes": 157337,
+            "elapsed_ms": 95.000583,
+            "timed": true,
+            "soft_ms": 71.25,
+            "hard_ms": 95,
+            "reason": "deadline",
+            "fallback": false,
+            "score_kind": "cp",
+            "score": 8,
+            "pv": [
+              "e5d6"
+            ]
+          }
+        }
+      },
+      {
+        "actor": "baseline",
+        "trial": 0,
+        "query": {
+          "position": "position fen 8/5k2/3p4/4P3/8/5K2/8/8 w - - 0 1",
+          "command": "go movetime 100",
+          "move": "e5d6",
+          "response_ms": 95.201708,
+          "lines": [
+            "info depth 10 nodes 157972 time 95 score cp 8 pv e5d6",
+            "info string pandafish {\"depth\":10,\"nodes\":157972,\"elapsed_ms\":95.001208,\"timed\":true,\"soft_ms\":71.25,\"hard_ms\":95,\"reason\":\"deadline\",\"fallback\":false,\"score_kind\":\"cp\",\"score\":8,\"pv\":[\"e5d6\"]}",
+            "bestmove e5d6"
+          ],
+          "last_exact": {
+            "cp": 8,
+            "mate": null,
+            "depth": 10,
+            "nodes": 157972,
+            "pv": [
+              "e5d6"
+            ],
+            "lowerbound": false,
+            "upperbound": false,
+            "multipv": 1
+          },
+          "metrics": {
+            "depth": 10,
+            "nodes": 157972,
+            "elapsed_ms": 95.001208,
+            "timed": true,
+            "soft_ms": 71.25,
+            "hard_ms": 95,
+            "reason": "deadline",
+            "fallback": false,
+            "score_kind": "cp",
+            "score": 8,
+            "pv": [
+              "e5d6"
+            ]
+          }
+        }
+      }
+    ]
+  },
+  {
+    "case": {
+      "ID": "corridor-same-file",
+      "Position": "position fen 8/5k2/4p3/4P3/8/5K2/8/8 w - - 0 1",
+      "FEN": "8/5k2/4p3/4P3/8/5K2/8/8 w - - 0 1"
+    },
+    "trials": [
+      {
+        "actor": "baseline",
+        "trial": 0,
+        "query": {
+          "position": "position fen 8/5k2/4p3/4P3/8/5K2/8/8 w - - 0 1",
+          "command": "go movetime 100",
+          "move": "f3f4",
+          "response_ms": 77.571458,
+          "lines": [
+            "info depth 11 nodes 134114 time 77 score cp 30 pv f3f4",
+            "info string pandafish {\"depth\":11,\"nodes\":134114,\"elapsed_ms\":77.450084,\"timed\":true,\"soft_ms\":71.25,\"hard_ms\":95,\"reason\":\"soft_limit\",\"fallback\":false,\"score_kind\":\"cp\",\"score\":30,\"pv\":[\"f3f4\"]}",
+            "bestmove f3f4"
+          ],
+          "last_exact": {
+            "cp": 30,
+            "mate": null,
+            "depth": 11,
+            "nodes": 134114,
+            "pv": [
+              "f3f4"
+            ],
+            "lowerbound": false,
+            "upperbound": false,
+            "multipv": 1
+          },
+          "metrics": {
+            "depth": 11,
+            "nodes": 134114,
+            "elapsed_ms": 77.450084,
+            "timed": true,
+            "soft_ms": 71.25,
+            "hard_ms": 95,
+            "reason": "soft_limit",
+            "fallback": false,
+            "score_kind": "cp",
+            "score": 30,
+            "pv": [
+              "f3f4"
+            ]
+          }
+        }
+      },
+      {
+        "actor": "candidate",
+        "trial": 0,
+        "query": {
+          "position": "position fen 8/5k2/4p3/4P3/8/5K2/8/8 w - - 0 1",
+          "command": "go movetime 100",
+          "move": "f3f4",
+          "response_ms": 85.058291,
+          "lines": [
+            "info depth 11 nodes 134114 time 84 score cp 30 pv f3f4",
+            "info string pandafish {\"depth\":11,\"nodes\":134114,\"elapsed_ms\":84.938125,\"timed\":true,\"soft_ms\":71.25,\"hard_ms\":95,\"reason\":\"soft_limit\",\"fallback\":false,\"score_kind\":\"cp\",\"score\":30,\"pv\":[\"f3f4\"]}",
+            "bestmove f3f4"
+          ],
+          "last_exact": {
+            "cp": 30,
+            "mate": null,
+            "depth": 11,
+            "nodes": 134114,
+            "pv": [
+              "f3f4"
+            ],
+            "lowerbound": false,
+            "upperbound": false,
+            "multipv": 1
+          },
+          "metrics": {
+            "depth": 11,
+            "nodes": 134114,
+            "elapsed_ms": 84.938125,
+            "timed": true,
+            "soft_ms": 71.25,
+            "hard_ms": 95,
+            "reason": "soft_limit",
+            "fallback": false,
+            "score_kind": "cp",
+            "score": 30,
+            "pv": [
+              "f3f4"
+            ]
+          }
+        }
+      }
+    ]
+  },
+  {
+    "case": {
+      "ID": "non-pawn-blockade",
+      "Position": "position fen 4n3/6k1/4P3/8/8/5K2/8/8 w - - 0 1",
+      "FEN": "4n3/6k1/4P3/8/8/5K2/8/8 w - - 0 1"
+    },
+    "trials": [
+      {
+        "actor": "candidate",
+        "trial": 0,
+        "query": {
+          "position": "position fen 4n3/6k1/4P3/8/8/5K2/8/8 w - - 0 1",
+          "command": "go movetime 100",
+          "move": "f3e4",
+          "response_ms": 82.903084,
+          "lines": [
+            "info depth 10 nodes 131482 time 82 score cp -325 pv f3e4",
+            "info string pandafish {\"depth\":10,\"nodes\":131482,\"elapsed_ms\":82.767458,\"timed\":true,\"soft_ms\":71.25,\"hard_ms\":95,\"reason\":\"soft_limit\",\"fallback\":false,\"score_kind\":\"cp\",\"score\":-325,\"pv\":[\"f3e4\"]}",
+            "bestmove f3e4"
+          ],
+          "last_exact": {
+            "cp": -325,
+            "mate": null,
+            "depth": 10,
+            "nodes": 131482,
+            "pv": [
+              "f3e4"
+            ],
+            "lowerbound": false,
+            "upperbound": false,
+            "multipv": 1
+          },
+          "metrics": {
+            "depth": 10,
+            "nodes": 131482,
+            "elapsed_ms": 82.767458,
+            "timed": true,
+            "soft_ms": 71.25,
+            "hard_ms": 95,
+            "reason": "soft_limit",
+            "fallback": false,
+            "score_kind": "cp",
+            "score": -325,
+            "pv": [
+              "f3e4"
+            ]
+          }
+        }
+      },
+      {
+        "actor": "baseline",
+        "trial": 0,
+        "query": {
+          "position": "position fen 4n3/6k1/4P3/8/8/5K2/8/8 w - - 0 1",
+          "command": "go movetime 100",
+          "move": "f3e4",
+          "response_ms": 85.076625,
+          "lines": [
+            "info depth 10 nodes 134860 time 84 score cp -325 pv f3e4",
+            "info string pandafish {\"depth\":10,\"nodes\":134860,\"elapsed_ms\":84.961666,\"timed\":true,\"soft_ms\":71.25,\"hard_ms\":95,\"reason\":\"soft_limit\",\"fallback\":false,\"score_kind\":\"cp\",\"score\":-325,\"pv\":[\"f3e4\"]}",
+            "bestmove f3e4"
+          ],
+          "last_exact": {
+            "cp": -325,
+            "mate": null,
+            "depth": 10,
+            "nodes": 134860,
+            "pv": [
+              "f3e4"
+            ],
+            "lowerbound": false,
+            "upperbound": false,
+            "multipv": 1
+          },
+          "metrics": {
+            "depth": 10,
+            "nodes": 134860,
+            "elapsed_ms": 84.961666,
+            "timed": true,
+            "soft_ms": 71.25,
+            "hard_ms": 95,
+            "reason": "soft_limit",
+            "fallback": false,
+            "score_kind": "cp",
+            "score": -325,
+            "pv": [
+              "f3e4"
+            ]
+          }
+        }
+      }
+    ]
+  },
+  {
+    "case": {
+      "ID": "pinned-en-passant",
+      "Position": "position fen k3r3/8/8/3pP3/8/8/8/4K3 w - d6 0 1",
+      "FEN": "k3r3/8/8/3pP3/8/8/8/4K3 w - d6 0 1"
+    },
+    "trials": [
+      {
+        "actor": "baseline",
+        "trial": 0,
+        "query": {
+          "position": "position fen k3r3/8/8/3pP3/8/8/8/4K3 w - d6 0 1",
+          "command": "go movetime 100",
+          "move": "e1d2",
+          "response_ms": 95.147334,
+          "lines": [
+            "info depth 9 nodes 174708 time 95 score cp -618 pv e1d2",
+            "info string pandafish {\"depth\":9,\"nodes\":174708,\"elapsed_ms\":95.010584,\"timed\":true,\"soft_ms\":71.25,\"hard_ms\":95,\"reason\":\"deadline\",\"fallback\":false,\"score_kind\":\"cp\",\"score\":-618,\"pv\":[\"e1d2\"]}",
+            "bestmove e1d2"
+          ],
+          "last_exact": {
+            "cp": -618,
+            "mate": null,
+            "depth": 9,
+            "nodes": 174708,
+            "pv": [
+              "e1d2"
+            ],
+            "lowerbound": false,
+            "upperbound": false,
+            "multipv": 1
+          },
+          "metrics": {
+            "depth": 9,
+            "nodes": 174708,
+            "elapsed_ms": 95.010584,
+            "timed": true,
+            "soft_ms": 71.25,
+            "hard_ms": 95,
+            "reason": "deadline",
+            "fallback": false,
+            "score_kind": "cp",
+            "score": -618,
+            "pv": [
+              "e1d2"
+            ]
+          }
+        }
+      },
+      {
+        "actor": "candidate",
+        "trial": 0,
+        "query": {
+          "position": "position fen k3r3/8/8/3pP3/8/8/8/4K3 w - d6 0 1",
+          "command": "go movetime 100",
+          "move": "e1d2",
+          "response_ms": 95.122959,
+          "lines": [
+            "info depth 9 nodes 156526 time 95 score cp -630 pv e1d2",
+            "info string pandafish {\"depth\":9,\"nodes\":156526,\"elapsed_ms\":95.001166,\"timed\":true,\"soft_ms\":71.25,\"hard_ms\":95,\"reason\":\"deadline\",\"fallback\":false,\"score_kind\":\"cp\",\"score\":-630,\"pv\":[\"e1d2\"]}",
+            "bestmove e1d2"
+          ],
+          "last_exact": {
+            "cp": -630,
+            "mate": null,
+            "depth": 9,
+            "nodes": 156526,
+            "pv": [
+              "e1d2"
+            ],
+            "lowerbound": false,
+            "upperbound": false,
+            "multipv": 1
+          },
+          "metrics": {
+            "depth": 9,
+            "nodes": 156526,
+            "elapsed_ms": 95.001166,
+            "timed": true,
+            "soft_ms": 71.25,
+            "hard_ms": 95,
+            "reason": "deadline",
+            "fallback": false,
+            "score_kind": "cp",
+            "score": -630,
+            "pv": [
+              "e1d2"
+            ]
+          }
+        }
+      }
+    ]
+  },
+  {
+    "case": {
+      "ID": "promotion",
+      "Position": "position fen 2r1k3/1P6/8/8/8/8/6p1/4K2R w - - 0 54",
+      "FEN": "2r1k3/1P6/8/8/8/8/6p1/4K2R w - - 0 54"
+    },
+    "trials": [
+      {
+        "actor": "candidate",
+        "trial": 0,
+        "query": {
+          "position": "position fen 2r1k3/1P6/8/8/8/8/6p1/4K2R w - - 0 54",
+          "command": "go movetime 100",
+          "move": "b7c8q",
+          "response_ms": 72.693084,
+          "lines": [
+            "info depth 8 nodes 93280 time 72 score cp 1416 pv b7c8q",
+            "info string pandafish {\"depth\":8,\"nodes\":93280,\"elapsed_ms\":72.572792,\"timed\":true,\"soft_ms\":71.25,\"hard_ms\":95,\"reason\":\"soft_limit\",\"fallback\":false,\"score_kind\":\"cp\",\"score\":1416,\"pv\":[\"b7c8q\"]}",
+            "bestmove b7c8q"
+          ],
+          "last_exact": {
+            "cp": 1416,
+            "mate": null,
+            "depth": 8,
+            "nodes": 93280,
+            "pv": [
+              "b7c8q"
+            ],
+            "lowerbound": false,
+            "upperbound": false,
+            "multipv": 1
+          },
+          "metrics": {
+            "depth": 8,
+            "nodes": 93280,
+            "elapsed_ms": 72.572792,
+            "timed": true,
+            "soft_ms": 71.25,
+            "hard_ms": 95,
+            "reason": "soft_limit",
+            "fallback": false,
+            "score_kind": "cp",
+            "score": 1416,
+            "pv": [
+              "b7c8q"
+            ]
+          }
+        }
+      },
+      {
+        "actor": "baseline",
+        "trial": 0,
+        "query": {
+          "position": "position fen 2r1k3/1P6/8/8/8/8/6p1/4K2R w - - 0 54",
+          "command": "go movetime 100",
+          "move": "b7c8q",
+          "response_ms": 72.455292,
+          "lines": [
+            "info depth 8 nodes 93280 time 72 score cp 1416 pv b7c8q",
+            "info string pandafish {\"depth\":8,\"nodes\":93280,\"elapsed_ms\":72.332875,\"timed\":true,\"soft_ms\":71.25,\"hard_ms\":95,\"reason\":\"soft_limit\",\"fallback\":false,\"score_kind\":\"cp\",\"score\":1416,\"pv\":[\"b7c8q\"]}",
+            "bestmove b7c8q"
+          ],
+          "last_exact": {
+            "cp": 1416,
+            "mate": null,
+            "depth": 8,
+            "nodes": 93280,
+            "pv": [
+              "b7c8q"
+            ],
+            "lowerbound": false,
+            "upperbound": false,
+            "multipv": 1
+          },
+          "metrics": {
+            "depth": 8,
+            "nodes": 93280,
+            "elapsed_ms": 72.332875,
+            "timed": true,
+            "soft_ms": 71.25,
+            "hard_ms": 95,
+            "reason": "soft_limit",
+            "fallback": false,
+            "score_kind": "cp",
+            "score": 1416,
+            "pv": [
+              "b7c8q"
+            ]
+          }
+        }
+      }
+    ]
+  },
+  {
+    "case": {
+      "ID": "rook-and-pawn",
+      "Position": "position fen 8/5pk1/6p1/3R4/8/5K2/2r2PP1/8 w - - 1 42",
+      "FEN": "8/5pk1/6p1/3R4/8/5K2/2r2PP1/8 w - - 1 42"
+    },
+    "trials": [
+      {
+        "actor": "baseline",
+        "trial": 0,
+        "query": {
+          "position": "position fen 8/5pk1/6p1/3R4/8/5K2/2r2PP1/8 w - - 1 42",
+          "command": "go movetime 100",
+          "move": "d5d7",
+          "response_ms": 95.133792,
+          "lines": [
+            "info depth 6 nodes 156193 time 95 score cp 0 pv d5d7",
+            "info string pandafish {\"depth\":6,\"nodes\":156193,\"elapsed_ms\":95.0015,\"timed\":true,\"soft_ms\":71.25,\"hard_ms\":95,\"reason\":\"deadline\",\"fallback\":false,\"score_kind\":\"cp\",\"score\":0,\"pv\":[\"d5d7\"]}",
+            "bestmove d5d7"
+          ],
+          "last_exact": {
+            "cp": 0,
+            "mate": null,
+            "depth": 6,
+            "nodes": 156193,
+            "pv": [
+              "d5d7"
+            ],
+            "lowerbound": false,
+            "upperbound": false,
+            "multipv": 1
+          },
+          "metrics": {
+            "depth": 6,
+            "nodes": 156193,
+            "elapsed_ms": 95.0015,
+            "timed": true,
+            "soft_ms": 71.25,
+            "hard_ms": 95,
+            "reason": "deadline",
+            "fallback": false,
+            "score_kind": "cp",
+            "score": 0,
+            "pv": [
+              "d5d7"
+            ]
+          }
+        }
+      },
+      {
+        "actor": "candidate",
+        "trial": 0,
+        "query": {
+          "position": "position fen 8/5pk1/6p1/3R4/8/5K2/2r2PP1/8 w - - 1 42",
+          "command": "go movetime 100",
+          "move": "d5d7",
+          "response_ms": 95.113834,
+          "lines": [
+            "info depth 6 nodes 141976 time 95 score cp 0 pv d5d7",
+            "info string pandafish {\"depth\":6,\"nodes\":141976,\"elapsed_ms\":95.000583,\"timed\":true,\"soft_ms\":71.25,\"hard_ms\":95,\"reason\":\"deadline\",\"fallback\":false,\"score_kind\":\"cp\",\"score\":0,\"pv\":[\"d5d7\"]}",
+            "bestmove d5d7"
+          ],
+          "last_exact": {
+            "cp": 0,
+            "mate": null,
+            "depth": 6,
+            "nodes": 141976,
+            "pv": [
+              "d5d7"
+            ],
+            "lowerbound": false,
+            "upperbound": false,
+            "multipv": 1
+          },
+          "metrics": {
+            "depth": 6,
+            "nodes": 141976,
+            "elapsed_ms": 95.000583,
+            "timed": true,
+            "soft_ms": 71.25,
+            "hard_ms": 95,
+            "reason": "deadline",
+            "fallback": false,
+            "score_kind": "cp",
+            "score": 0,
+            "pv": [
+              "d5d7"
+            ]
+          }
+        }
+      }
+    ]
+  }
+]

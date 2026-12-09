@@ -1,0 +1,116 @@
+Wed Dec  9 00:06:30 UTC 2026
+Now drawing from 'AC Power'
+ -InternalBattery-0 (id=22151267)	100%; charged; 0:00 remaining present: true
+Battery Power:
+ Sleep On Power Button 1
+ lowpowermode         0
+ standby              1
+ ttyskeepawake        1
+ hibernatemode        3
+ powernap             1
+ hibernatefile        /var/vm/sleepimage
+ displaysleep         0
+ womp                 0
+ networkoversleep     0
+ sleep                1
+ lessbright           1
+ tcpkeepalive         1
+ disksleep            10
+AC Power:
+ Sleep On Power Button 1
+ lowpowermode         0
+ standby              1
+ ttyskeepawake        1
+ hibernatemode        3
+ powernap             1
+ hibernatefile        /var/vm/sleepimage
+ displaysleep         0
+ womp                 1
+ networkoversleep     0
+ sleep                1
+ tcpkeepalive         1
+ disksleep            10
+Note: No thermal warning level has been recorded
+Note: No performance warning level has been recorded
+Note: No CPU power status has been recorded
+Processes: 672 total, 6 running, 1 stuck, 665 sleeping, 2817 threads
+2026/12/08 16:06:30
+Load Avg: 4.43, 3.67, 2.92
+CPU usage: 33.50% user, 25.38% sys, 41.11% idle
+SharedLibs: 748M resident, 152M data, 100M linkedit.
+MemRegions: 238666 total, 3644M resident, 403M private, 2091M shared.
+PhysMem: 15G used (2510M wired, 740M compressor), 549M unused.
+VM: 284T vsize, 6144M framework vsize, 781425(0) swapins, 1445839(0) swapouts.
+Networks: packets: 158838295/135G in, 205143546/224G out.
+Disks: 269674956/13T read, 130231588/3435G written.
+
+PID    COMMAND          %CPU TIME     #TH
+98041  IntelligencePlat 0.0  00:20.65 2
+98040  contentlinkingd  0.0  00:00.60 2
+96886  passd            0.0  00:46.97 2
+94914  VTDecoderXPCServ 0.0  04:52:45 7
+94841  tccd             0.0  00:12.21 2
+93646  mbuseragent      0.0  00:00.23 2
+93081  IOUserBluetoothS 0.0  00:01.31 2
+93080  IOUserBluetoothS 0.0  00:01.40 2
+93079  IOUserBluetoothS 0.0  00:01.51 2
+92836  bluetoothd       0.0  47:53.26 6
+91706  com.apple.audio. 0.0  00:00.05 2
+91705  com.apple.audio. 0.0  00:00.10 2
+91704  HubbleBlastDoorS 0.0  00:00.43 2
+91703  com.apple.photos 0.0  00:00.17 2
+91702  PlugInLibrarySer 0.0  00:00.01 2
+Processes: 672 total, 4 running, 1 stuck, 667 sleeping, 2818 threads
+2026/12/08 16:06:32
+Load Avg: 4.88, 3.78, 2.96
+CPU usage: 28.97% user, 16.71% sys, 54.31% idle
+SharedLibs: 748M resident, 152M data, 100M linkedit.
+MemRegions: 0 total, 0B resident, 403M private, 2091M shared.
+PhysMem: 15G used (2509M wired, 740M compressor), 562M unused.
+VM: 284T vsize, 6144M framework vsize, 781425(0) swapins, 1445839(0) swapouts.
+Networks: packets: 158838318/135G in, 205143568/224G out.
+Disks: 269675102/13T read, 130231622/3435G written.
+
+PID    COMMAND          %CPU  TIME     #TH
+50609  mediaanalysisd   108.5 97:14.82 43/1
+662    corespotlightd   64.4  15:08:16 33
+40473  VTDecoderXPCServ 48.2  21:33.83 8
+58123  duetexpertd      40.9  26:04.73 4/1
+0      kernel_task      27.7  96:12:24 564/8
+69595  Terminal         11.3  17:41:38 12
+397    WindowServer     10.8  155 hrs  18
+14090  spotlightknowled 8.3   07:40.68 9
+41665  VTEncoderXPCServ 6.2   01:25.11 6
+38579  codex            4.7   01:36.00 16
+57394  top              4.2   00:00.34 1/1
+592    WindowManager    3.1   06:36:46 6
+570    cfprefsd         2.4   30:31.08 3
+59613  codex            2.1   08:13.45 30
+975    ReportCrash      1.1   02:53:18 6
+Processes: 672 total, 5 running, 667 sleeping, 2783 threads
+2026/12/08 16:06:34
+Load Avg: 4.88, 3.78, 2.96
+CPU usage: 24.50% user, 15.37% sys, 60.12% idle
+SharedLibs: 748M resident, 152M data, 100M linkedit.
+MemRegions: 0 total, 0B resident, 403M private, 2091M shared.
+PhysMem: 15G used (2487M wired, 740M compressor), 562M unused.
+VM: 284T vsize, 6144M framework vsize, 781425(0) swapins, 1445839(0) swapouts.
+Networks: packets: 158838331/135G in, 205143579/224G out.
+Disks: 269675200/13T read, 130232020/3435G written.
+
+PID    COMMAND          %CPU  TIME     #TH
+50609  mediaanalysisd   118.0 97:17.28 42/2
+58123  duetexpertd      59.7  26:05.98 4/1
+40473  VTDecoderXPCServ 52.9  21:34.93 8
+0      kernel_task      29.1  96:12:25 563/8
+69595  Terminal         11.2  17:41:38 12
+397    WindowServer     10.1  155 hrs  18
+41665  VTEncoderXPCServ 6.6   01:25.25 6
+38579  codex            5.2   01:36.10 16
+57394  top              3.4   00:00.41 1/1
+437    airportd         3.3   03:37:49 8
+592    WindowManager    3.2   06:36:46 6
+28159  Activity Monitor 2.7   06:20.02 10
+6625   sysmond          2.2   11:10.87 3
+701    WiFiAgent        1.2   13:32.83 5
+14090  spotlightknowled 0.9   07:40.70 9
