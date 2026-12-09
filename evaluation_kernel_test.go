@@ -62,7 +62,7 @@ func TestPrecomputedBaseEvaluationIsExact(t *testing.T) {
 	for _, c := range input.Cases {
 		p := evalFEN(t, c.FEN)
 		for _, color := range []chess.Color{chess.White, chess.Black} {
-			if staticScore(p, color)-referenceMobilityScore(p, color) != referenceBaseStaticScore(p, color) {
+			if staticScore(p, color) != referenceBaseStaticScore(p, color) {
 				t.Fatal("base evaluation drift", c.FEN)
 			}
 		}
@@ -97,7 +97,7 @@ func TestEvaluationPiecesValueCopyAndPromotedPhase(t *testing.T) {
 			t.Fatal("changing returned value mutated the board")
 		}
 		for _, color := range []chess.Color{chess.White, chess.Black} {
-			if staticScore(p, color)-referenceMobilityScore(p, color) != referenceBaseStaticScore(p, color) {
+			if staticScore(p, color) != referenceBaseStaticScore(p, color) {
 				t.Fatal("phase cap or perspective differs from original", fen, color)
 			}
 		}

@@ -66,3 +66,27 @@ results have separate decisions. No interim interval drives dispatch.
 Keep the canonical attempts, available clocks, journals and replay reports.
 Charge both runners' CPU and the occupied host interval once. Charge fixtures,
 every logged start and each independently replayed game conservatively.
+
+## Evaluation diagnostics
+
+Copy the tagged [probe](probe_test.go) into each scratch engine export as
+`stage4_probe_test.go` and build a test binary with
+`CGO_ENABLED=0 go test -c -trimpath -tags stage4probe`. Set `STAGE4_COHORT`
+to the [historical root record](../v2-stage-3/opportunity/entry.json).
+Run `TestStage4Activation` for the phase-band counts. Use
+`-test.run '^$' -test.bench '^BenchmarkStage4Static$' -test.benchmem`
+and `-test.benchtime=2500000x` for the component batch. Use
+`TestResearchWarmWorkload` with `WARM_MODE=search`, `WARM_DEPTH=5`,
+separate `WARM_OUTPUT` and the same [historical PGN input](../../../benchmark/research/v0.21-rank-order/screen/v0.21-rank-order-dev-vs-v0.20-and-stockfish-3-and-sacrifice-v0.2.0-b528f0ba)
+for every search batch. Keep the alternating parent/candidate,
+candidate/parent, parent/candidate order and the original sample sizes.
+The frozen Go `warm-report` checks the complete fixed-depth rows and
+reports elapsed and node ratios independently. Candidate NPS divided by
+parent NPS is node ratio divided by elapsed ratio for each pair.
+
+Run the frozen Go `choices` with the pinned Stockfish, one worker, one
+trial, 100 ms per actor and the declared synthetic and historical cases.
+Keep actual selections, reported depths, 100,000-node reference outputs
+and adverse examples. Use existing `TestCandidateFixedWork` with explicit
+`CANDIDATE_INPUT`, `CANDIDATE_OUTPUT` and `CANDIDATE_DEPTH` to compare
+completed fixed depths independently from equal-clock choices.

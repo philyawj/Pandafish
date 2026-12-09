@@ -1,5 +1,26 @@
 # Research checkpoint
 
+## Stage 4 owner review
+
+PR #46 merged at `384f677f2c0d326684623fb3c4309fbe0f81da78`, verified
+against remote `main`. The authorized Stage 4 branch reproduces the Stage 2
+playing engine, qualified runner and original v1.0 reference. Front passed
+pawns scored 52.34% and pawn-safe minor mobility scored 50.78% in separate
+32-pair screens. Both missed the 53% rule. All 128 games independently
+replayed, with zero faults or exclusions. The gate passed with the unchanged
+Stage 2 playing engine. Both Go modules passed normal, race and vet checks,
+and native and Linux ARM64 pure-Go builds passed. The conservative stage
+debit is 0.571 CPU-hours, 0.339 host-hours and 400 charged starts. Stage 4's
+last 32 screening families, all 128 confirmation families and the Stage 6
+reserve remain available. No qualified strength gain against original v1.0
+has been established. Stage 5 requires owner review, merge and separate
+authorization.
+[Stage 4 handoff](STAGE_4.md) ·
+[Entry](../tools/research/validation/v2-stage-4/ENTRY.md) ·
+[H1 decision](../tools/research/validation/v2-stage-4/H1_DECISION.md) ·
+[H2 decision](../tools/research/validation/v2-stage-4/H2_DECISION.md) ·
+[Exact owner prompt](../PROMPTS.md#stage-4--evaluation-improvements)
+
 ## Stage 3 owner review
 
 The owner authorized Stage 3 on `development/v2-stage-3`. GitHub reports

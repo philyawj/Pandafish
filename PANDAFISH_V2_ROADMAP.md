@@ -169,6 +169,11 @@ one full confirmation by default and reserve a stack check if needed.
 **Gate.** Retained terms pass invariants and the independent strength rule.
 Record runtime and interactions. Freeze the accepted checkpoint.
 
+Stage 4 completed two isolated, independently replayed screens. The front
+passed-pawn and pawn-safe minor mobility trials both missed the 53% rule.
+The Stage 2 playing baseline remains accepted for owner review.
+[Stage 4 handoff](docs/STAGE_4.md)
+
 ### 5. Integrated strength and genuine UCI pondering
 
 Finish and independently qualify default-disabled genuine pondering using the
