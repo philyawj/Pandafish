@@ -2,7 +2,8 @@
 
 The Stage 6 release gate is incomplete. Background media analysis
 interrupted the initial two-slot dispatch. The original journals resumed
-at 03:52 UTC and stopped again when Spotlight load returned.
+twice. Core Spotlight interrupted both resumed dispatches, including the
+recovery after the owner disabled volume indexing and searching.
 
 ## Entry and holdout
 
@@ -31,7 +32,7 @@ one core and `corespotlightd` reached 102.8%. The controller signaled both
 qualified runners to stop. Each slot completed one pair. Slot 1 charged
 four starts and slot 2 charged three. After two clean samples, both slots
 resumed at 03:52:52 UTC. At 03:56:22 UTC `corespotlightd` reached 152.0%
-of one core and both runners stopped. The two journals now hold eight
+of one core and both runners stopped. The two journals then held eight
 complete pairs, with zero recorded engine faults or missing RSS samples
 in those pairs. There are 22 charged launches, including four replacement
 starts. Two finished games from interrupted pairs were superseded, and
@@ -43,6 +44,25 @@ Spotlight at 129.0% of one core while both match slots were idle. The
 campaign and native runtime checks need a stable host window. The original
 holds and all valid attempts remain part of the qualification record.
 [Host receipts](../tools/research/validation/v2-stage-6/checks/host)
+
+The owner disabled volume indexing and searching. A read-only status
+check confirmed the change across the listed volumes. Five consecutive
+samples from 04:13:28 to 04:15:28 UTC passed preflight. Both original
+journals resumed at 04:15:46 UTC. Core Spotlight reached 129.0% of one
+core at 04:19:16 UTC, so the frozen monitor stopped both runners again.
+The journals hold 15 complete pairs and 39 charged launches, including
+eight replacement launches. Six attempts were interrupted and three
+finished games in those pairs were superseded. The retained pairs have
+zero recorded engine faults and complete RSS samples.
+
+The subsequent 15-minute readiness check sampled every 30 seconds. Core
+Spotlight or media analysis exceeded the frozen threshold in 13 of 31
+samples while both slots were idle. Media analysis peaked at 145.0% of
+one core. The longest clean span covered eight consecutive samples over
+about 3.5 minutes. The full primary comparison and clean 30-minute soak
+await a stable host window. All further dispatch uses the same manifests
+and original attempt ledgers.
+[Owner recovery receipts](../tools/research/validation/v2-stage-6/owner-resume-checkpoint/host)
 
 The recovery uses the original slots. Their start ledgers, raw UCI clock
 records, compact PGNs and attempt IDs stay in owner-local
@@ -89,14 +109,19 @@ The first dispatch used 160.85 CPU-seconds and 90.16 occupied host-seconds
 on its outer receipt. The first resume added 377.38 CPU-seconds and 210.48
 occupied host-seconds. The bounded native checks added 132.99 CPU-seconds,
 157.26 host-seconds and 20 fixture charges, including eight clock fixtures,
-eight independent prefix checks and four process fixtures. With the
-84-start conservative fixture allowance, Stage 6 has charged 0.255
-CPU-hours, 0.143 occupied benchmark host-hours and 106 starts. The project
-cumulative debit through this checkpoint is 10.898 CPU-hours, 6.305
-occupied benchmark host-hours and 3,764 starts.
+eight independent prefix checks and four process fixtures. The second
+resume added 384.16 CPU-seconds and 210.18 occupied host-seconds. With the
+134-start conservative fixture allowance, Stage 6 has charged 0.385
+CPU-hours, 0.201 occupied benchmark host-hours and 173 starts. The project
+cumulative debit through this checkpoint is 11.028 CPU-hours, 6.363
+occupied benchmark host-hours and 3,831 starts. Both Go modules passed
+the follow-up normal, race and vet checks. The Stage 5 parity fixture
+reproduced its prior signature receipt byte for byte after preparation
+of the release-version parity check.
 The ledger includes the early default-cache build failures, corrected
 workspace-cache builds and allowances of 120 CPU-seconds and approximately
 32 host-seconds for untimed setup and evidence processing. Idle host holds
 stay outside occupied time.
 [Checkpoint ledger and receipts](../tools/research/validation/v2-stage-6/checks)
 · [Native clock and resource receipts and cumulative ledger](../tools/research/validation/v2-stage-6/runtime-checkpoint)
+· [Owner recovery checkpoint and cumulative ledger](../tools/research/validation/v2-stage-6/owner-resume-checkpoint)

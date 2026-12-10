@@ -25,6 +25,14 @@ func TestStage6NativeSoak(t *testing.T) {
 		t.Fatal(err)
 	}
 	defer f.Close()
+	hostLog, err := os.OpenFile(filepath.Join(root, "receipts", "soak-host.txt"), os.O_CREATE|os.O_EXCL|os.O_WRONLY, 0600)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer hostLog.Close()
+	if err := stage6HostSample(hostLog, true); err != nil {
+		t.Fatal(err)
+	}
 	enc := json.NewEncoder(f)
 	save := func(record any) {
 		if err := enc.Encode(record); err != nil {
@@ -109,6 +117,11 @@ func TestStage6NativeSoak(t *testing.T) {
 			save(m)
 			for second := 5; second <= 45; second += 5 {
 				time.Sleep(time.Until(started.Add(time.Duration(second) * time.Second)))
+				if second%15 == 0 {
+					if err := stage6HostSample(hostLog, true); err != nil {
+						t.Fatal(err)
+					}
+				}
 				measured := samplePonderProcess(t, e)
 				at := time.Now()
 				sendPonderFixture(t, e, "isready")

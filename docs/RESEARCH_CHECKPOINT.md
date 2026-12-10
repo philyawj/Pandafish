@@ -7,9 +7,11 @@ RC, original v1.0 and native runner reproduced their approved digests.
 Stage 6 authenticated and exclusively assigned the final schedule to the
 original two match journals. The first dispatch stopped for verified macOS
 background interference. The original journals resumed after clean
-preflight and stopped again on recurring Spotlight load. Eight complete
-pairs and 22 charged launches remain in the original journals. Final
-strength and timed release qualification require stable host conditions.
+preflight and stopped on recurring Spotlight load. The owner disabled
+volume indexing and searching, and Core Spotlight recurred after the next
+clean preflight and resume. Fifteen complete pairs and 39 charged launches
+remain in the original journals. Final strength and the 30-minute soak
+require stable host conditions.
 [Stage 6 checkpoint](STAGE_6.md)
 · [Frozen protocol](../tools/research/validation/v2-stage-6/PLAN.md)
 

@@ -62,8 +62,9 @@ across repeated lifecycle transitions. The exact native binary's PID, RSS
 and CPU samples cover the full soak. Its Go scheduler diagnostics sample
 live goroutines every two minutes through the same executable. Keep the
 panel of trace-off latency/resource tests as an independent measurement.
-Record power and thermal observations before, during and after the soak
-outside the engine process.
+The soak controller records power, thermal and host-load samples outside
+the engine process and stops a contaminated attempt. Preserve its partial
+evidence before retrying the full soak in a qualified host window.
 
 Run the existing native latency, resource and practical-clock tests against
 the exact RC. The 3+2 and 5+0.05 tests are bounded prefixes independently
