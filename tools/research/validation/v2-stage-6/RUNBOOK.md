@@ -70,6 +70,12 @@ panel of trace-off latency/resource tests as an independent measurement.
 The soak controller records power, thermal and host-load samples outside
 the engine process and stops a contaminated attempt. Preserve its partial
 evidence before retrying the full soak in a qualified host window.
+The initial run exposed a capture mismatch because the tournament pipe
+reader intentionally filters UCI `info` lines. The corrected soak
+reads nodes from the frozen engine's built-in wire recorder after the
+pipe-timed `bestmove`, with the same workload and latency targets. The
+wire receipt also locates latency between command send, handler, final
+result write and pipe reader. Keep both attempts with their own labels.
 
 Run the existing native latency, resource and practical-clock tests against
 the exact RC. The 3+2 and 5+0.05 tests are bounded prefixes independently

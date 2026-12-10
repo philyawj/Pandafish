@@ -3,6 +3,7 @@
 package main
 
 import (
+	"bufio"
 	"encoding/json"
 	"fmt"
 	"os"
@@ -12,6 +13,8 @@ import (
 	"strings"
 	"testing"
 	"time"
+
+	"github.com/philyawj/Pandafish/internal/telemetry"
 )
 
 // Ten cycles of four 45-second phases. One engine process spans all cycles.
@@ -55,9 +58,21 @@ func TestStage6NativeSoak(t *testing.T) {
 		return e
 	}
 	debug := os.Getenv("GODEBUG")
+	traceEnv := os.Getenv(telemetry.Environment)
+	traceDir := filepath.Join(root, "receipts", "soak-wire")
+	if err := os.Mkdir(traceDir, 0700); err != nil {
+		t.Fatal(err)
+	}
 	t.Setenv("GODEBUG", "scheddetail=1,schedtrace=120000")
+	t.Setenv(telemetry.Environment, traceDir)
 	e := open()
 	t.Setenv("GODEBUG", debug)
+	t.Setenv(telemetry.Environment, traceEnv)
+	wires, err := filepath.Glob(filepath.Join(traceDir, fmt.Sprintf("engine-%d-*.jsonl", e.cmd.Process.Pid)))
+	if err != nil || len(wires) != 1 {
+		e.close()
+		t.Fatalf("expected one native engine trace: %v", err)
+	}
 	defer func() {
 		p := e.close()
 		save(p)
@@ -110,7 +125,6 @@ func TestStage6NativeSoak(t *testing.T) {
 				Phase              string
 				Wall, Ping         time.Duration
 				CPUSeconds         float64
-				Nodes              uint64
 			}
 			started := time.Now()
 			initial := samplePonderProcess(t, e)
@@ -123,7 +137,7 @@ func TestStage6NativeSoak(t *testing.T) {
 				measured := samplePonderProcess(t, e)
 				at := time.Now()
 				sendPonderFixture(t, e, "isready")
-				m.Ping = readSoakResponse(t, e, "readyok", &m.Nodes).at.Sub(at)
+				m.Ping = readSoakResponse(t, e, "readyok").at.Sub(at)
 				if second%15 == 0 {
 					if err := host.sample(hostLog, true, stage6Observation{wake: max(wake, m.Ping)}); err != nil {
 						t.Fatal(err)
@@ -150,22 +164,21 @@ func TestStage6NativeSoak(t *testing.T) {
 			case "stop", "ponderhit":
 				at := time.Now()
 				sendPonderFixture(t, e, phase.end)
-				latency := readSoakResponse(t, e, "bestmove e2e4", &m.Nodes).at.Sub(at)
-				if m.Nodes == 0 {
-					t.Errorf("cycle %d %s ended without reporting search nodes", cycle+1, phase.name)
-				}
+				response := readSoakResponse(t, e, "bestmove e2e4")
+				latency := response.at.Sub(at)
+				wire := readSoakWire(t, wires[0], phase.end)
 				if phase.end == "stop" {
 					stops[lane] = append(stops[lane], latency)
 				}
 				save(struct {
-					Cycle   int
-					Command string
-					Latency time.Duration
-					Nodes   uint64
-				}{cycle + 1, phase.end, latency, m.Nodes})
+					Cycle                                    int
+					Command                                  string
+					Latency, ToHandler, ToBestmove, ToReader time.Duration
+					Search                                   telemetry.Metrics
+				}{cycle + 1, phase.end, latency, wire.in.Sub(at), wire.out.Sub(wire.in), response.at.Sub(wire.out), wire.metrics})
 			}
 			sendPonderFixture(t, e, "isready")
-			readSoakResponse(t, e, "readyok", &m.Nodes)
+			readSoakResponse(t, e, "readyok")
 		}
 	}
 	for lane := range pings {
@@ -209,7 +222,49 @@ func soakGoroutineCounts(stderr string) []soakGoroutines {
 	return counts
 }
 
-func readSoakResponse(t *testing.T, e *engine, prefix string, nodes *uint64) uciLine {
+type soakWireSample struct {
+	in, out time.Time
+	metrics telemetry.Metrics
+}
+
+// The tournament pipe observer intentionally discards UCI info lines. Read
+// the native recorder after the bestmove has already been timed on the pipe.
+func readSoakWire(t *testing.T, path, command string) soakWireSample {
+	t.Helper()
+	f, err := os.Open(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer f.Close()
+	var result soakWireSample
+	scanner := bufio.NewScanner(f)
+	for scanner.Scan() {
+		var event telemetry.Event
+		if err := json.Unmarshal(scanner.Bytes(), &event); err != nil {
+			t.Fatal(err)
+		}
+		if event.Kind == "in" && event.Line == command {
+			result = soakWireSample{in: event.Time}
+		}
+		if !result.in.IsZero() && event.Kind == "out" {
+			if raw, ok := strings.CutPrefix(event.Line, telemetry.Prefix); ok && json.Unmarshal([]byte(raw), &result.metrics) != nil {
+				t.Fatal("invalid native search telemetry")
+			}
+			if strings.HasPrefix(event.Line, "bestmove ") {
+				result.out = event.Time
+			}
+		}
+	}
+	if err := scanner.Err(); err != nil {
+		t.Fatal(err)
+	}
+	if result.in.IsZero() || result.out.Before(result.in) || result.metrics.Nodes == 0 {
+		t.Fatalf("missing native %s timestamps or search work: %+v", command, result)
+	}
+	return result
+}
+
+func readSoakResponse(t *testing.T, e *engine, prefix string) uciLine {
 	t.Helper()
 	deadline := time.Now().Add(time.Second)
 	for {
@@ -222,14 +277,6 @@ func readSoakResponse(t *testing.T, e *engine, prefix string, nodes *uint64) uci
 		}
 		if !strings.HasPrefix(line.text, "info ") {
 			t.Fatalf("soak response %s: unexpected line %q", prefix, line.text)
-		}
-		fields := strings.Fields(line.text)
-		if i := slices.Index(fields, "nodes"); i >= 0 && i+1 < len(fields) {
-			n, err := strconv.ParseUint(fields[i+1], 10, 64)
-			if err != nil {
-				t.Fatal(fmt.Errorf("soak node count: %w", err))
-			}
-			*nodes = max(*nodes, n)
 		}
 	}
 }

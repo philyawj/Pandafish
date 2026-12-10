@@ -1,0 +1,31 @@
+=== RUN   TestStage6NativeSoak
+    stage6_soak_test.go:155: cycle 1 ordinary ended without reporting search nodes
+    stage6_soak_test.go:155: cycle 1 ponder ended without reporting search nodes
+    stage6_soak_test.go:155: cycle 2 ordinary ended without reporting search nodes
+    stage6_soak_test.go:155: cycle 2 ponder ended without reporting search nodes
+    stage6_soak_test.go:155: cycle 3 ordinary ended without reporting search nodes
+    stage6_soak_test.go:155: cycle 3 ponder ended without reporting search nodes
+    stage6_soak_test.go:155: cycle 4 ordinary ended without reporting search nodes
+    stage6_soak_test.go:155: cycle 4 ponder ended without reporting search nodes
+    stage6_soak_test.go:155: cycle 5 ordinary ended without reporting search nodes
+    stage6_soak_test.go:155: cycle 5 ponder ended without reporting search nodes
+    stage6_soak_test.go:155: cycle 6 ordinary ended without reporting search nodes
+    stage6_soak_test.go:155: cycle 6 ponder ended without reporting search nodes
+    stage6_soak_test.go:155: cycle 7 ordinary ended without reporting search nodes
+    stage6_soak_test.go:155: cycle 7 ponder ended without reporting search nodes
+    stage6_soak_test.go:155: cycle 8 ordinary ended without reporting search nodes
+    stage6_soak_test.go:155: cycle 8 ponder ended without reporting search nodes
+    stage6_soak_test.go:155: cycle 9 ordinary ended without reporting search nodes
+    stage6_soak_test.go:155: cycle 9 ponder ended without reporting search nodes
+    stage6_soak_test.go:155: cycle 10 ordinary ended without reporting search nodes
+    stage6_soak_test.go:155: cycle 10 ponder ended without reporting search nodes
+    stage6_soak_test.go:176: contended=false ping n=180 p99=48.839083ms max=49.236333ms
+    stage6_soak_test.go:176: contended=false stop n=5 p99=60.042583ms max=60.042583ms
+    stage6_soak_test.go:178: contended=false stop p99 60.042583ms exceeds limit 50ms
+    stage6_soak_test.go:176: contended=true ping n=180 p99=73.940792ms max=75.325541ms
+    stage6_soak_test.go:176: contended=true stop n=5 p99=51.183416ms max=51.183416ms
+--- FAIL: TestStage6NativeSoak (1876.01s)
+FAIL
+real 1876.02
+user 1861.35
+sys 51.24

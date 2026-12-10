@@ -1,10 +1,12 @@
-# Pandafish v2 Stage 6 qualification checkpoint
+# Pandafish v2 Stage 6 qualification
 
-The Stage 6 release gate is incomplete. Background media analysis
+The held-out strength and replay gates passed. The final release gate
+awaits sustained native runtime qualification and the version-only
+rebuild. Background media analysis
 interrupted the initial two-slot dispatch. The original journals resumed
 twice. Core Spotlight interrupted both resumed dispatches, including the
 recovery after the owner disabled volume indexing and searching.
-The journals are running under the subsequently validated amendment.
+The journals completed under the subsequently validated amendment.
 
 ## Entry and holdout
 
@@ -76,10 +78,42 @@ development identity lanes completed and independently replayed 16
 games with zero faults. Under two extra single-worker searches, worst
 slot p99 was 395.89 ms and minimum clock margin was 884.87 ms. The
 original journals resumed after the policy was validated. The final
-comparison still requires all 192 pairs, independent replay and the
-prespecified statistical gate. Closing timing and capacity checks
-establish whether the two operating epochs can be pooled.
+comparison used all 192 pairs, independent replay and the prespecified
+statistical gate. Closing timing and capacity checks passed across both
+operational epochs.
 [Frozen amendment and fixture decision](../tools/research/validation/v2-stage-6/HOST_POLICY.md)
+
+## Independent held-out decision
+
+The frozen RC scored **80.34%** against the original Pandafish v1.0 at
+10+0.1. The 192 prescribed opening pairs produced **283 wins, 51 draws
+and 50 losses** across 384 counted games. The five pair bins for
+0%, 25%, 50%, 75% and 100% scores were **4 / 7 / 36 / 42 / 103**.
+The exact pair percentile 95% interval was **76.69%–83.85%**. The
+relative logistic Elo estimate is **+244.5** with a transformed interval
+of **+206.9 to +286.2**, for this measured matchup and clock profile.
+The family is the resampling unit. The observed score and the lower
+bound passed the prespecified 55% and 50% requirements.
+
+Both shards completed 96 pairs and independently replayed all 192
+counted games per shard with the pinned Stockfish oracle. The 393
+launches included 12 replacement starts and nine excluded attempts,
+comprising six interrupted games and three finished games from
+interrupted pairs that were superseded. The 384 counted games had zero
+unfinished games, forfeits, engine faults and forced exits. The minimum
+pre-increment margin was 766.45 ms. The slowest move response was
+438.85 ms. Peak sampled RSS was 20,192 KiB, with coverage on all games.
+
+| Counted host epoch | Games | Move p99 | Margin p01 | CPU per occupied slot-second |
+| --- | ---: | ---: | ---: | ---: |
+| Original interruption policy | 30 | 403.159 ms | 1,124.48 ms | 0.9053 |
+| Amended interruption policy | 354 | 403.152 ms | 981.38 ms | 0.9072 |
+
+The two epochs met the prospective comparability checks. The actor bytes,
+clock, opening and recovery rules are identical across both epochs. All
+192 families are consumed. Raw schedules, PGNs, game records, clock
+traces and attempt journals remain in owner-local custody.
+[Decision and independent replay receipts](../tools/research/validation/v2-stage-6/final-primary)
 
 The recovery uses the original slots. Their start ledgers, raw UCI clock
 records, compact PGNs and attempt IDs stay in owner-local
@@ -113,9 +147,15 @@ allocation. Future development requires separate opening families.
   run. The evidence characterizes the observed responses under those
   conditions. The historical 80 ms + 5 ms profile remains outside the
   qualified envelope.
-- The 30-minute native M2 soak still requires clean host time. Native
-  execution coverage is Darwin ARM64. Other native targets require
-  separate access and authorization.
+- The first 31-minute M2 soak completed all lifecycle phases and captured
+  CPU, RSS and goroutine stability. The pipe reader discarded UCI info
+  lines, which made the fixture's node-count channel empty. The run also
+  recorded an unloaded stop at 60.04 ms, beyond its 50 ms target. One
+  repeat uses the same workload and limits with the exact RC's existing
+  wire recorder to recover node counts and separate handler and transport
+  timing. Both attempts remain part of the record. Native execution
+  coverage is Darwin ARM64. Other native targets require separate access
+  and authorization.
 - The exact RC rebuilt on all six targets with CGO disabled. Its target
   formats and hashes match the Stage 5 build coverage. The final v2.0
   identity and six prepared distribution packages depend

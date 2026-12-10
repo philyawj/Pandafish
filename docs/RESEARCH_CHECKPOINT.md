@@ -12,8 +12,10 @@ volume indexing and searching, and Core Spotlight recurred after the next
 clean preflight and resume. Fifteen complete pairs and 39 charged launches
 remain in the original journals. A prospectively amended aggregate-load
 policy passed ordinary and defined-load identity fixtures. The original
-journals resumed under that policy. Final strength and the 30-minute
-soak are pending.
+journals completed under that policy with 192 pairs, 384 independently
+replayed games and an 80.34% candidate score. Closing host comparability
+passed. The final release gate awaits the sustained native runtime
+disposition and version-only rebuild.
 [Stage 6 checkpoint](STAGE_6.md)
 · [Frozen protocol](../tools/research/validation/v2-stage-6/PLAN.md)
 
