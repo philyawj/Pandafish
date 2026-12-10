@@ -1,17 +1,19 @@
 # Research checkpoint
 
-## Stage 5 active
+## Stage 5 owner review
 
 The owner authorized Stage 5 after PR #48 merged at
 `3a782c8a330ea1ed9f32daae6642daff50a41abb`. Clean native builds
-reproduce H5, the qualified runner and original v1.0. The plan reserves
-pondering, integration and recovery capacity before optional marginal
-work. The implementation continues the same worker across ponderhit.
-Deterministic clock tests, native practical timing, ordinary work parity
-and the pinned offline lichess-bot fixture have passed. Marginal
-strength screens, integrated prequalification and release-candidate
-freeze remain in progress.
-[Stage checkpoint](STAGE_5.md)
+reproduced H5, the qualified runner and original v1.0. Genuine
+default-disabled pondering passed controlled clock, lifecycle, race,
+native clock and actual offline lichess-bot qualification. Both
+marginal hypotheses remained outside production. H5 with pondering
+scored 80.47% over 64 integrated games against original v1.0 at 10+0.1.
+The exact release candidate is frozen. Stage 5 charged 3.820 CPU-hours,
+2.150 benchmark host-hours and 1,174 starts. All 192 final families
+remain sealed and unplayed, and Stage 6 fits its protected reserve.
+The stage awaits owner review and separate Stage 6 authorization.
+[Stage 5 handoff](STAGE_5.md)
 · [Stage protocol](../tools/research/validation/v2-stage-5/PLAN.md)
 
 ## Stage 4B owner review

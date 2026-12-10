@@ -125,3 +125,17 @@ other-host runtime require separately authorized hardware and checks.
 Follow the release workflow after final qualification and owner review.
 [Stage 6 gate](../../../../PANDAFISH_V2_ROADMAP.md#6-release-qualification-packaging-and-review)
 · [Opening and key custody](../../../../docs/STAGE_2.md#opening-allocations-and-final-commitment)
+
+## Reproduce Stage 5 accounting
+
+Run the existing Stage 4 Go ledger over the Stage 5 evidence directory.
+Supply 144 conservative fixture starts and 240 CPU-seconds for
+untimed build, validation and evidence work. Derive the host allowance
+with `go run resume_wall.go -dir STAGE_5_EVIDENCE -other-seconds 240`.
+The 240 host-seconds cover initial and client measurements outside the
+runner receipt naming. The two resume windows add 2,318 seconds
+after rounding upward. Pass the resulting 2,558 seconds as
+`-host-allowance`. The project total combines Stage 5 with the
+closed Stage 2, 3, 4 and 4B ledgers.
+[Stage 4 ledger tool](../v2-stage-4/ledger.go)
+· [Stage 5 ledger](ledger.json) · [Cumulative ledger](cumulative-ledger.json)

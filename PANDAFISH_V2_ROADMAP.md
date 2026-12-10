@@ -230,6 +230,7 @@ idle/shared-host behavior. Freeze an exact release candidate and its defaults.
 ordinary-search behavior is qualified. Prequalification provides credible
 grounds to spend the final reserve. Existing unresolved protocol defects,
 material regressions or an unpromising integrated candidate stop progression.
+[Stage 5 handoff and frozen candidate](docs/STAGE_5.md)
 
 ### 6. Release qualification, packaging and review
 

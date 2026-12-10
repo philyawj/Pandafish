@@ -107,6 +107,8 @@ An isolated provisional integration had exact moves, scores, depths
 and nodes on the 1,145-root ordinary test against the S2 binary.
 This verifies compatibility of the search change with pondering.
 The independent strength decision keeps S2 outside the candidate.
+[Provisional source patch](s2-provisional-source.patch)
+· [Exact-work comparison](s2-provisional/parity.json)
 
 ## Further leads
 

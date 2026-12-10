@@ -30,3 +30,26 @@ helper SHA-256 is
 `6aab9378d419d1ac1add31e0a54a7a8496f459ad849705f2eae7c04b4cb292ae`.
 [Pandatran manifest](pandatran-plan.json)
 · [Pandamizu manifest](pandamizu-plan.json)
+
+## Pandatran v1.0
+
+The candidate scored 32.81%, with 8 wins, 5 draws and 19 losses
+and a paired 95% interval of 18.75%–46.88%. Pair bins were
+6/2/5/3/0. The descriptive logit estimate is about −124 Elo,
+with interval endpoints of −255 and −22. All 32 games independently
+replayed, with zero faults or exclusions. The minimum margin was
+1.160 s and peak process RSS was 16,112 KiB.
+[Pandatran result](pandatran/stage4-result.json)
+
+## Pandamizu v1.0
+
+The candidate scored 18.75%, with 4 wins, 4 draws and 24 losses.
+Pair bins were 10/2/2/2/0. The conservative paired 95% Hoeffding
+interval was 0%–52.70%. The descriptive logit point estimate is
+about −255 Elo. The score interval reaches zero and has no finite
+lower Elo endpoint. All 32 games independently replayed, with zero
+faults or exclusions. The minimum clock margin was 74.91 ms and
+peak process RSS was 35,792 KiB under Pandamizu's default 32 MiB
+hash setting. Both engines received the same external clocks.
+[Pandamizu result](pandamizu/stage4-result.json)
+· [Descriptive Elo calculations](transfer-elo.json)

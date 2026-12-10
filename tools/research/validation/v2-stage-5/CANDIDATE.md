@@ -4,7 +4,10 @@ The frozen playing commit is
 `f316477032f50615a445d3f40203fe8b895ebc07`. Its tree is
 `a732e30e42d0a84b366e8bdb8e8e7a993df43fb9` and the incorporated
 chess backend tree is `193413bc24472ec97184d05c49efa98117f7dc6b`.
-Later Stage 5 commits add tests and evidence.
+Later Stage 5 commits add tests and evidence. Run the full suites
+from the reviewed Stage 5 checkout, which includes the updated
+expectations for optional `bestmove` suffixes. Its production source
+and rebuilt executable match the playing freeze.
 
 | Artifact | SHA-256 |
 | --- | --- |
@@ -36,7 +39,8 @@ The strict tournament profile uses `GOMAXPROCS=1` and pondering off.
 The experimental null probe and root scouts remain outside this tree.
 [Pondering qualification](PONDER.md) · [Strength decisions](STRENGTH.md)
 
-The native and cross-build receipts are separate from the
-[integrated prequalification plan](integrated-plan.json).
+The exact native candidate passed
+[integrated prequalification](INTEGRATED.md) on the reserved
+development schedule.
 Native Linux ARM64 and Windows runtime validation remain pending.
 [Six-target build receipts](closed-checks/builds.txt)

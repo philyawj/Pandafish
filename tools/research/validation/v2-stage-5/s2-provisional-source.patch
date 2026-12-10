@@ -1,0 +1,31 @@
+--- a/iterative.go
++++ b/iterative.go
+@@ -131,14 +131,26 @@
+ 	var best []string
+ 	bestScore := -searchInfinity
+ 	worker.rootReply = 0
+-	for _, move := range moves {
++	for i, move := range moves {
+ 		if worker.stopped() {
+ 			return nil, 0, false
+ 		}
++		child := worker.childPosition(position, &move, 1)
++		checked := move.HasTag(chess.Check)
++		if i > 0 && depth >= 3 && abs(bestScore) < mateBound-1 {
++			scout, complete := worker.childSearch(child, depth-1, -bestScore-1, -bestScore, checked, 1)
++			if !complete {
++				return nil, 0, false
++			}
++			if -scout <= bestScore {
++				continue
++			}
++		}
+ 		// A fail-high in the child proves the move cannot beat the incumbent.
+ 		// Only a strict improvement replaces it; ties need no exact re-search.
++		// A scout cannot supply a continuation for the reported root move.
+ 		worker.childReply = 0
+-		score, complete := worker.childSearch(worker.childPosition(position, &move, 1), depth-1, -searchInfinity, -bestScore, move.HasTag(chess.Check), 1)
++		score, complete := worker.childSearch(child, depth-1, -searchInfinity, -bestScore, checked, 1)
+ 		if !complete {
+ 			return nil, 0, false
+ 		}
