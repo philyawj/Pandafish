@@ -60,6 +60,10 @@ func stage6Root(t *testing.T) string {
 
 func TestStage6FreezeHoldout(t *testing.T) {
 	root := stage6Root(t)
+	frozen := filepath.Join(root, "private", "frozen")
+	if _, err := os.Lstat(frozen); !os.IsNotExist(err) {
+		t.Fatalf("freeze directory must be absent before opening the holdout: %v", err)
+	}
 	for _, artifact := range []struct{ name, sha string }{
 		{"qualified-runner", stage6RunnerSHA}, {"rc-darwin-arm64", stage6RCSHA}, {"v1", stage6V1SHA},
 	} {
@@ -115,7 +119,6 @@ func TestStage6FreezeHoldout(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	frozen := filepath.Join(root, "private", "frozen")
 	if err := os.Mkdir(frozen, 0700); err != nil {
 		t.Fatal(err)
 	}
@@ -166,6 +169,7 @@ func TestStage6PrimaryDecision(t *testing.T) {
 	result := struct {
 		ScheduledPairs, CompletedPairs, CountedGames, ReplayPasses int
 		Wins, Draws, Losses, Faults, Starts, Excluded              int
+		UnfinishedAttempts, SupersededFinished, ReplacementStarts  int
 		Statistics                                                 pairStatistics
 		RelativeElo                                                [3]*float64
 		Reliable, Passed                                           bool
@@ -179,15 +183,7 @@ func TestStage6PrimaryDecision(t *testing.T) {
 		if err != nil {
 			t.Fatal(err)
 		}
-		var frozen incrementManifest
-		if err := readRunJSON(filepath.Join(root, "private", "frozen", name+".json"), &frozen); err != nil {
-			t.Fatal(err)
-		}
-		actual := j.manifest
-		actual.Created = time.Time{}
-		if !reflect.DeepEqual(frozen, actual) {
-			t.Fatalf("%s runner manifest differs from prelaunch freeze", name)
-		}
+		stage6VerifyFrozen(t, root, name, j)
 		_, report, err := j.progress()
 		if err != nil {
 			t.Fatal(err)
@@ -203,11 +199,23 @@ func TestStage6PrimaryDecision(t *testing.T) {
 		if audit.ManifestSHA != j.hash || audit.OracleSHA != stage6OracleSHA || !reflect.DeepEqual(audit.Report, report) {
 			t.Fatalf("%s replay identity or game report differs", name)
 		}
+		counted := make(map[int]bool, 2*len(report.Pairs))
 		for _, pair := range report.Pairs {
 			for _, id := range pair.AttemptID {
+				counted[id] = true
 				if audit.Attempts[id] == "pass" {
 					result.ReplayPasses++
 				}
+			}
+		}
+		for _, attempt := range j.attempts {
+			if attempt.start.Epoch > 1 {
+				result.ReplacementStarts++
+			}
+			if attempt.result == nil || !validGameResult(attempt.result.Game.Result) {
+				result.UnfinishedAttempts++
+			} else if !counted[attempt.start.ID] {
+				result.SupersededFinished++
 			}
 		}
 		result.Slots[slot] = report
@@ -242,6 +250,19 @@ func TestStage6PrimaryDecision(t *testing.T) {
 	}
 }
 
+func stage6VerifyFrozen(t *testing.T, root, name string, j *runJournal) {
+	t.Helper()
+	var frozen incrementManifest
+	if err := readRunJSON(filepath.Join(root, "private", "frozen", name+".json"), &frozen); err != nil {
+		t.Fatal(err)
+	}
+	actual := j.manifest
+	actual.Created = time.Time{}
+	if !reflect.DeepEqual(frozen, actual) {
+		t.Fatalf("%s runner manifest differs from prelaunch freeze", name)
+	}
+}
+
 func TestStage6PrimaryPlay(t *testing.T) {
 	root := stage6Root(t)
 	private := filepath.Join(root, "private")
@@ -270,7 +291,60 @@ func TestStage6PrimaryPlay(t *testing.T) {
 	if err := writeRunJSON(filepath.Join(base, "dispatch.json"), jobs); err != nil {
 		t.Fatal(err)
 	}
-	stage6RunLanes(t, base, runner, jobs, 3*time.Hour+50*time.Minute, true)
+	stage6RunLanes(t, base, "play", runner, jobs, 3*time.Hour+50*time.Minute)
+}
+
+type stage6Usage struct {
+	Start, End time.Time
+	Wall, CPU  time.Duration
+	Failures   []string
+}
+
+func TestStage6PrimaryResume(t *testing.T) {
+	root := stage6Root(t)
+	base := filepath.Join(root, "private", "campaign")
+	runner := filepath.Join(root, "bin", "qualified-runner")
+	stage6RequireDigest(t, runner, stage6RunnerSHA)
+	receipts, err := filepath.Glob(filepath.Join(base, "play*-usage.json"))
+	if err != nil || len(receipts) == 0 {
+		t.Fatal("original play usage receipt required for resume")
+	}
+	wall := 3*time.Hour + 50*time.Minute
+	for _, receipt := range receipts {
+		var usage stage6Usage
+		if err := readRunJSON(receipt, &usage); err != nil || usage.Wall <= 0 {
+			t.Fatalf("invalid play usage receipt: %v", err)
+		}
+		wall -= usage.Wall
+	}
+	if wall <= 2*111*time.Second {
+		t.Fatal("remaining shared occupied time cannot cover a pair")
+	}
+	var jobs [2][]string
+	for slot := range jobs {
+		name := fmt.Sprintf("slot-%d", slot+1)
+		dir := filepath.Join(base, name)
+		j, err := loadJournal(dir)
+		if err != nil {
+			t.Fatal(err)
+		}
+		stage6VerifyFrozen(t, root, name, j)
+		if _, err := os.Stat(filepath.Join(dir, fmt.Sprintf("pair-%06d.json", len(j.manifest.Schedule)))); err == nil {
+			continue
+		} else if !os.IsNotExist(err) {
+			t.Fatal(err)
+		}
+		jobs[slot] = []string{"increment", "-resume", "-dir", dir}
+	}
+	previous, err := filepath.Glob(filepath.Join(base, "play-resume-*-dispatch.json"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	phase := fmt.Sprintf("play-resume-%02d", len(previous)+1)
+	if err := writeRunJSON(filepath.Join(base, phase+"-dispatch.json"), jobs); err != nil {
+		t.Fatal(err)
+	}
+	stage6RunLanes(t, base, phase, runner, jobs, wall)
 }
 
 func TestStage6PrimaryReplay(t *testing.T) {
@@ -288,15 +362,12 @@ func TestStage6PrimaryReplay(t *testing.T) {
 	if err := writeRunJSON(filepath.Join(base, "replay-dispatch.json"), jobs); err != nil {
 		t.Fatal(err)
 	}
-	stage6RunLanes(t, base, runner, jobs, 26*time.Minute, false)
+	stage6RunLanes(t, base, "replay", runner, jobs, 26*time.Minute)
 }
 
-func stage6RunLanes(t *testing.T, base, executable string, jobs [2][]string, wall time.Duration, play bool) {
+func stage6RunLanes(t *testing.T, base, phase, executable string, jobs [2][]string, wall time.Duration) {
 	t.Helper()
-	phase := "replay"
-	if play {
-		phase = "play"
-	}
+	play := strings.HasPrefix(phase, "play")
 	hostLog, err := os.OpenFile(filepath.Join(base, phase+"-host.txt"), os.O_CREATE|os.O_EXCL|os.O_WRONLY, 0600)
 	if err != nil {
 		t.Fatal(err)
@@ -319,7 +390,11 @@ func stage6RunLanes(t *testing.T, base, executable string, jobs [2][]string, wal
 		err  error
 	}
 	exits := make(chan laneExit, 2)
+	remaining := 0
 	for slot, args := range jobs {
+		if len(args) == 0 {
+			continue
+		}
 		log, err := os.OpenFile(filepath.Join(base, fmt.Sprintf("%s-slot-%d.txt", phase, slot+1)), os.O_CREATE|os.O_EXCL|os.O_WRONLY, 0600)
 		if err != nil {
 			t.Fatal(err)
@@ -332,6 +407,7 @@ func stage6RunLanes(t *testing.T, base, executable string, jobs [2][]string, wal
 			t.Fatal(err)
 		}
 		running[slot] = cmd
+		remaining++
 		go func() { exits <- laneExit{slot, cmd.Wait()} }()
 	}
 	deadline := time.NewTimer(time.Until(start.Add(wall)))
@@ -351,7 +427,7 @@ func stage6RunLanes(t *testing.T, base, executable string, jobs [2][]string, wal
 		}
 	}
 	var cpu time.Duration
-	for remaining := len(jobs); remaining > 0; {
+	for remaining > 0 {
 		select {
 		case exit := <-exits:
 			cmd := running[exit.slot]
@@ -372,11 +448,7 @@ func stage6RunLanes(t *testing.T, base, executable string, jobs [2][]string, wal
 		}
 	}
 	end := time.Now()
-	if err := writeRunJSON(filepath.Join(base, phase+"-usage.json"), struct {
-		Start, End time.Time
-		Wall, CPU  time.Duration
-		Failures   []string
-	}{start.UTC(), end.UTC(), end.Sub(start), cpu, failures}); err != nil {
+	if err := writeRunJSON(filepath.Join(base, phase+"-usage.json"), stage6Usage{start.UTC(), end.UTC(), end.Sub(start), cpu, failures}); err != nil {
 		t.Fatal(err)
 	}
 	if len(failures) != 0 {
@@ -415,7 +487,7 @@ func stage6HostSample(log *os.File, play bool) error {
 				return err
 			}
 			name := fields[1]
-			if cpu >= 70 && (name == "mediaanalysisd" || name == "mds_stores" || name == "mdworker_shared" || name == "VTDecoderXPCService" || name == "stockfish") {
+			if cpu >= 70 && (name == "mediaanalysisd" || name == "mds_stores" || name == "mdworker_shared" || name == "corespotlightd" || strings.HasPrefix(name, "VTDecoderXPCServ") || name == "stockfish") {
 				return fmt.Errorf("material background workload: %s at %.1f%% CPU", name, cpu)
 			}
 		}

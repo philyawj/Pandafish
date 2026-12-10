@@ -1,0 +1,85 @@
+# Pandafish v2 Stage 6 qualification checkpoint
+
+The Stage 6 release gate is incomplete. Background media analysis
+interrupted the initial two-slot dispatch. The original journals resumed
+at 03:52 UTC and stopped again when Spotlight load returned.
+
+## Entry and holdout
+
+[PR #49](https://github.com/philyawj/Pandafish/pull/49) merged into remote
+`main` at `a5f284a916ccaeef4d48c2fdb815bf398cb56a60`. The Stage 6 branch
+starts at that commit. Go 1.25.0 clean exports reproduced the RC Darwin and
+Linux ARM64 executables, original v1.0 and qualified native runner. A build
+of reviewed Stage 5 main matched the frozen RC bytes. The RC handshake
+reported `Pandafish v2.0-rc1` and `Ponder` default `false`.
+[Exact authorization](../PROMPTS.md#pandafish-v20--stage-6-final-independent-qualification-distribution-packaging-and-release-review)
+· [Frozen protocol, source identities and digests](../tools/research/validation/v2-stage-6/PLAN.md)
+
+The final allocation authenticated against both Stage 2 commitments. All
+192 families are assigned exclusively to this qualification. The local
+prelaunch and runner manifests match apart from creation timestamps.
+
+| Slot | Families | Frozen manifest SHA-256 | Runner manifest SHA-256 |
+| --- | ---: | --- | --- |
+| 1 | 96 | `748229aec92f832739d8af06cc53fd86a5bf210d23f88001a97939d27374acee` | `992906826df94b619ecf386c86f83c5aa2ee6d89cb5062999e1f6e851581fa7e` |
+| 2 | 96 | `6c5712ec391ecb897d5c9c1f49a265433a8b6e60a30c519cf4b8d656df5644c7` | `443c4d7fd6687970fe9c1a7050b2f0333194ee77a3306c76206460456e3e2c6e` |
+
+## Interrupted play and recovery
+
+At 03:40:57 UTC on December 10, macOS media analysis reached 93.2% of
+one core and `corespotlightd` reached 102.8%. The controller signaled both
+qualified runners to stop. Each slot completed one pair. Slot 1 charged
+four starts and slot 2 charged three. After two clean samples, both slots
+resumed at 03:52:52 UTC. At 03:56:22 UTC `corespotlightd` reached 152.0%
+of one core and both runners stopped. The two journals now hold eight
+complete pairs, with zero recorded engine faults or missing RSS samples
+in those pairs. There are 22 charged launches, including four replacement
+starts. Two finished games from interrupted pairs were superseded, and
+four attempts were interrupted. Independent replay awaits the full sample.
+The final score, interval and Elo estimate remain pending.
+
+The host's fifth sample in the next two-minute observation reported
+Spotlight at 129.0% of one core while both match slots were idle. The
+campaign and native runtime checks need a stable host window. The original
+holds and all valid attempts remain part of the qualification record.
+[Host receipts](../tools/research/validation/v2-stage-6/checks/host)
+
+The recovery uses the original slots. Their start ledgers, raw UCI clock
+records, compact PGNs and attempt IDs stay in owner-local
+`tmp/v2-stage-6/private/campaign`, with the matching frozen manifests in
+`tmp/v2-stage-6/private/frozen`. The remaining pairs use this same
+allocation. Future development requires separate opening families.
+[Recovery and output paths](../tools/research/validation/v2-stage-6/RUNBOOK.md#primary-campaign-and-recovery)
+
+## Verified checks and pending gates
+
+- Both Go modules passed normal tests, race tests and vet. The pinned
+  Stockfish rules tests passed. The existing 596-position independent
+  vectors passed legal move/tag, child FEN/hash, terminal status and
+  depth-two perft checks. Ordinary UCI signatures matched H5.
+- Controlled-clock pondering and seeded lifecycle checks passed. The
+  actual pinned offline lichess-bot client passed both ponder settings and
+  10 independently checked plies. The hit stayed on generation 3, with
+  4,096 nodes at completed depth 3 before the hit and 410,342 total nodes
+  at depth 7 after it. The miss, reconnect and teardown paths passed.
+- The 30-minute native M2 soak, controlled unloaded and defined contention
+  checks, and final practical-clock run await clean host time. Native
+  execution coverage is Darwin ARM64. Other native targets require
+  separate access and authorization.
+- The exact RC rebuilt on all six targets with CGO disabled. Its target
+  formats and hashes match the Stage 5 build coverage. The final v2.0
+  identity and six prepared distribution packages depend
+  on completion of the mandatory strength and runtime gates. The release
+  remains at the frozen RC identity. Publication readiness is pending.
+
+The first dispatch used 160.85 CPU-seconds and 90.16 occupied host-seconds
+on its outer receipt. The first resume added 377.38 CPU-seconds and 210.48
+occupied host-seconds. With the 64-start conservative fixture allowance,
+Stage 6 has charged 0.218 CPU-hours, 0.099 occupied benchmark host-hours
+and 86 starts. The project cumulative debit through this checkpoint is
+10.861 CPU-hours, 6.261 occupied benchmark host-hours and 3,744 starts.
+The ledger includes the early default-cache build failures, corrected
+workspace-cache builds and allowances of 120 CPU-seconds and approximately
+32 host-seconds for untimed setup and evidence processing. Idle host holds
+stay outside occupied time.
+[Checkpoint ledger and receipts](../tools/research/validation/v2-stage-6/checks)

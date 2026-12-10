@@ -2348,3 +2348,843 @@ The objective is to finish Stage 5 with the strongest responsibly qualified, rel
 Be ambitious where the evidence supports it and disciplined where release readiness requires it.
 
 #GOCOOKING
+
+<!-- Stage 6 starting commit a5f284a916ccaeef4d48c2fdb815bf398cb56a60 -->
+
+# Pandafish v2.0 — Stage 6: Final Independent Qualification, Distribution Packaging and Release Review
+
+Begin Stage 6, the final development and qualification stage of the Pandafish v2.0 project.
+
+This is a fresh Codex context using GPT-6.2-Sol at High reasoning effort.
+
+I explicitly authorize final independent competitive qualification, controlled access to the sealed Stage 6 opening schedule under the conditions below, local computation, runtime and integration testing, distribution packaging, release documentation, commits, pushing the dedicated branch and opening the Stage 6 pull request.
+
+I do not authorize release tagging, GitHub release publication, live deployment or subsequent engine development.
+
+## 1. Project context and final objective
+
+Pandafish v2.0 has completed its research, infrastructure, competitive development and feature-integration stages.
+
+Stage 4B established a substantial independent competitive improvement:
+
+- 78.39% over 192 games against original Pandafish v1.0 at 10+0.1, with a paired 95% interval of 72.92%–83.59%.
+- 80.47% over 256 games against the Stage 4 entry engine, with a paired 95% interval of 75.59%–85.16%.
+
+Stage 5 successfully implemented and independently qualified genuine default-disabled UCI pondering.
+
+The integrated release candidate retained the qualified H5 playing policy and scored 80.47% over 64 fresh games against original Pandafish v1.0, with a paired 95% interval of 71.09%–89.06%.
+
+The actual offline lichess-bot integration demonstrated genuine search continuity across ponderhit.
+
+Stage 6 is not another competitive development campaign.
+
+Its objectives are:
+
+1. Independently qualify the exact frozen release candidate against original Pandafish v1.0 using the previously sealed final opening schedule.
+2. Complete final correctness, reliability, clock, pondering, resource and runtime qualification.
+3. Prepare reproducible Pandafish v2.0 distribution packages for all six supported platforms.
+4. Prepare accurate release documentation, checksums, build provenance and a durable publication handoff.
+5. Submit the completed release for owner review.
+
+Do not pursue additional speculative search, evaluation or performance improvements.
+
+Protect the substantial competitive gains and qualified functionality already established.
+
+## 2. Establish repository context
+
+Verify that PR #49 has been merged and that current remote main contains the accepted Stage 5 implementation, release candidate and qualification evidence.
+
+Read:
+
+- AGENTS.md
+- PANDAFISH_V2_ROADMAP.md
+- PROMPTS.md
+- RELEASING.md
+- README.md
+- docs/RESEARCH_CHECKPOINT.md
+- docs/STAGE_2.md
+- docs/STAGE_3.md
+- docs/STAGE_4.md
+- docs/STAGE_4B.md
+- docs/STAGE_5.md
+- docs/ENGINE.md
+- Relevant benchmark, evidence, research and distribution documentation.
+
+Pay particular attention to:
+
+- tools/research/validation/v2-stage-5/CANDIDATE.md
+- tools/research/validation/v2-stage-5/RUNBOOK.md
+- tools/research/validation/v2-stage-5/PONDER.md
+- tools/research/validation/v2-stage-5/stage6-forecast.json
+- The original Stage 2 opening allocation and encrypted final schedule commitment.
+- The approved final statistical qualification protocol.
+
+Treat the accepted roadmap, Stage 5 handoff, candidate identity and Stage 6 runbook as authoritative.
+
+Create development/v2-stage-6 from verified merged main.
+
+Record the exact starting commit and this prompt in the existing prompt ledger.
+
+Reuse the established tooling, validation procedures and evidence infrastructure. Do not reconstruct completed research or unnecessarily repeat historical experiments.
+
+## 3. Freeze and reproduce the exact release candidate
+
+The authorized frozen playing commit is:
+
+f316477032f50615a445d3f40203fe8b895ebc07
+
+The frozen source tree is:
+
+a732e30e42d0a84b366e8bdb8e8e7a993df43fb9
+
+The incorporated chess backend tree is:
+
+193413bc24472ec97184d05c49efa98117f7dc6b
+
+The expected Darwin ARM64 executable SHA-256 is:
+
+20b950cb52a12376799162af1b05242a597d47c69f2cd91304166fa1a068932b
+
+The expected Linux ARM64 executable SHA-256 is:
+
+07e36c3fe255b4c1c36704799967da72cafccc39db2486bc864e00c3d5ed521b
+
+The qualified native tournament runner SHA-256 is:
+
+4b873764d1536963031fc17094fb2afd57c044aacf455d1f1a56e8e1556b4853
+
+The original Pandafish v1.0 source commit is:
+
+27a34937c2aaee23d6e22bf60cee9b0075c16ad6
+
+The original v1.0 native executable SHA-256 is:
+
+085346c77e8d4e0040a9002e4182714a9ff3cab950b6ed4e88b654ffa01624e3
+
+Verify these identities against the accepted Stage 5 handoff and actual repository state.
+
+Use the pinned Go 1.25.0 toolchain and established CGO-disabled reproducible build flags.
+
+Reproduce the frozen candidate, original reference and qualified runner from their exact source identities.
+
+Retain separate immutable executables and source exports.
+
+Confirm that the reviewed Stage 5 checkout preserves the frozen production playing source while including its accepted tests and evidence.
+
+Verify candidate UCI identity and settings before final qualification.
+
+The candidate advertises Pandafish v2.0-rc1, uses one search worker and defaults to Ponder=false.
+
+Do not modify its playing source before or during the final strength campaign.
+
+A binary identity mismatch, unexplained source discrepancy or material configuration difference blocks final dispatch until resolved.
+
+## 4. Preserve Pandafish's Go-native identity
+
+Pandafish must remain an entirely Go-native chess engine.
+
+All first-party engine, tooling, testing, benchmarking, research and fixture source must remain Go.
+
+Production builds must use CGO_ENABLED=0.
+
+Preserve the established custom Go tournament runner, research tools, chess backend and evidence infrastructure.
+
+Pinned external executables and the actual pinned external lichess-bot client remain permitted for independent development validation.
+
+Do not introduce foreign-language first-party source, embedded scripts, production dependencies on other chess engines or unnecessary replacement tooling.
+
+Use the existing Go tooling for deterministic execution, calculations, measurement, statistical aggregation, evidence processing and packaging where practical.
+
+Follow AGENTS.md and preserve the repository's existing engineering and documentation conventions.
+
+## 5. Computational authorization and protected reserves
+
+The authorized Stage 6 ceilings are:
+
+- 12 aggregate local CPU-hours.
+- 6 benchmark host wall-hours.
+- 1,200 charged starts.
+
+The cumulative project debit through Stage 5 is:
+
+- 10.643 aggregate CPU-hours.
+- 6.162 benchmark host-hours.
+- 3,658 charged starts.
+
+Verify these values against the actual accepted ledgers.
+
+Preserve the original overall project ceilings of:
+
+- 58 aggregate CPU-hours.
+- 30 benchmark host-hours.
+- 5,712 charged starts.
+
+The Stage 6 primary campaign reservation is:
+
+- Up to 9 aggregate CPU-hours.
+- Up to 4.5 benchmark host-hours.
+- Up to 960 charged starts.
+
+The campaign's charged-start allocation comprises:
+
+- 384 primary competitive launches.
+- 384 independent replays.
+- Up to 96 replacement launches.
+- A conservative allowance of up to 96 corresponding replacement replays.
+
+Preserve the remaining mandatory runtime and integration reservation of:
+
+- 3 aggregate CPU-hours.
+- 1.5 benchmark host-hours.
+- 240 charged starts.
+
+Verify the integrated candidate's forecast and actual host readiness before dispatch.
+
+The accepted Stage 5 forecast projects approximately 2.75 occupied host-hours and 5.17 aggregate CPU-hours for the campaign, including recovery.
+
+These are planning estimates, not guaranteed consumption.
+
+Preserve sufficient capacity for closing validation, release identity verification, recovery, evidence processing and required runtime checks.
+
+Account for all applicable fixture starts, independent replay, aborted attempts, superseded launches, recovery and substantial computational validation.
+
+Do not silently expand the authorized ceilings or use unassigned resources from earlier stages.
+
+Do not consume resources merely because they remain available.
+
+## 6. Controlled hardware preflight
+
+Use the qualified Apple Silicon M2 benchmark environment established during the earlier stages.
+
+Before the final campaign, verify:
+
+- The Mac is connected to AC power.
+- Low Power Mode is disabled.
+- No competing chess workloads are active.
+- Background macOS activity does not materially compromise controlled measurements.
+- The qualified two-slot match topology is available.
+- Engine and runner identities match their frozen digests.
+- Sufficient disk space, memory and computational capacity are available.
+- The host can remain awake throughout controlled execution.
+
+Follow the existing host qualification and recovery procedures.
+
+Do not terminate unrelated processes or alter system settings yourself.
+
+If Spotlight, media analysis or another material background workload interferes, preserve valid evidence and follow the established interruption procedure.
+
+Notify me if intervention is required.
+
+Use caffeinate as appropriate to prevent idle sleep during the authorized local qualification.
+
+Do not treat deliberately defined contention for runtime-safety testing as equivalent to uncontrolled competing workloads during the primary competitive campaign.
+
+## 7. Freeze the final protocol before unsealing the holdout
+
+The Stage 6 opening schedule was independently allocated and sealed during Stage 2.
+
+All 192 final opening families remain unplayed.
+
+The expected encrypted schedule SHA-256 is:
+
+586da557c45c548d95638102dc5519efbe8f1a63625199872bcf2f8c2eb6c9f1
+
+The expected plaintext commitment is:
+
+4cf0e7bf668be4d7be3d2c922591744d383a51cc5caea2a04eefd9b05e81c697
+
+The owner-local decryption key was preserved outside Git at:
+
+tmp/v2-stage-2/final-opening-key
+
+Verify these identities and paths against the accepted Stage 2 and Stage 5 records.
+
+Before accessing the plaintext schedule:
+
+- Verify the exact frozen candidate.
+- Verify the original v1.0 reference.
+- Verify the qualified runner.
+- Verify host readiness.
+- Freeze the complete match protocol.
+- Freeze the statistical decision rule.
+- Freeze resource limits and recovery procedures.
+- Verify the ciphertext commitment.
+- Record the complete pre-dispatch plan.
+
+This prompt explicitly authorizes controlled local use of the existing decryption key once those conditions are satisfied.
+
+Do not print, expose, commit, upload or unnecessarily duplicate the key.
+
+Use the existing authenticated decryption procedure and verify the resulting plaintext against its original commitment.
+
+Do not modify, filter, replace or selectively sample from the sealed final schedule.
+
+Do not reveal or use the opening families for tuning, candidate selection or any additional development purpose.
+
+The entire final schedule is dedicated to one prespecified independent qualification decision.
+
+If the key is missing, authentication fails or the plaintext commitment cannot be verified, report the blocker. Do not silently substitute a newly generated schedule.
+
+## 8. Execute the definitive independent strength comparison
+
+Run the exact final qualification campaign established by the roadmap and Stage 5 runbook.
+
+The primary comparison is:
+
+- Candidate: frozen Pandafish v2.0-rc1.
+- Reference: original published Pandafish v1.0.
+- Opening families: all 192 sealed families.
+- Games: 384.
+- Both colors played from each identical opening history.
+- Time control: 10 seconds plus 0.1 seconds increment per move.
+- One search worker per engine.
+- GOMAXPROCS=1 for the engine processes.
+- Pondering disabled.
+- Fresh engine processes per game.
+- Strict increment clock enforcement.
+- No competitive timing grace.
+- No opening books or tablebase assistance.
+- Qualified two-slot M2 topology.
+- Frozen engine, runner and schedule identities.
+
+Partition the original final schedule into two balanced 96-family shards according to the established procedure.
+
+Freeze both manifests before launching.
+
+Use the exact qualified runner and Stage 5 runbook commands, including the approved watchdog, CPU, wall, RSS and start limits.
+
+Do not introduce a different tournament runner or modify the frozen runner's behavior.
+
+Preserve full reproducibility, including exact commands, host description, source identities, binary hashes, schedule commitments and manifests.
+
+Require completion of the full prespecified sample.
+
+Do not stop early because the candidate appears to be winning decisively.
+
+Do not extend the sample because the result is weaker than expected.
+
+Do not inspect interim results for the purpose of modifying the candidate, altering the schedule or changing the qualification decision.
+
+Operational monitoring for faults, progress, clock safety, resource limits and host interruption remains permitted.
+
+## 9. Recovery and independent replay
+
+Follow the existing durable recovery procedure.
+
+If the host experiences a verified infrastructure interruption:
+
+- Preserve all valid completed pairs.
+- Preserve original manifests and journals.
+- Preserve genuine engine faults and their scored outcomes.
+- Account for superseded and replacement starts.
+- Resume only the affected work according to the approved runner semantics.
+- Do not replace genuine engine failures with fresh favorable results.
+- Do not reset the computational ledger.
+
+Do not restart a completed sample simply because its outcome is undesirable.
+
+Independently replay every counted primary game using the pinned Stockfish oracle and qualified increment-audit procedure.
+
+The pinned Stockfish executable SHA-256 is:
+
+dc2f18c34ae962dff591b66147d220ec06e61d756b93d8a4f5e04fd8e55c251f
+
+Verify legal moves, terminal outcomes, game history, repetition semantics, clock arithmetic, recorded results, pair completeness and applicable reliability conditions.
+
+Audit both shards independently.
+
+Preserve PGNs, compact game records, raw response evidence, recovery records and the original attempt identities.
+
+Require complete and auditable primary evidence.
+
+Unexplained missing games, unresolved clock discrepancies, invalid replay or material reliability defects block qualification.
+
+## 10. Apply the prespecified statistical decision
+
+Aggregate the five outcome bins from both disjoint 96-family shards into one 192-pair primary sample.
+
+Use the exact approved pair-aware statistical method, including the existing conservative fallback when applicable.
+
+Report:
+
+- Number of scheduled and completed opening pairs.
+- Number of counted games.
+- Wins, draws and losses.
+- All five pair outcome bins.
+- Observed candidate score.
+- Two-sided paired 95% interval.
+- Relative logistic Elo estimate and transformed interval where finite.
+- Unfinished games.
+- Engine faults and forfeits.
+- Superseded and replacement attempts.
+- Independent replay status.
+- Clock and resource evidence.
+- Statistical method and assumptions.
+
+The mandatory strength qualification gate is:
+
+- All 192 prescribed pairs completed.
+- All 384 counted games independently replayed.
+- Observed candidate score of at least 55%.
+- Lower bound of the paired two-sided 95% score interval above 50%.
+- All applicable reliability and correctness requirements satisfied.
+
+Do not weaken this gate.
+
+Do not pool Stage 4B or Stage 5 results into the final sample.
+
+Report historical development results separately as supporting context.
+
+Do not characterize the estimated relative Elo gain as an absolute Lichess rating prediction.
+
+If final qualification fails or remains inconclusive, preserve the complete evidence and report the release gate as blocked.
+
+The holdout remains spent after use.
+
+Do not tune the candidate against these results or conduct a second primary campaign without separate owner authorization and a new independent allocation.
+
+## 11. Complete final correctness and regression verification
+
+Run the applicable comprehensive validation suites from the reviewed repository state.
+
+Include:
+
+- Normal tests in both Go modules.
+- Race tests in both Go modules.
+- Vet checks in both Go modules.
+- Pure-Go native builds.
+- Independent Stockfish rules validation.
+- Existing independent 596-position legality and transition coverage.
+- Repetition and draw handling.
+- Perft and terminal-state correctness.
+- Search cancellation and ownership.
+- UCI protocol behavior.
+- Ordinary-search regression.
+- Tournament runner recovery.
+- Evidence and provenance audits.
+
+Verify that the exact qualified production candidate remains consistent with its frozen playing source.
+
+Preserve all historical records and original evidence inventories.
+
+Do not rewrite historical benchmark labels or regenerate previous observations to hide differences.
+
+Where a routine verification fails because of an actual environment or test-harness issue, preserve the initial failure, diagnose it and record any justified correction.
+
+A necessary production playing-source correction requires separate owner authorization and an appropriate new qualification plan.
+
+Do not silently alter the playing engine after final competitive qualification.
+
+## 12. Final genuine pondering qualification
+
+Genuine default-disabled UCI pondering is a mandatory Pandafish v2.0 release feature.
+
+Retain the Stage 5 implementation and complete the required final qualification checks.
+
+Verify on the frozen candidate:
+
+- Ponder defaults to false.
+- No unsolicited speculative work occurs during ordinary default usage.
+- Explicit go ponder performs real search work.
+- Ponderhit continues the same active search generation.
+- Completed search work, accumulated nodes and valid search state remain available.
+- Ordinary clock charging begins at receipt of ponderhit.
+- Legal predicted opponent replies are emitted where available.
+- Incorrect predictions stop and drain correctly.
+- Position replacement suppresses stale results.
+- Parked workers remain efficient.
+- Cancellation and teardown remain responsive.
+- Bestmove publication remains exactly once.
+- Ordinary-search behavior remains qualified.
+
+Use the established controlled-clock, seeded lifecycle, race and native validation infrastructure.
+
+Reproduce relevant mandatory Stage 5 checks on the exact final candidate without unnecessarily recreating the entire historical development campaign.
+
+Preserve the distinction between functional protocol qualification and measured competitive benefit from enabling pondering.
+
+Do not claim that pondering improves playing strength by a particular amount unless supported by separate competitive evidence.
+
+Keep pondering disabled during the primary final strength match.
+
+## 13. Native M2 sustained runtime and clock qualification
+
+Complete the roadmap's required 30-minute native M2 search and idle soak.
+
+Use a defined, reproducible workload appropriate to the accepted engine.
+
+Include relevant active-search, ordinary idle, pondering, parked-worker, cancellation and lifecycle transitions.
+
+Measure and record:
+
+- CPU utilization.
+- Sampled RSS and memory behavior.
+- Goroutine and process stability.
+- Idle and parked CPU consumption.
+- Search throughput.
+- Ping and stop latency.
+- Worst observed latency.
+- Cancellation behavior.
+- Process exits or failures.
+- Relevant thermal and sustained-load observations where available.
+
+Test unloaded operation and the documented defined shared-host contention profile.
+
+Preserve the established latency and resource qualification targets.
+
+Complete bounded native 3+2 and qualified low-clock checks with pondering enabled and disabled.
+
+Verify both colors and independently replay applicable games.
+
+Record actual clock margins and flag outcomes.
+
+The historical 80 ms + 5 ms profile remains outside the qualified operating envelope. Do not misrepresent that limitation.
+
+The controlled 0–10 ms boundary tests establish functional handling of those inputs, not arbitrary real-time scheduling guarantees.
+
+Diagnose material failures before declaring the runtime gate passed.
+
+Do not treat passing average measurements as sufficient when unexplained genuine clock or lifecycle failures remain.
+
+## 14. Final actual lichess-bot compatibility
+
+Use the pinned actual external lichess-bot client and dependency identities established in Stage 5.
+
+Run the required credential-free offline compatibility checks on the exact final candidate.
+
+Cover:
+
+- Initial ordinary move behavior.
+- Legal predicted opponent replies.
+- Subsequent ponder search.
+- Genuine hit continuation.
+- Miss stop and drain.
+- Actual-position reconstruction.
+- Clock propagation.
+- Reconnect behavior.
+- Teardown.
+- Ponder-disabled control.
+
+Preserve wire evidence, legality checks and observed resource behavior.
+
+Keep first-party validation and orchestration source Go.
+
+Do not access API tokens, private production configurations or live accounts.
+
+Do not start live Lichess games.
+
+Do not substitute a simplified UCI peer for the actual pinned client when reporting real-client compatibility.
+
+## 15. Platform coverage and distribution requirements
+
+Preserve all six established distribution targets:
+
+- Darwin ARM64.
+- Darwin AMD64.
+- Linux ARM64.
+- Linux AMD64.
+- Windows ARM64.
+- Windows AMD64.
+
+Build using CGO_ENABLED=0 and the established reproducible production flags.
+
+Verify that the final source builds successfully for every target.
+
+Native execution qualification in this stage is authorized on the local Darwin ARM64 M2 only.
+
+Do not access or modify my Raspberry Pi systems, connect over SSH or perform production deployment.
+
+Native Raspberry Pi runtime validation requires separate owner authorization.
+
+Clearly distinguish:
+
+- Native runtime validation.
+- Cross-build success.
+- Package structural verification.
+- Native platform tests that remain pending.
+
+The absence of separately authorized native Pi or Windows runtime testing must not be disguised as completed platform qualification.
+
+Prepare deployment and native smoke-test instructions appropriate to the supported platforms, particularly Linux ARM64 Raspberry Pi.
+
+Preserve standard chess support and existing UCI integration requirements.
+
+Do not introduce additional variants, parallel search, external evaluation networks or new runtime dependencies.
+
+## 16. Prepare the final v2.0 release identity
+
+After the exact frozen v2.0-rc1 candidate passes the final independent strength and mandatory runtime gates, prepare the final v2.0 production identity according to RELEASING.md.
+
+Version-only and release-documentation changes are authorized.
+
+Update the appropriate:
+
+- UCI identity from Pandafish v2.0-rc1 to Pandafish v2.0.
+- Handshake expectations.
+- README version and completed milestone.
+- Example configuration greetings.
+- Installation instructions.
+- Benchmark examples for using v2.0 as the future reference.
+- Release documentation.
+- Completed roadmap and research checkpoint.
+
+Do not make playing-policy changes while preparing the final version identity.
+
+Prove that the difference between the qualified RC and final release source is restricted to authorized identity, documentation, packaging and corresponding non-playing validation changes.
+
+Verify normalized production-source parity, fixed-work search parity, UCI behavior and actual client compatibility between the qualified RC and the final version-only rebuild.
+
+Include applicable move, score, completed-depth, node and principal-variation comparisons.
+
+Preserve exact identities for both the tested RC binary and the final release binary.
+
+Do not relabel RC benchmark evidence as if it had been generated by the differently hashed final release executable.
+
+A material playing change requires separate authorization and an appropriate independent qualification plan.
+
+Do not proceed with publication preparations as if such a change were equivalent to a version-only rebuild.
+
+## 17. Prepare reproducible distribution packages
+
+Follow the existing Pandafish release conventions.
+
+Prepare the six platform archives locally:
+
+- tar.gz archives for macOS and Linux.
+- zip archives for Windows.
+
+Include the correct platform executable, LICENSE and THIRD_PARTY_NOTICES.md in every archive.
+
+Preserve existing naming conventions where applicable.
+
+Generate:
+
+- SHA256SUMS.
+- build-manifest.json.
+- Reproducible source and toolchain identity records.
+- Per-target binary and archive hashes.
+- Appropriate package verification evidence.
+
+Verify:
+
+- Correct executable architecture and target.
+- Archive integrity.
+- Required license and notice files.
+- Correct executable names.
+- Version identity.
+- Absence of credentials, private configuration files or unrelated artifacts.
+- Consistency between the manifest and actual prepared assets.
+- Reproducibility under the documented build procedure.
+
+Native-smoke the local Darwin ARM64 distribution executable.
+
+Do not claim native execution of cross-built targets.
+
+Keep compiled binaries and distribution archives outside Git according to the existing repository policy.
+
+Preserve the exact local artifact paths and checksums in the publication handoff.
+
+Do not upload assets to GitHub or publish a release during Stage 6.
+
+## 18. Prepare accurate release documentation
+
+Prepare the complete proposed Pandafish v2.0 release notes and benchmark summaries.
+
+The release should clearly describe:
+
+- Substantial competitive improvement over Pandafish v1.0.
+- Independently verified final strength results.
+- Improved history-based ordering and guarded reductions.
+- Contextual tapered positional evaluation.
+- Genuine default-disabled UCI pondering.
+- Correctness and search-session lifecycle improvements.
+- Improved Go-native tournament and research infrastructure.
+- Strict increment clocks.
+- Independent replay and durable tournament recovery.
+- Supported distribution platforms.
+- Practical clock and resource behavior.
+- Known limitations and pending native platform coverage.
+
+Use the actual final Stage 6 results, not anticipated values.
+
+Include the required benchmark table structure from RELEASING.md.
+
+Report the exact tested candidate identity, games, opponents, clock settings, results, paired statistical interval and applicable reliability outcomes.
+
+Report Stage 4B and Stage 5 results as separate supporting evidence.
+
+Where useful, include the existing descriptive comparisons against Pandatran and Pandamizu with their sample sizes, uncertainty and configuration caveats.
+
+Do not initiate additional optional external-opponent campaigns merely to embellish the release notes.
+
+Do not imply that Pandafish has surpassed Pandatran or Pandamizu when the available evidence does not establish that.
+
+Do not equate controlled relative Elo with absolute online rating.
+
+Keep the main README concise and link to detailed benchmark and research records.
+
+Use neutral, factual engineering prose.
+
+Preserve all repository wording rules, including the prohibition on the word “maintainer” in PR and release titles or descriptions.
+
+Run the established wording and documentation provenance checks.
+
+## 19. Close the v2.0 research project cleanly
+
+Update the roadmap, research checkpoint, experiment records, supporting documentation and prompt ledger to reflect the completed qualification.
+
+Preserve:
+
+- All historical unsuccessful and inconclusive experiments.
+- Original benchmark identities and gates.
+- Raw evidence.
+- Opening consumption records.
+- Independent qualification evidence.
+- Document provenance transitions.
+- Computational ledgers.
+- Rejected experimental source.
+- Known limitations.
+
+Record the complete cumulative v2.0 project resource consumption.
+
+Distinguish competitive games from replay, fixture and superseded-start charges.
+
+Explicitly mark the final qualification families as consumed after the campaign.
+
+Do not make them available for subsequent development or confirmation.
+
+Establish the qualified v2.0 release as the future competitive reference once publication is separately authorized.
+
+Document a concise future research entry point for potential v2.x or v3.0 development.
+
+Preserve high-value unresolved research directions, including search efficiency, evaluation efficiency, conversion, practical time management and experimentally supported opportunities.
+
+Record that future development can reuse the qualified Go tournament infrastructure and successful Stage 4B research methodology.
+
+Do not begin future research, implement additional features or launch a new competitive campaign.
+
+## 20. Prepare the publication and deployment handoff
+
+Prepare a durable Stage 6 handoff and release publication runbook.
+
+Include:
+
+- Final Stage 6 gate status.
+- Exact frozen RC source and binary identities.
+- Final version-only release source and binary identities.
+- Complete held-out strength results.
+- Statistical decision and interpretation.
+- Independent replay and reliability outcomes.
+- Final pondering qualification.
+- Actual offline lichess-bot compatibility.
+- Native runtime and soak results.
+- Practical clock qualification.
+- Resource measurements.
+- All six platform build identities.
+- Distribution archive paths and SHA-256 checksums.
+- Build-manifest location.
+- Proposed GitHub release notes.
+- Final project resource consumption.
+- Opening consumption status.
+- Pending platform runtime checks.
+- Known limitations.
+- Exact publication and verification steps.
+
+The publication procedure must allow a fresh Codex context to verify the merged release source and prepared packages, create the annotated v2.0 tag, publish the GitHub release and verify the uploaded assets after separate owner authorization.
+
+Follow the existing release-title convention documented in RELEASING.md.
+
+Do not publish anything yourself during Stage 6.
+
+Prepare concise future Raspberry Pi installation and native runtime smoke instructions without accessing or modifying any Raspberry Pi system.
+
+Publication and deployment remain separate operations.
+
+## 21. Explicit release gate
+
+Stage 6 is successful only when:
+
+1. The frozen release candidate passes the complete prespecified 192-pair, 384-game independent final strength qualification.
+2. Every counted primary game independently replays.
+3. Required correctness and reliability checks pass.
+4. Genuine default-disabled pondering remains independently qualified.
+5. Mandatory native M2 runtime and clock checks pass.
+6. Required actual offline lichess-bot compatibility checks pass.
+7. Both Go modules pass applicable normal, race and vet checks.
+8. All six pure-Go distribution targets build successfully.
+9. The final v2.0 version-only release identity is proven equivalent to the qualified playing candidate.
+10. Distribution packages, checksums, manifests and release documentation are prepared and verified.
+11. The cumulative evidence, provenance and computational ledgers are accurate.
+12. All work remains within the authorized Stage 6 and overall project resource ceilings.
+
+Clearly identify native runtime checks on additional platforms that remain pending separate authorization.
+
+Do not weaken the gate to obtain a release.
+
+If any required condition remains unresolved, report Stage 6 as blocked or incomplete.
+
+Preserve the candidate, evidence and precise blocker for owner review.
+
+## 22. Owner review and final boundaries
+
+Commit the authorized changes.
+
+Push development/v2-stage-6.
+
+Open one focused pull request against main.
+
+Provide a concise completion report containing:
+
+- PR link.
+- Explicit Stage 6 gate status.
+- Final independent competitive results.
+- Relative Elo estimate and uncertainty.
+- Correctness and reliability findings.
+- Pondering qualification.
+- Native runtime and clock results.
+- Distribution coverage.
+- Final v2.0 source and artifact identities.
+- Prepared release assets.
+- Stage 6 and cumulative computational consumption.
+- Remaining limitations.
+- Publication readiness.
+
+Do not merge the pull request.
+
+Do not create or push the v2.0 tag.
+
+Do not create or publish the GitHub release.
+
+Do not upload distribution assets.
+
+Do not start live Lichess games.
+
+Do not access or modify production Raspberry Pi systems.
+
+Do not deploy the engine.
+
+Do not begin Pandafish v2.x or v3.0 development.
+
+Stop at the final Stage 6 owner review gate.
+
+## Final direction
+
+This is the culmination of the Pandafish v2.0 development project.
+
+The earlier stages established rigorous research infrastructure, and Stage 4B demonstrated the value of ambitious competitive development through substantial independently measured strength gains.
+
+Stage 5 delivered genuine pondering and preserved those gains in an exact frozen release candidate.
+
+Stage 6 must now establish the final independent evidence and prepare a reliable, reproducible, honestly documented release.
+
+Be autonomous, thorough and disciplined.
+
+Protect the frozen candidate.
+
+Complete the entire prespecified qualification.
+
+Do not chase additional strength improvements.
+
+Deliver a Pandafish v2.0 release that is demonstrably stronger, technically sound, entirely Go-native and ready for owner-approved publication.
+
+#GOCOOKING
