@@ -1,7 +1,12 @@
 # Engine behavior and limits
 
-Pandafish v1.0 implements standard chess and UCI. Strength remains limited by
-its simple evaluator and bounded search.
+Pandafish v2.0 implements standard chess and UCI with one search worker,
+history-based move ordering, guarded reductions and contextual tapered
+evaluation. The first sections preserve the v1.0 architecture description.
+The [Stage 4B playing baseline](#independently-qualified-stage-4b-playing-baseline)
+and [UCI pondering](#v2-pondering-plan) describe the v2 additions.
+The M2 deployment qualification used the natural Go runtime default with
+`GOMAXPROCS` unset. [Runtime and clock evidence](STAGE_6.md#sustained-native-runtime-disposition)
 
 The engine code is in `main.go`, `limits.go`, `iterative.go`, `search.go`,
 `transposition.go`, `search_context.go`, `search_moves.go`, `main_move_picker.go`,
@@ -77,7 +82,7 @@ other released search rules remain unchanged. See the
 
 ## Independently qualified Stage 4B playing baseline
 
-The v2 development engine uses a contextual tapered classical
+The v2.0 playing engine uses a contextual tapered classical
 evaluation. The 24-point phase combines remaining knights, bishops,
 rooks and queens. Middlegame and endgame material and placement
 terms share this phase with occupancy-dependent bonuses. In

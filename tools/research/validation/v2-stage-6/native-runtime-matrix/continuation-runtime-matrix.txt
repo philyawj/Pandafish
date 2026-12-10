@@ -1,0 +1,12 @@
+=== RUN   TestStage6RuntimeSchedulingMatrix
+    stage6_runtime_diagnosis_test.go:95: profile=1 effective=1 trace=false ping p99=50.190334ms stop p99=39.410291ms
+    stage6_runtime_diagnosis_test.go:95: profile=2 effective=2 trace=false ping p99=25.081375ms stop p99=159.291µs
+    stage6_runtime_diagnosis_test.go:95: profile=default effective=8 trace=false ping p99=114.458µs stop p99=181.833µs
+    stage6_runtime_diagnosis_test.go:95: profile=default effective=8 trace=true ping p99=713.167µs stop p99=175.083µs
+    stage6_runtime_diagnosis_test.go:95: profile=2 effective=2 trace=true ping p99=25.129042ms stop p99=204.75µs
+    stage6_runtime_diagnosis_test.go:95: profile=1 effective=1 trace=true ping p99=64.350416ms stop p99=64.38375ms
+--- PASS: TestStage6RuntimeSchedulingMatrix (121.37s)
+PASS
+real 121.76
+user 95.31
+sys 4.27

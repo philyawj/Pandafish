@@ -1,23 +1,24 @@
 # Pandafish
 
-Pandafish v1.0 is a standard-chess engine written entirely in Go. It speaks
+Pandafish v2.0 is a standard-chess engine written entirely in Go. It speaks
 [UCI](docs/ENGINE.md) and chooses moves with time-aware iterative deepening,
-alpha-beta search and bounded quiescence. A simple material/placement evaluator
-and targeted mating-threat verification guide its decisions.
+alpha-beta search, history-based move ordering and contextual positional
+evaluation. It uses one search worker and supports UCI pondering, disabled
+by default.
 
-## Download v1.0
+## Download v2.0
 
-Download the archive for the operating system and processor from the
-[v1.0 release](https://github.com/philyawj/Pandafish/releases/tag/v1.0).
+After publication, download the archive for the operating system and processor from the
+[v2.0 release](https://github.com/philyawj/Pandafish/releases/tag/v2.0).
 
 | Platform | Processor | Download |
 | --- | --- | --- |
-| macOS | Apple silicon (M1 or newer) | [darwin-arm64](https://github.com/philyawj/Pandafish/releases/download/v1.0/Pandafish-v1.0-darwin-arm64.tar.gz) |
-| macOS | Intel | [darwin-amd64](https://github.com/philyawj/Pandafish/releases/download/v1.0/Pandafish-v1.0-darwin-amd64.tar.gz) |
-| Linux | x64 | [linux-amd64](https://github.com/philyawj/Pandafish/releases/download/v1.0/Pandafish-v1.0-linux-amd64.tar.gz) |
-| Linux | ARM64 | [linux-arm64](https://github.com/philyawj/Pandafish/releases/download/v1.0/Pandafish-v1.0-linux-arm64.tar.gz) |
-| Windows | x64 | [windows-amd64](https://github.com/philyawj/Pandafish/releases/download/v1.0/Pandafish-v1.0-windows-amd64.zip) |
-| Windows | ARM64 | [windows-arm64](https://github.com/philyawj/Pandafish/releases/download/v1.0/Pandafish-v1.0-windows-arm64.zip) |
+| macOS | Apple silicon (M1 or newer) | [darwin-arm64](https://github.com/philyawj/Pandafish/releases/download/v2.0/Pandafish-v2.0-darwin-arm64.tar.gz) |
+| macOS | Intel | [darwin-amd64](https://github.com/philyawj/Pandafish/releases/download/v2.0/Pandafish-v2.0-darwin-amd64.tar.gz) |
+| Linux | x64 | [linux-amd64](https://github.com/philyawj/Pandafish/releases/download/v2.0/Pandafish-v2.0-linux-amd64.tar.gz) |
+| Linux | ARM64 | [linux-arm64](https://github.com/philyawj/Pandafish/releases/download/v2.0/Pandafish-v2.0-linux-arm64.tar.gz) |
+| Windows | x64 | [windows-amd64](https://github.com/philyawj/Pandafish/releases/download/v2.0/Pandafish-v2.0-windows-amd64.zip) |
+| Windows | ARM64 | [windows-arm64](https://github.com/philyawj/Pandafish/releases/download/v2.0/Pandafish-v2.0-windows-arm64.zip) |
 
 Extract the archive. On macOS/Linux, open a terminal in the extracted directory
 and run `./pandafish`; on Windows, run `.\pandafish.exe` from PowerShell.
@@ -82,17 +83,16 @@ configuration stay outside Git.
 
 ## Milestones and plans
 
-**v1.0 remains the stable release and the primary reference for v2.0.**
-The milestone closed the earlier engine research program. The
-[v2 roadmap](PANDAFISH_V2_ROADMAP.md) specifies separately authorized stages
-and their review gates. The [research checkpoint](docs/RESEARCH_CHECKPOINT.md)
-records the accepted baseline and current Stage 5 work.
+**v2.0 completes the independently qualified v2 engine project.** It
+improves play over the original v1.0 and adds genuine default-disabled
+pondering. The final held-out match, runtime profile and platform
+coverage are described in the [Stage 6 qualification](docs/STAGE_6.md).
+The [roadmap](PANDAFISH_V2_ROADMAP.md) and
+[research checkpoint](docs/RESEARCH_CHECKPOINT.md) preserve the stage outcomes
+and the entry point for future research.
 
-The release includes bounded queen-contact threat defense. Its standard screen
-passes the project's practical gate, but the small lead does not establish a
-reliable general strength or Elo gain. Full evidence and limitations remain in
-the [research report](tools/benchmark/research/v0.24-contact-threat/README.md).
-Earlier milestones are preserved in [version history](docs/HISTORY.md).
+Earlier milestones and their evidence are preserved in
+[version history](docs/HISTORY.md).
 
 Pandafish uses the [MIT License](LICENSE). The chess library's license is in
 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). Both notices accompany releases.

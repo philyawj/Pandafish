@@ -2,7 +2,7 @@
 
 Bug reports, suggestions and focused pull requests are welcome.
 
-The [README](README.md#milestones-and-plans) describes the stable v1.0
+The [README](README.md#milestones-and-plans) describes the qualified v2.0
 milestone. The [v2 roadmap](PANDAFISH_V2_ROADMAP.md) defines the controlled
 stages and owner review gates. The [version history](docs/HISTORY.md)
 preserves earlier milestones. Discuss larger changes outside that stage

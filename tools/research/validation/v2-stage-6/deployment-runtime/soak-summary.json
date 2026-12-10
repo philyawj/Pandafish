@@ -1,0 +1,128 @@
+{
+  "peak_rss_kib": 16080,
+  "cpu_by_phase": [
+    {
+      "phase": "idle",
+      "min": 0.02154120144670473,
+      "max": 0.23637932014445068
+    },
+    {
+      "phase": "ordinary",
+      "min": 96.84180531929138,
+      "max": 97.07183471096474
+    },
+    {
+      "phase": "parked",
+      "min": 0.0215359623314287,
+      "max": 0.23636919426288605
+    },
+    {
+      "phase": "ponder",
+      "min": 97.23481103146699,
+      "max": 97.53732909740147
+    }
+  ],
+  "nodes_per_second": {
+    "min": 1237553.0368313307,
+    "max": 1393051.091867878
+  },
+  "stops": {
+    "cycle": 1,
+    "elapsed_ns": 648250,
+    "pre_handler_ns": 41000,
+    "handler_to_output_ns": 602000,
+    "output_to_reader_ns": 5000
+  },
+  "goroutine_samples": [
+    {
+      "ElapsedMS": 0,
+      "Live": 1
+    },
+    {
+      "ElapsedMS": 120000,
+      "Live": 16
+    },
+    {
+      "ElapsedMS": 240012,
+      "Live": 16
+    },
+    {
+      "ElapsedMS": 360013,
+      "Live": 16
+    },
+    {
+      "ElapsedMS": 480022,
+      "Live": 16
+    },
+    {
+      "ElapsedMS": 600026,
+      "Live": 15
+    },
+    {
+      "ElapsedMS": 720034,
+      "Live": 16
+    },
+    {
+      "ElapsedMS": 840038,
+      "Live": 16
+    },
+    {
+      "ElapsedMS": 960049,
+      "Live": 15
+    },
+    {
+      "ElapsedMS": 1080054,
+      "Live": 16
+    },
+    {
+      "ElapsedMS": 1200058,
+      "Live": 16
+    },
+    {
+      "ElapsedMS": 1320069,
+      "Live": 15
+    },
+    {
+      "ElapsedMS": 1440076,
+      "Live": 16
+    },
+    {
+      "ElapsedMS": 1560089,
+      "Live": 16
+    },
+    {
+      "ElapsedMS": 1680098,
+      "Live": 15
+    },
+    {
+      "ElapsedMS": 1800109,
+      "Live": 16
+    }
+  ],
+  "hit_charge_ms": {
+    "min": 95.016875,
+    "max": 95.022458
+  },
+  "processes": [
+    {
+      "exit": "exit status 0",
+      "forced": false,
+      "cpu_seconds": 931.131842,
+      "uci_identity": [
+        "id name Pandafish v2.0-rc1",
+        "id author philyawj",
+        "option name Ponder type check default false"
+      ]
+    },
+    {
+      "exit": "exit status 0",
+      "forced": false,
+      "cpu_seconds": 934.042635,
+      "uci_identity": [
+        "id name Pandafish v2.0-rc1",
+        "id author philyawj",
+        "option name Ponder type check default false"
+      ]
+    }
+  ]
+}

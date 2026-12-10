@@ -259,3 +259,18 @@ change requires a new approved candidate and untouched confirmation allocation.
 distribution checks pass. Record actual platform and hosted-check coverage.
 The owner controls merge, tagging, release publication and any separate
 deployment. An incomplete required gate leaves an RC or blocked review.
+
+The exact RC completed all 192 final pairs, passed independent replay and
+passed the strength gate. M2 runtime and clock qualification passed with
+the predeclared deployment default and one chess search worker. The
+version-only v2.0 rebuild and verified distribution are ready for owner
+review. The full final allocation is consumed.
+[Stage 6 qualification and limitations](docs/STAGE_6.md)
+
+Future separately authorized research can start with the verified playing
+baseline after v2.0 publication, the independent Go tournament and replay tooling, and the
+preregistered package and confirmation methods used in Stage 4B. Preserve
+search and evaluation efficiency, conversion and practical time management
+as separate measurable directions. Prior successful mechanisms and adverse
+cases provide development evidence. Use fresh confirmation families and a
+new budget when testing any change.

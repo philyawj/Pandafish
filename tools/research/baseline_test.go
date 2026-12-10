@@ -11,17 +11,41 @@ import (
 
 // TestNativeBaseline captures stable UCI fields without timing or NPS.
 func TestNativeBaseline(t *testing.T) {
-	testNativeBaseline(t, false)
+	testNativeBaseline(t, nativeParityOptions{})
 }
 
 func TestNativePonderOrdinaryParity(t *testing.T) {
 	if os.Getenv("PANDAFISH_STAGE5_PARITY") != "1" {
 		t.Skip("set PANDAFISH_STAGE5_PARITY for H5 versus pondering integration")
 	}
-	testNativeBaseline(t, true)
+	testNativeBaseline(t, nativeParityOptions{candidateName: "Pandafish v2.0-rc1", candidateAddsPonder: true})
 }
 
-func testNativeBaseline(t *testing.T, allowPonder bool) {
+func TestNativeReleaseVersionParity(t *testing.T) {
+	if os.Getenv("PANDAFISH_RELEASE_PARITY") != "1" {
+		t.Skip("set PANDAFISH_RELEASE_PARITY for the version-only release comparison")
+	}
+	testNativeBaseline(t, nativeParityOptions{baselineName: "Pandafish v2.0-rc1", candidateName: "Pandafish v2.0"})
+}
+
+func TestNativeDeploymentRuntimeParity(t *testing.T) {
+	profile := os.Getenv("PANDAFISH_DEPLOYMENT_PARITY")
+	if profile == "" {
+		t.Skip("set PANDAFISH_DEPLOYMENT_PARITY for fixed-work deployment comparison")
+	}
+	if profile != "default" && profile != "2" {
+		t.Fatalf("unknown deployment runtime profile %q", profile)
+	}
+	testNativeBaseline(t, nativeParityOptions{baselineName: "Pandafish v2.0-rc1", candidateName: "Pandafish v2.0-rc1", runtimeProfile: profile})
+}
+
+type nativeParityOptions struct {
+	baselineName, candidateName string
+	candidateAddsPonder         bool
+	runtimeProfile              string
+}
+
+func testNativeBaseline(t *testing.T, options nativeParityOptions) {
 	t.Helper()
 	base, candidate := os.Getenv("PANDAFISH_BASELINE"), os.Getenv("PANDAFISH_COMPARE")
 	if base == "" || candidate == "" {
@@ -46,6 +70,16 @@ func testNativeBaseline(t *testing.T, allowPonder bool) {
 	var transcript []string
 	compare := func(path string, candidate bool) []signature {
 		t.Helper()
+		if options.runtimeProfile != "" {
+			t.Setenv("GOMAXPROCS", "1")
+			if candidate && options.runtimeProfile == "default" {
+				if err := os.Unsetenv("GOMAXPROCS"); err != nil {
+					t.Fatal(err)
+				}
+			} else if candidate {
+				t.Setenv("GOMAXPROCS", options.runtimeProfile)
+			}
+		}
 		e, err := startEngine(path, nil)
 		if err != nil {
 			t.Fatal(err)
@@ -54,8 +88,15 @@ func testNativeBaseline(t *testing.T, allowPonder bool) {
 		if name == "" {
 			name = e.name
 		}
-		if name != e.name && !(allowPonder && candidate && e.name == "Pandafish v2.0-rc1") {
-			t.Fatalf("UCI name got %q want %q", e.name, name)
+		wantName := options.baselineName
+		if candidate && options.candidateName != "" {
+			wantName = options.candidateName
+		}
+		if wantName == "" {
+			wantName = name
+		}
+		if wantName != e.name {
+			t.Fatalf("UCI name got %q want %q", e.name, wantName)
 		}
 		send := func(line string) {
 			if err := e.send(line); err != nil {
@@ -79,21 +120,21 @@ func testNativeBaseline(t *testing.T, allowPonder bool) {
 		foundPonderOption := false
 		for {
 			line := read()
-			if allowPonder && candidate {
-				if line == "option name Ponder type check default false" {
-					foundPonderOption = true
+			if line == "option name Ponder type check default false" {
+				foundPonderOption = true
+				if candidate && options.candidateAddsPonder {
 					continue
 				}
-				if strings.HasPrefix(line, "id name ") {
-					line = "id name " + name
-				}
+			}
+			if candidate && options.candidateName != "" && strings.HasPrefix(line, "id name ") {
+				line = "id name " + name
 			}
 			wire = append(wire, line)
 			if line == "uciok" {
 				break
 			}
 		}
-		if allowPonder && candidate && !foundPonderOption {
+		if (options.baselineName != "" || candidate && options.candidateAddsPonder) && !foundPonderOption {
 			t.Fatal("missing default-disabled Ponder option")
 		}
 		send("position startpos")
@@ -151,8 +192,14 @@ func testNativeBaseline(t *testing.T, allowPonder bool) {
 		t.Errorf("signatures differ:\nreference %+v\ncomparison %+v", want, got)
 	}
 	if out := os.Getenv("PANDAFISH_SIGNATURES"); out != "" {
-		data, err := json.MarshalIndent(map[string]any{"uci_name": name, "transcript": transcript,
-			"signatures": want, "match": reflect.DeepEqual(want, got)}, "", "  ")
+		receipt := map[string]any{"uci_name": name, "transcript": transcript, "signatures": want, "match": reflect.DeepEqual(want, got)}
+		if options.baselineName != "" {
+			receipt["compared_uci_name"] = options.candidateName
+		}
+		if options.runtimeProfile != "" {
+			receipt["baseline_gomaxprocs"], receipt["compared_gomaxprocs"] = "1", options.runtimeProfile
+		}
+		data, err := json.MarshalIndent(receipt, "", "  ")
 		if err != nil {
 			t.Fatal(err)
 		}

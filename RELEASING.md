@@ -6,6 +6,8 @@ and benchmark evidence together. Run commands from the repository root.
 For v2 use the [stage gates](PANDAFISH_V2_ROADMAP.md#six-stages) and
 [held-out protocol](tools/benchmark/README.md#v2-qualification-protocol).
 The v1 comparison and smoke commands below preserve the historical profile.
+The [v2.0 publication handoff](tools/research/validation/v2-stage-6/HANDOFF.md)
+records the exact v2.0 build and its verification procedure.
 The owner reviews and merges each stage and authorizes tagging, publication
 and deployment separately. A documentation-only stage uses provenance and
 diff checks appropriate to that stage.

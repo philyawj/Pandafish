@@ -1,0 +1,13 @@
+=== RUN   TestActualClientPonder
+=== RUN   TestActualClientPonder/ponder=false
+    ponder_fixture_test.go:41: enabled=false streams=1 independently legal plies=3 history=b1c3 a7a5 e2e4
+=== RUN   TestActualClientPonder/ponder=true
+    ponder_fixture_test.go:41: enabled=true streams=2 independently legal plies=7 history=b1c3 a7a5 e2e4 d7d6 g1f3 a5a4 d2d4
+--- PASS: TestActualClientPonder (22.91s)
+    --- PASS: TestActualClientPonder/ponder=false (11.04s)
+    --- PASS: TestActualClientPonder/ponder=true (11.78s)
+PASS
+ok  	github.com/philyawj/Pandafish/tools/lichess	23.149s
+real 23.56
+user 22.77
+sys 1.00

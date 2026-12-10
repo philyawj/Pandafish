@@ -33,6 +33,18 @@ in `tools/lichess/`.
 
 ## v2 qualification protocol
 
+### Final held-out benchmark
+
+The frozen `Pandafish v2.0-rc1` binary scored 80.34% against original
+Pandafish v1.0 over 384 games at 10+0.1. The candidate won 283, drew 51
+and lost 50. The exact pair percentile 95% interval was 76.69%–83.85%.
+All 192 reversed-color pairs completed, all 384 games independently
+replayed, and the counted sample had zero engine faults or forfeits.
+The estimate applies to the sampled openings and native match profile.
+[Full result, engine identities and recovery](../../docs/STAGE_6.md#independent-held-out-decision)
+
+### Runner protocol
+
 The Go runner's `increment` subcommand uses paired openings, Fischer clocks
 and a durable start ledger. The [Stage 2 runbook](../../docs/STAGE_2.md)
 records commands, recovery and qualification status. Legacy `go movetime`
@@ -504,6 +516,11 @@ git archive v0.23 | tar -x -C "$build_dir"
 build_dir=$(mktemp -d)
 git archive v1.0 | tar -x -C "$build_dir"
 (cd "$build_dir" && go build -o "$benchmark_bin/pandafish-v1.0" .)
+
+build_dir=$(mktemp -d)
+git archive v2.0 | tar -x -C "$build_dir"
+(cd "$build_dir" && CGO_ENABLED=0 GOTOOLCHAIN=go1.25.0 \
+  go build -trimpath -buildvcs=false -o "$benchmark_bin/pandafish-v2.0" .)
 ```
 
 These commands assume a macOS/Linux shell. Temporary source directories can be
@@ -586,12 +603,12 @@ supply executables; validation mode builds the working candidate automatically.
 source or change an engine's UCI name. The runner records the actual UCI name
 and binary SHA-256 alongside each label.
 
-If development resumes, build the v1.0 tagged baseline as above for the next engine change. Then run
-one command from the repository root:
+For future authorized development after v2.0 publication, build the v2.0
+tagged baseline as above. Run the comparison from the repository root:
 
 ```sh
 go run ./tools/benchmark --validate --race --version candidate-dev --pairs 25 \
-  --previous tools/benchmark/bin/pandafish-v1.0 --previous-version v1.0 \
+  --previous tools/benchmark/bin/pandafish-v2.0 --previous-version v2.0 \
   --sacrifice tools/benchmark/bin/sacrifice-source/target/release/Sacrifice-Engine
 ```
 
@@ -757,7 +774,7 @@ When more evidence is needed, explicitly request a broader, longer comparison:
 
 ```sh
 go run ./tools/benchmark --validate --version candidate-dev \
-  --previous tools/benchmark/bin/pandafish-v1.0 --previous-version v1.0 \
+  --previous tools/benchmark/bin/pandafish-v2.0 --previous-version v2.0 \
   --sacrifice tools/benchmark/bin/sacrifice-source/target/release/Sacrifice-Engine \
   --pairs 500 --openings tools/benchmark/openings-confirmation-50-v1.txt
 ```
@@ -994,7 +1011,7 @@ current Skill 3 comparison:
 ```sh
 tools/benchmark/bin/benchmark \
   --candidate tools/benchmark/bin/pandafish-candidate --version candidate-dev \
-  --previous tools/benchmark/bin/pandafish-v1.0 --previous-version v1.0 \
+  --previous tools/benchmark/bin/pandafish-v2.0 --previous-version v2.0 \
   --sacrifice tools/benchmark/bin/sacrifice-source/target/release/Sacrifice-Engine \
   --stockfish-skill 3
 ```

@@ -1,0 +1,20 @@
+=== RUN   TestPonderNativeLatency
+=== RUN   TestPonderNativeLatency/contended=false
+    ponder_safety_test.go:96: ping n=200 p50=187.75µs p95=13.562041ms p99=13.642ms max=14.089875ms
+    ponder_safety_test.go:96: stop n=200 p50=476.042µs p95=5.943ms p99=8.674625ms max=9.820667ms
+=== RUN   TestPonderNativeLatency/contended=true
+    ponder_safety_test.go:96: ping n=200 p50=85µs p95=5.783625ms p99=5.786375ms max=5.790833ms
+    ponder_safety_test.go:96: stop n=200 p50=128.584µs p95=686.791µs p99=910.375µs max=956.5µs
+--- PASS: TestPonderNativeLatency (3.39s)
+    --- PASS: TestPonderNativeLatency/contended=false (1.90s)
+    --- PASS: TestPonderNativeLatency/contended=true (1.49s)
+=== RUN   TestPonderNativeResourceUse
+    ponder_safety_test.go:121: baseline rss=7632 KiB
+    ponder_safety_test.go:143: idle wall=10.156428083s cpu=0.000 core-percent=0.000 peak-rss=7632 KiB
+    ponder_safety_test.go:143: active wall=10.05747475s cpu=10.050 core-percent=99.926 peak-rss=12768 KiB
+    ponder_safety_test.go:143: parked wall=10.143239708s cpu=0.000 core-percent=0.000 peak-rss=12944 KiB
+--- PASS: TestPonderNativeResourceUse (30.61s)
+PASS
+real 34.44
+user 12.90
+sys 0.40

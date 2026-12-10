@@ -1,0 +1,30 @@
+=== RUN   TestPonderNativeClocks
+=== RUN   TestPonderNativeClocks/3+2/ponder=false/side=0
+    ponder_safety_test.go:322: turns=4 hits=0 misses=0 minimum pre-increment margin=2m37.095007292s maximum move=7.494931666s history=d2d4 a7a5 g1f3 a5a4 e2e4 a4a3 b1a3
+=== RUN   TestPonderNativeClocks/3+2/ponder=false/side=1
+    ponder_safety_test.go:322: turns=4 hits=0 misses=0 minimum pre-increment margin=2m37.974605917s maximum move=7.494927958s history=e2e4 b8c6 a2a3 g8f6 a1a2 f6e4 a2a1 e7e5
+=== RUN   TestPonderNativeClocks/3+2/ponder=true/side=0
+    ponder_safety_test.go:322: turns=4 hits=2 misses=1 minimum pre-increment margin=2m38.4069555s maximum move=7.494873333s history=d2d4 g8f6 g1f3 a7a5 b1c3 e7e6 e2e4
+=== RUN   TestPonderNativeClocks/3+2/ponder=true/side=1
+    ponder_safety_test.go:322: turns=4 hits=2 misses=1 minimum pre-increment margin=2m37.093276668s maximum move=7.494853958s history=e2e4 b8c6 b1c3 g8f6 a1b1 e7e5 g1f3 f8c5
+=== RUN   TestPonderNativeClocks/5+0.05/ponder=false/side=0
+    ponder_safety_test.go:322: turns=10 hits=0 misses=0 minimum pre-increment margin=3.720565957s maximum move=195.134875ms history=d2d4 a7a5 e2e4 a5a4 b1c3 a4a3 b2a3 a8a3 c1a3 b7b5 f1b5 b8a6 d1d3 a6b4 a3b4 c7c5 b4c5 c8a6 b5a6
+=== RUN   TestPonderNativeClocks/5+0.05/ponder=false/side=1
+    ponder_safety_test.go:322: turns=10 hits=0 misses=0 minimum pre-increment margin=3.674471335s maximum move=198.113875ms history=e2e4 b8c6 a2a3 g8f6 a1a2 f6e4 a2a1 d7d6 a1a2 c8e6 a2a1 c6d4 a1a2 e6a2 a3a4 a2b1 a4a5 d4c2 d1c2 b1c2
+=== RUN   TestPonderNativeClocks/5+0.05/ponder=true/side=0
+    ponder_safety_test.go:322: turns=10 hits=5 misses=4 minimum pre-increment margin=3.714214958s maximum move=195.183792ms history=d2d4 g8f6 b1c3 a7a5 e2e4 d7d5 e4e5 a5a4 e5f6 g7f6 f1b5 b8c6 b5a4 e7e5 e1f1 a8a4 c3a4 c6d4 c1e3
+=== RUN   TestPonderNativeClocks/5+0.05/ponder=true/side=1
+    ponder_safety_test.go:322: turns=10 hits=5 misses=4 minimum pre-increment margin=3.727193126s maximum move=194.591375ms history=e2e4 b8c6 g1f3 e7e6 a2a3 d7d5 e4d5 e6d5 a1a2 f8d6 f1b5 g8f6 a2a1 e8g8 e1g1 c8d7 a1a2 c6b4 a3b4 d7b5
+--- PASS: TestPonderNativeClocks (122.81s)
+    --- PASS: TestPonderNativeClocks/3+2/ponder=false/side=0 (29.04s)
+    --- PASS: TestPonderNativeClocks/3+2/ponder=false/side=1 (28.16s)
+    --- PASS: TestPonderNativeClocks/3+2/ponder=true/side=0 (27.75s)
+    --- PASS: TestPonderNativeClocks/3+2/ponder=true/side=1 (29.07s)
+    --- PASS: TestPonderNativeClocks/5+0.05/ponder=false/side=0 (2.11s)
+    --- PASS: TestPonderNativeClocks/5+0.05/ponder=false/side=1 (2.16s)
+    --- PASS: TestPonderNativeClocks/5+0.05/ponder=true/side=0 (2.24s)
+    --- PASS: TestPonderNativeClocks/5+0.05/ponder=true/side=1 (2.22s)
+PASS
+real 122.82
+user 119.11
+sys 0.58

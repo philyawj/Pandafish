@@ -1,0 +1,10 @@
+=== RUN   TestStage6NativeSoak
+    stage6_soak_test.go:195: contended=false ping n=180 p99=610.459µs max=719.125µs
+    stage6_soak_test.go:195: contended=false stop n=5 p99=648.25µs max=648.25µs
+    stage6_soak_test.go:195: contended=true ping n=180 p99=212.958µs max=271.833µs
+    stage6_soak_test.go:195: contended=true stop n=5 p99=214.667µs max=214.667µs
+--- PASS: TestStage6NativeSoak (1875.23s)
+PASS
+real 1875.64
+user 1860.85
+sys 59.11

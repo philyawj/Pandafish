@@ -1,0 +1,12 @@
+=== RUN   TestStage6NativeSoak
+    stage6_soak_test.go:189: contended=false ping n=180 p99=77.0065ms max=77.008041ms
+    stage6_soak_test.go:191: contended=false ping p99 77.0065ms exceeds limit 50ms
+    stage6_soak_test.go:189: contended=false stop n=5 p99=72.314625ms max=72.314625ms
+    stage6_soak_test.go:191: contended=false stop p99 72.314625ms exceeds limit 50ms
+    stage6_soak_test.go:189: contended=true ping n=180 p99=74.368542ms max=75.217833ms
+    stage6_soak_test.go:189: contended=true stop n=5 p99=64.009541ms max=64.009541ms
+--- FAIL: TestStage6NativeSoak (1874.12s)
+FAIL
+real 1874.55
+user 1855.71
+sys 44.46
