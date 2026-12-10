@@ -172,7 +172,16 @@ func runActualClient(t *testing.T, ctx context.Context, python, client, engine s
 	cmd := exec.CommandContext(ctx, python, filepath.Join(client, "lichess-bot.py"), "--config", "fixture.yml", "--disable_auto_logging", "-v")
 	cmd.Dir = dir
 	cmd.Stdout, cmd.Stderr = log, log
-	cmd.Env = []string{"PATH=/usr/bin:/bin", "PYTHONDONTWRITEBYTECODE=1", "GOMAXPROCS=1", telemetry.Environment + "=" + trace}
+	cmd.Env = []string{"PATH=/usr/bin:/bin", "PYTHONDONTWRITEBYTECODE=1", telemetry.Environment + "=" + trace}
+	switch profile := os.Getenv("PANDAFISH_TEST_RUNTIME_PROFILE"); profile {
+	case "":
+		cmd.Env = append(cmd.Env, "GOMAXPROCS=1")
+	case "default":
+	case "2":
+		cmd.Env = append(cmd.Env, "GOMAXPROCS=2")
+	default:
+		t.Fatalf("unknown offline client runtime profile %q", profile)
+	}
 	if err := cmd.Start(); err != nil {
 		t.Fatal(err)
 	}

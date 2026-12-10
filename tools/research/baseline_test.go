@@ -28,9 +28,21 @@ func TestNativeReleaseVersionParity(t *testing.T) {
 	testNativeBaseline(t, nativeParityOptions{baselineName: "Pandafish v2.0-rc1", candidateName: "Pandafish v2.0"})
 }
 
+func TestNativeDeploymentRuntimeParity(t *testing.T) {
+	profile := os.Getenv("PANDAFISH_DEPLOYMENT_PARITY")
+	if profile == "" {
+		t.Skip("set PANDAFISH_DEPLOYMENT_PARITY for fixed-work deployment comparison")
+	}
+	if profile != "default" && profile != "2" {
+		t.Fatalf("unknown deployment runtime profile %q", profile)
+	}
+	testNativeBaseline(t, nativeParityOptions{baselineName: "Pandafish v2.0-rc1", candidateName: "Pandafish v2.0-rc1", runtimeProfile: profile})
+}
+
 type nativeParityOptions struct {
 	baselineName, candidateName string
 	candidateAddsPonder         bool
+	runtimeProfile              string
 }
 
 func testNativeBaseline(t *testing.T, options nativeParityOptions) {
@@ -58,6 +70,16 @@ func testNativeBaseline(t *testing.T, options nativeParityOptions) {
 	var transcript []string
 	compare := func(path string, candidate bool) []signature {
 		t.Helper()
+		if options.runtimeProfile != "" {
+			t.Setenv("GOMAXPROCS", "1")
+			if candidate && options.runtimeProfile == "default" {
+				if err := os.Unsetenv("GOMAXPROCS"); err != nil {
+					t.Fatal(err)
+				}
+			} else if candidate {
+				t.Setenv("GOMAXPROCS", options.runtimeProfile)
+			}
+		}
 		e, err := startEngine(path, nil)
 		if err != nil {
 			t.Fatal(err)
@@ -173,6 +195,9 @@ func testNativeBaseline(t *testing.T, options nativeParityOptions) {
 		receipt := map[string]any{"uci_name": name, "transcript": transcript, "signatures": want, "match": reflect.DeepEqual(want, got)}
 		if options.baselineName != "" {
 			receipt["compared_uci_name"] = options.candidateName
+		}
+		if options.runtimeProfile != "" {
+			receipt["baseline_gomaxprocs"], receipt["compared_gomaxprocs"] = "1", options.runtimeProfile
 		}
 		data, err := json.MarshalIndent(receipt, "", "  ")
 		if err != nil {

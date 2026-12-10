@@ -23,12 +23,18 @@ func TestStage6NativeSoak(t *testing.T) {
 	root := stage6Root(t)
 	path := requirePonderBinary(t)
 	stage6RequireDigest(t, path, stage6RCSHA)
-	f, err := os.OpenFile(filepath.Join(root, "receipts", "soak.jsonl"), os.O_CREATE|os.O_EXCL|os.O_WRONLY, 0600)
+	evidence := os.Getenv("PANDAFISH_STAGE6_SOAK_EVIDENCE")
+	if evidence == "" {
+		evidence = filepath.Join(root, "receipts")
+	} else if !filepath.IsAbs(evidence) {
+		t.Fatal("PANDAFISH_STAGE6_SOAK_EVIDENCE must be absolute")
+	}
+	f, err := os.OpenFile(filepath.Join(evidence, "soak.jsonl"), os.O_CREATE|os.O_EXCL|os.O_WRONLY, 0600)
 	if err != nil {
 		t.Fatal(err)
 	}
 	defer f.Close()
-	hostLog, err := os.OpenFile(filepath.Join(root, "receipts", "soak-host.txt"), os.O_CREATE|os.O_EXCL|os.O_WRONLY, 0600)
+	hostLog, err := os.OpenFile(filepath.Join(evidence, "soak-host.txt"), os.O_CREATE|os.O_EXCL|os.O_WRONLY, 0600)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -59,7 +65,7 @@ func TestStage6NativeSoak(t *testing.T) {
 	}
 	debug := os.Getenv("GODEBUG")
 	traceEnv := os.Getenv(telemetry.Environment)
-	traceDir := filepath.Join(root, "receipts", "soak-wire")
+	traceDir := filepath.Join(evidence, "soak-wire")
 	if err := os.Mkdir(traceDir, 0700); err != nil {
 		t.Fatal(err)
 	}

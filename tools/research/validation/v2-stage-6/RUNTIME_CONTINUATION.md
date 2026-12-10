@@ -47,6 +47,39 @@ RC running at one processor. If the diagnostic or mandatory validation fails,
 preserve the evidence and report the blocked configuration. Production playing
 source changes require separate authorization.
 
+## Selected native deployment profile
+
+The bounded matrix ran on the frozen RC with moderate whole-host headroom.
+Each cell had 40 readiness probes and eight stops. The table reports
+nearest-rank p99 latency in milliseconds.
+
+| Go setting | Effective processors | Wire recording | Ping | Stop |
+|---|---:|---|---:|---:|
+| 1 | 1 | Off | 50.190 | 39.410 |
+| 1 | 1 | On | 64.350 | 64.384 |
+| 2 | 2 | Off | 25.081 | 0.159 |
+| 2 | 2 | On | 25.129 | 0.205 |
+| Unset | 8 | Off | 0.114 | 0.182 |
+| Unset | 8 | On | 0.713 | 0.175 |
+
+The longest traced one-processor stop took 50.030 ms to reach the command
+handler. Removing trace recording reduced the worst observed latency at one
+processor, but that cell still exceeded the unloaded ping target. The
+single-processor restriction is sufficient to expose a scheduling bottleneck
+in ordinary search on this host. The wire data cannot distinguish individual
+command-reader, controller and operating-system scheduling delays within the
+pre-handler segment.
+
+Run final native validation with `GOMAXPROCS` unset under the prospective
+selection rule. Go 1.25.0 selected eight processors on this native Darwin
+ARM64 M2. Both default cells passed with the unchanged RC, and the explicit
+two-processor cells were diagnostic controls. The sustained protocol
+retains its 50 ms unloaded and 100 ms contended p99 limits, production
+resource limits, amended host guard, four original phases and original
+one-engine contention profile. The primary game condition remains the
+separately qualified one-processor profile. Results on other platforms or
+inside different CPU-affinity and quota limits require their own smoke checks.
+
 ## Prospective resource transfer
 
 The completed campaign charged 2.895 CPU-hours, 1.595 occupied host-hours

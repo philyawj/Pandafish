@@ -181,6 +181,18 @@ func samplePonderProcess(t *testing.T, e *engine) ponderProcessSample {
 
 func TestPonderNativeClocks(t *testing.T) {
 	path := requirePonderBinary(t)
+	runtimeProfile := os.Getenv("PANDAFISH_TEST_RUNTIME_PROFILE")
+	switch runtimeProfile {
+	case "":
+	case "default":
+		if _, present := os.LookupEnv("GOMAXPROCS"); present {
+			t.Fatal("deployment-default clock fixture requires GOMAXPROCS to be unset")
+		}
+	case "2":
+		t.Setenv("GOMAXPROCS", "2")
+	default:
+		t.Fatalf("unknown native clock runtime profile %q", runtimeProfile)
+	}
 	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Minute)
 	defer cancel()
 	o, err := rulesoracle.Open(ctx, os.Getenv("PANDAFISH_STOCKFISH"), os.Getenv("PANDAFISH_STOCKFISH_SHA256"))
@@ -199,15 +211,15 @@ func TestPonderNativeClocks(t *testing.T) {
 		for _, enabled := range []bool{false, true} {
 			for side := range 2 {
 				t.Run(fmt.Sprintf("%s/ponder=%t/side=%d", profile.name, enabled, side), func(t *testing.T) {
-					practicalPonderClock(t, ctx, path, o, side, profile.base, profile.inc, profile.engineTurns, enabled)
+					practicalPonderClock(t, ctx, path, o, side, profile.base, profile.inc, profile.engineTurns, enabled, runtimeProfile == "")
 				})
 			}
 		}
 	}
 }
 
-func practicalPonderClock(t *testing.T, ctx context.Context, path string, o *rulesoracle.Oracle, side int, base, inc time.Duration, turns int, enabled bool) {
-	e, _, err := launchEngine(ctx, path, map[string]string{"Ponder": strconv.FormatBool(enabled)}, true)
+func practicalPonderClock(t *testing.T, ctx context.Context, path string, o *rulesoracle.Oracle, side int, base, inc time.Duration, turns int, enabled, oneProcessor bool) {
+	e, _, err := launchEngine(ctx, path, map[string]string{"Ponder": strconv.FormatBool(enabled)}, oneProcessor)
 	if err != nil {
 		t.Fatal(err)
 	}
