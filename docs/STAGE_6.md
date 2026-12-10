@@ -62,8 +62,21 @@ allocation. Future development requires separate opening families.
   10 independently checked plies. The hit stayed on generation 3, with
   4,096 nodes at completed depth 3 before the hit and 410,342 total nodes
   at depth 7 after it. The miss, reconnect and teardown paths passed.
-- The 30-minute native M2 soak, controlled unloaded and defined contention
-  checks, and final practical-clock run await clean host time. Native
+- The native latency fixture passed unloaded and with one defined
+  single-worker contender. Unloaded ping and stop p99 were 13.64 and
+  8.67 ms. Contended p99 was 5.79 and 0.91 ms. Worst observed latency was
+  14.09 ms. Idle and parked workers used zero measurable CPU in their
+  10-second samples. Active search used 99.93% of one core and peak RSS
+  across the resource fixture was 12,944 KiB.
+- All eight 3+2 and 5+0.05 practical prefixes passed Stockfish legality and
+  clock checks across both colors and both ponder settings. Across 56
+  engine turns there were zero flags, 14 hits and 10 drained misses. The
+  smallest pre-increment margins were 157.093 s at 3+2 and 3.674 s at
+  5+0.05. Spotlight intermittently exceeded one core during this clock
+  run. The evidence characterizes the observed responses under those
+  conditions. The historical 80 ms + 5 ms profile remains outside the
+  qualified envelope.
+- The 30-minute native M2 soak still requires clean host time. Native
   execution coverage is Darwin ARM64. Other native targets require
   separate access and authorization.
 - The exact RC rebuilt on all six targets with CGO disabled. Its target
@@ -74,12 +87,16 @@ allocation. Future development requires separate opening families.
 
 The first dispatch used 160.85 CPU-seconds and 90.16 occupied host-seconds
 on its outer receipt. The first resume added 377.38 CPU-seconds and 210.48
-occupied host-seconds. With the 64-start conservative fixture allowance,
-Stage 6 has charged 0.218 CPU-hours, 0.099 occupied benchmark host-hours
-and 86 starts. The project cumulative debit through this checkpoint is
-10.861 CPU-hours, 6.261 occupied benchmark host-hours and 3,744 starts.
+occupied host-seconds. The bounded native checks added 132.99 CPU-seconds,
+157.26 host-seconds and 20 fixture charges, including eight clock fixtures,
+eight independent prefix checks and four process fixtures. With the
+84-start conservative fixture allowance, Stage 6 has charged 0.255
+CPU-hours, 0.143 occupied benchmark host-hours and 106 starts. The project
+cumulative debit through this checkpoint is 10.898 CPU-hours, 6.305
+occupied benchmark host-hours and 3,764 starts.
 The ledger includes the early default-cache build failures, corrected
 workspace-cache builds and allowances of 120 CPU-seconds and approximately
 32 host-seconds for untimed setup and evidence processing. Idle host holds
 stay outside occupied time.
 [Checkpoint ledger and receipts](../tools/research/validation/v2-stage-6/checks)
+· [Native clock and resource receipts and cumulative ledger](../tools/research/validation/v2-stage-6/runtime-checkpoint)
