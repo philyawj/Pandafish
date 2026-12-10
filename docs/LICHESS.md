@@ -1,9 +1,9 @@
 # Running Pandafish through lichess-bot
 
-Pandafish v1.0 will power GoPandaFish and other Panda Bots on Lichess.
-Engine development is paused while effort focuses on other projects.
-These instructions prepare a local client; publishing a release does not start
-a bot or change a private configuration.
+These instructions prepare a local lichess-bot client for Pandafish v2.0.
+Publication and bot deployment are separate operations. The native Apple
+silicon runtime qualification used the natural Go default with
+`GOMAXPROCS` unset. The example keeps pondering disabled.
 
 To play through [lichess-bot](https://github.com/lichess-bot-devs/lichess-bot),
 install that client and its Python dependencies following its setup instructions.

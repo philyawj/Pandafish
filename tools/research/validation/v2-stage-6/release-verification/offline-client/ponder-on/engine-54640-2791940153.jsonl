@@ -1,0 +1,56 @@
+{"schema":1,"sequence":1,"time":"2026-12-10T17:35:05.051175Z","elapsed_ns":2083,"kind":"start","line":"engine-54640-2791940153.jsonl"}
+{"schema":1,"sequence":2,"time":"2026-12-10T17:35:05.051317Z","elapsed_ns":141917,"kind":"in","line":"uci"}
+{"schema":1,"sequence":3,"time":"2026-12-10T17:35:05.051331Z","elapsed_ns":156542,"kind":"out","line":"id name Pandafish v2.0\nid author philyawj\noption name Ponder type check default false\nuciok\n"}
+{"schema":1,"sequence":4,"time":"2026-12-10T17:35:05.053019Z","elapsed_ns":1844708,"kind":"in","line":"ucinewgame"}
+{"schema":1,"sequence":5,"time":"2026-12-10T17:35:05.053265Z","elapsed_ns":2090417,"kind":"in","line":"isready"}
+{"schema":1,"sequence":6,"time":"2026-12-10T17:35:05.053274Z","elapsed_ns":2099125,"kind":"out","line":"readyok\n"}
+{"schema":1,"sequence":7,"time":"2026-12-10T17:35:05.053511Z","elapsed_ns":2336208,"kind":"in","line":"position startpos"}
+{"schema":1,"sequence":8,"time":"2026-12-10T17:35:05.053576Z","elapsed_ns":2400875,"kind":"in","line":"go movetime 10000"}
+{"schema":1,"sequence":9,"time":"2026-12-10T17:35:13.642088Z","elapsed_ns":8590842667,"kind":"out","line":"info depth 10 nodes 10145126 time 8588"}
+{"schema":1,"sequence":10,"time":"2026-12-10T17:35:13.642127Z","elapsed_ns":8590881542,"kind":"out","line":" score cp 7"}
+{"schema":1,"sequence":11,"time":"2026-12-10T17:35:13.642136Z","elapsed_ns":8590890708,"kind":"out","line":" pv b1c3\n"}
+{"schema":1,"sequence":12,"time":"2026-12-10T17:35:13.642196Z","elapsed_ns":8590950458,"kind":"out","line":"info string pandafish {\"depth\":10,\"nodes\":10145126,\"elapsed_ms\":8588.410125,\"timed\":true,\"soft_ms\":7496.25,\"hard_ms\":9995,\"reason\":\"soft_limit\",\"fallback\":false,\"score_kind\":\"cp\",\"score\":7,\"pv\":[\"b1c3\"]}\n"}
+{"schema":1,"sequence":13,"time":"2026-12-10T17:35:13.642211Z","elapsed_ns":8590965083,"kind":"out","line":"bestmove b1c3 ponder d7d5\n"}
+{"schema":1,"sequence":14,"time":"2026-12-10T17:35:13.646747Z","elapsed_ns":8595501458,"kind":"in","line":"setoption name Ponder value true"}
+{"schema":1,"sequence":15,"time":"2026-12-10T17:35:13.646881Z","elapsed_ns":8595635542,"kind":"in","line":"position startpos moves b1c3 a7a5"}
+{"schema":1,"sequence":16,"time":"2026-12-10T17:35:13.646953Z","elapsed_ns":8595706958,"kind":"in","line":"go wtime 10000 btime 11000 winc 100 binc 120"}
+{"schema":1,"sequence":17,"time":"2026-12-10T17:35:14.050006Z","elapsed_ns":8998756458,"kind":"out","line":"info depth 7 nodes 510136 time 403"}
+{"schema":1,"sequence":18,"time":"2026-12-10T17:35:14.050025Z","elapsed_ns":8998775417,"kind":"out","line":" score cp 46"}
+{"schema":1,"sequence":19,"time":"2026-12-10T17:35:14.050031Z","elapsed_ns":8998781750,"kind":"out","line":" pv e2e4\n"}
+{"schema":1,"sequence":20,"time":"2026-12-10T17:35:14.050041Z","elapsed_ns":8998792250,"kind":"out","line":"info string pandafish {\"depth\":7,\"nodes\":510136,\"elapsed_ms\":403.010167,\"timed\":true,\"soft_ms\":302.25,\"hard_ms\":403,\"reason\":\"deadline\",\"fallback\":false,\"score_kind\":\"cp\",\"score\":46,\"pv\":[\"e2e4\"]}\n"}
+{"schema":1,"sequence":21,"time":"2026-12-10T17:35:14.050048Z","elapsed_ns":8998798542,"kind":"out","line":"bestmove e2e4 ponder d7d6\n"}
+{"schema":1,"sequence":22,"time":"2026-12-10T17:35:14.050501Z","elapsed_ns":8999251958,"kind":"in","line":"position startpos moves b1c3 a7a5 e2e4 d7d6"}
+{"schema":1,"sequence":23,"time":"2026-12-10T17:35:14.050564Z","elapsed_ns":8999315417,"kind":"in","line":"go ponder wtime 9696 btime 11120 winc 100 binc 120"}
+{"schema":1,"sequence":24,"time":"2026-12-10T17:35:14.05281Z","elapsed_ns":9001560875,"kind":"in","line":"ponderhit"}
+{"schema":1,"sequence":25,"time":"2026-12-10T17:35:14.358568Z","elapsed_ns":9307316833,"kind":"out","line":"info depth 7 nodes 410318 time 307"}
+{"schema":1,"sequence":26,"time":"2026-12-10T17:35:14.358588Z","elapsed_ns":9307336000,"kind":"out","line":" score cp 52"}
+{"schema":1,"sequence":27,"time":"2026-12-10T17:35:14.358595Z","elapsed_ns":9307343042,"kind":"out","line":" pv g1f3\n"}
+{"schema":1,"sequence":28,"time":"2026-12-10T17:35:14.358607Z","elapsed_ns":9307355583,"kind":"out","line":"info string pandafish {\"depth\":7,\"nodes\":410318,\"elapsed_ms\":307.950792,\"timed\":true,\"soft_ms\":294.649998,\"hard_ms\":392.866666,\"ponder_ms\":2.223708,\"ponder_work_ms\":2.223708,\"charged_ms\":305.753792,\"ponder_hit\":{\"generation\":3,\"depth\":3,\"nodes\":3283,\"parked\":false},\"reason\":\"soft_limit\",\"fallback\":false,\"score_kind\":\"cp\",\"score\":52,\"pv\":[\"g1f3\"]}\n"}
+{"schema":1,"sequence":29,"time":"2026-12-10T17:35:14.358628Z","elapsed_ns":9307376708,"kind":"out","line":"bestmove g1f3 ponder g8f6\n"}
+{"schema":1,"sequence":30,"time":"2026-12-10T17:35:14.359061Z","elapsed_ns":9307809458,"kind":"in","line":"position startpos moves b1c3 a7a5 e2e4 d7d6 g1f3 g8f6"}
+{"schema":1,"sequence":31,"time":"2026-12-10T17:35:14.359139Z","elapsed_ns":9307887667,"kind":"in","line":"go ponder wtime 9794 btime 11120 winc 100 binc 120"}
+{"schema":1,"sequence":32,"time":"2026-12-10T17:35:14.362808Z","elapsed_ns":9311556000,"kind":"in","line":"stop"}
+{"schema":1,"sequence":33,"time":"2026-12-10T17:35:14.362843Z","elapsed_ns":9311591417,"kind":"out","line":"info depth 3 nodes 5027 time 3"}
+{"schema":1,"sequence":34,"time":"2026-12-10T17:35:14.362851Z","elapsed_ns":9311599292,"kind":"out","line":" score cp 46"}
+{"schema":1,"sequence":35,"time":"2026-12-10T17:35:14.362856Z","elapsed_ns":9311604250,"kind":"out","line":" pv d2d4\n"}
+{"schema":1,"sequence":36,"time":"2026-12-10T17:35:14.362865Z","elapsed_ns":9311612875,"kind":"out","line":"info string pandafish {\"depth\":3,\"nodes\":5027,\"elapsed_ms\":3.674416,\"timed\":true,\"soft_ms\":297.099999,\"hard_ms\":396.133333,\"ponder_ms\":3.694708,\"ponder_work_ms\":3.674666,\"reason\":\"stop\",\"fallback\":false,\"score_kind\":\"cp\",\"score\":46,\"pv\":[\"d2d4\"]}\n"}
+{"schema":1,"sequence":37,"time":"2026-12-10T17:35:14.36287Z","elapsed_ns":9311618042,"kind":"out","line":"bestmove d2d4 ponder c8e6\n"}
+{"schema":1,"sequence":38,"time":"2026-12-10T17:35:14.363161Z","elapsed_ns":9311909792,"kind":"in","line":"position startpos moves b1c3 a7a5 e2e4 d7d6 g1f3 a5a4"}
+{"schema":1,"sequence":39,"time":"2026-12-10T17:35:14.363227Z","elapsed_ns":9311975000,"kind":"in","line":"go wtime 10000 btime 11000 winc 100 binc 120"}
+{"schema":1,"sequence":40,"time":"2026-12-10T17:35:14.766257Z","elapsed_ns":9715002125,"kind":"out","line":"info depth 6 nodes 451365 time 403"}
+{"schema":1,"sequence":41,"time":"2026-12-10T17:35:14.766271Z","elapsed_ns":9715016375,"kind":"out","line":" score cp 57"}
+{"schema":1,"sequence":42,"time":"2026-12-10T17:35:14.766276Z","elapsed_ns":9715021458,"kind":"out","line":" pv d2d4\n"}
+{"schema":1,"sequence":43,"time":"2026-12-10T17:35:14.766331Z","elapsed_ns":9715075500,"kind":"out","line":"info string pandafish {\"depth\":6,\"nodes\":451365,\"elapsed_ms\":403.000625,\"timed\":true,\"soft_ms\":302.25,\"hard_ms\":403,\"reason\":\"deadline\",\"fallback\":false,\"score_kind\":\"cp\",\"score\":57,\"pv\":[\"d2d4\"]}\n"}
+{"schema":1,"sequence":44,"time":"2026-12-10T17:35:14.766337Z","elapsed_ns":9715081917,"kind":"out","line":"bestmove d2d4 ponder c7c6\n"}
+{"schema":1,"sequence":45,"time":"2026-12-10T17:35:14.766787Z","elapsed_ns":9715531542,"kind":"in","line":"position startpos moves b1c3 a7a5 e2e4 d7d6 g1f3 a5a4 d2d4 c7c6"}
+{"schema":1,"sequence":46,"time":"2026-12-10T17:35:14.766869Z","elapsed_ns":9715614333,"kind":"in","line":"go ponder wtime 9696 btime 11120 winc 100 binc 120"}
+{"schema":1,"sequence":47,"time":"2026-12-10T17:35:14.768757Z","elapsed_ns":9717502083,"kind":"in","line":"stop"}
+{"schema":1,"sequence":48,"time":"2026-12-10T17:35:14.768784Z","elapsed_ns":9717528917,"kind":"out","line":"info depth 2 nodes 2507 time 1"}
+{"schema":1,"sequence":49,"time":"2026-12-10T17:35:14.768791Z","elapsed_ns":9717535792,"kind":"out","line":" score cp 56"}
+{"schema":1,"sequence":50,"time":"2026-12-10T17:35:14.768795Z","elapsed_ns":9717540042,"kind":"out","line":" pv b2b3\n"}
+{"schema":1,"sequence":51,"time":"2026-12-10T17:35:14.768802Z","elapsed_ns":9717547125,"kind":"out","line":"info string pandafish {\"depth\":2,\"nodes\":2507,\"elapsed_ms\":1.891292,\"timed\":true,\"soft_ms\":294.649998,\"hard_ms\":392.866666,\"ponder_ms\":1.906292,\"ponder_work_ms\":1.891542,\"reason\":\"stop\",\"fallback\":false,\"score_kind\":\"cp\",\"score\":56,\"pv\":[\"b2b3\"]}\n"}
+{"schema":1,"sequence":52,"time":"2026-12-10T17:35:14.768815Z","elapsed_ns":9717560375,"kind":"out","line":"bestmove b2b3 ponder a4b3\n"}
+{"schema":1,"sequence":53,"time":"2026-12-10T17:35:14.769078Z","elapsed_ns":9717823458,"kind":"in","line":"isready"}
+{"schema":1,"sequence":54,"time":"2026-12-10T17:35:14.769085Z","elapsed_ns":9717829583,"kind":"out","line":"readyok\n"}
+{"schema":1,"sequence":55,"time":"2026-12-10T17:35:14.769426Z","elapsed_ns":9718170917,"kind":"in","line":"quit"}
+{"schema":1,"sequence":56,"time":"2026-12-10T17:35:14.769437Z","elapsed_ns":9718181917,"kind":"exit","line":"ok"}

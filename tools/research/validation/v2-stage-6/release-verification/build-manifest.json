@@ -1,0 +1,144 @@
+{
+  "version": "v2.0",
+  "source_commit": "9d014da7832e944b25617895bebaaa5b4744e5d6",
+  "source_tree": "9819f4e37b9222f3166d2a26207e068655c7ca61",
+  "go_version": "go1.25.0",
+  "cgo_enabled": false,
+  "build_flags": [
+    "-trimpath",
+    "-buildvcs=false"
+  ],
+  "source_sha256": {
+    "contact_threat.go": "c76a61cc76ccad9c87e68327fc25bfadf6ceb6a8d2b7cec1b95af754126a224f",
+    "evaluation.go": "a1a2bdded41a8447d21aab453537aa6227459b12c2473510c22d295815c8a659",
+    "evaluation_context.go": "31d26c8adafa2e56358d80d41d11202115176cdb3ec5a01a8367d26cc3306de6",
+    "evaluation_kernel.go": "5cdbd0402ed1c52cb4d14c0168079e07cedd08451399645266ae0e0338a792c8",
+    "exchange.go": "07f0056c344c23c8480a24448b7150df457d05367cc6fa3b07309ed4455c6188",
+    "exchange_bits.go": "3f40487e07d3088a2ebead731a78727d66a2105bef68b5599328268d53a458d2",
+    "go.mod": "1ca5478f8043912d81fa323a50c1cb70de42e8536761096eac4daec7549657c8",
+    "go.sum": "5907156a87fd9910caa211d47655f6787448ccd6b79ab70f12a23f6842a540f8",
+    "internal/telemetry/telemetry.go": "572594099c3aaa4b1ad92de84e23e94e06aa1b434a9c0e9ebdeb3c40d55219ee",
+    "iterative.go": "0d84a5f4ac777804b0d6d0b41c8e71d2a0fc0af11583a6ae374d6f206a42368f",
+    "killers.go": "f9e1458a5b974b8f32e498304b88db3d7dcbea1a0298a4a0be35a5c9fb72e90c",
+    "limits.go": "6b3fc03e8d9c20be2c3926d02b89c1a2fca4f5e4b3ea3b616c1402011b1c0833",
+    "main.go": "f16e3f240db34510cb97c7aa0e40b67941b0d27280182b2cc3ed6f476393959a",
+    "main_move_picker.go": "197bd501b091a597c60309e265fab4d0107c30a824dbe2cc2e32b2a7d0a08de2",
+    "mate.go": "728dc306664b92fb152ac59e1caa5385792d17354ec3cf3b13c89477d258d8aa",
+    "quiet_history.go": "2831570c3760345a6a3d9a21073e7a047a49bf8c9ae074d9e7bb089c5955467b",
+    "repetition.go": "6596d5ba6b092bed279e9ed672d1cdc66a59f8fc557983ef0243f167d06b887e",
+    "reporting.go": "3d23f2890894e8bf869098f11597727e705038da1e256c05db4becb59fafb7b4",
+    "search.go": "6e1a4befe35fa0b686aa407036a311eb82feb0abe4c23be9609d7078d412dadb",
+    "search_context.go": "8b5eae49e53faa4203911091b121beee2da60983b9127b1d46c0710b857a3b3d",
+    "search_moves.go": "46640fa325b0a1d1b6489a8bf43e08a6dbf350a49009b7394eddcaa44a9b5fca",
+    "search_position.go": "3e16f20b2fc217b36b2da914f3417b966ae5268c52dfe14faf7a159086156c4f",
+    "search_session.go": "aeceeef4b1913f4da69f607386259f99c5da79f7388a0a3e46934d8831286c38",
+    "third_party/chess/attacks.go": "aec097114a7602d22d822260841481d668b1635782486f8c8ab94e34b31130a0",
+    "third_party/chess/bitboard.go": "fd50e7d3f9ed651fec4680b4ca3a3aac8c9da480f2a013cf760e331c5a50b559",
+    "third_party/chess/board.go": "ec49daf0eadd197c40c55d4acbd240bc899f96aaa4467fa91bf83f331f36d5ef",
+    "third_party/chess/doc.go": "66167e28cd54e84f2be0a0b1c27e77adef576f56cc316a14c0df098c18c9e086",
+    "third_party/chess/engine.go": "c3315506d5a93429059cf6c8b3428ca53a52d3dc40de28c4fb212f43f7e6383b",
+    "third_party/chess/errors.go": "ffa04d31f35baadef17916af48077d33f329c7c8e31b6851fd170b1ab71cbe83",
+    "third_party/chess/eval_attacks.go": "e76f4bba10699576a2630ee77e1d12a4cb14fd5bfd3de018d3bc6cd02ae879e8",
+    "third_party/chess/eval_pieces.go": "0dd720f9f72d0107f21d683153c1468c9098f2faf9f7344d432d6f8a7d98cba6",
+    "third_party/chess/fen.go": "1e456f94107fffed32dce9afb227cb69bfafe92449d7f25bb7aca94e1f2994b9",
+    "third_party/chess/game.go": "888ad9bc09058325f9e87409584e464133bac3069bf78f119c38c8819a83536b",
+    "third_party/chess/go.mod": "22deffc85706821fefbcec402f6043e5a8a13c3544eaa1be49fdf06af8af8bce",
+    "third_party/chess/go.sum": "2376db1e994f0ceb06e59095467b5ac3975e6e20fcce8070313b0004eb04fc45",
+    "third_party/chess/hashes.go": "84dabf2539aebc3a6ea1b0779fda651ecc4f4f2550224e6fbc122b21de4a578b",
+    "third_party/chess/lexer.go": "35385775df6b18bd2b310e6c75327d760cb535bf6b385f43c5fd15a71e3c337d",
+    "third_party/chess/move.go": "231996db0476f670b1f060d69c9c7788380000ea4e00e273c97bf653989b973e",
+    "third_party/chess/notation.go": "c678fbbdd43b6b25b7dcb5a0772c0c96e320032e0077512371e14762961763c5",
+    "third_party/chess/pgn.go": "4521ad059ac7a9377b0b7daf1f513953ca9f08acb9480cccf842318d096aacb1",
+    "third_party/chess/piece.go": "fea562e18a9d11ca4d24e65d32540f93da84230491217a0e661d67be5ec2838b",
+    "third_party/chess/polyglot.go": "657c1e68595a53a405dc201921a6f5fc553b6c29a31fbe0ffb7c74460f5c6b04",
+    "third_party/chess/position.go": "2b9f2ed0fda9d6835bbecca396f636b52181c2693c3b857b1cd3d713fead3b30",
+    "third_party/chess/scanner.go": "edc2bd82dc399aa12e24a1606605e206678dd452613cae268a0f13afa3b169e1",
+    "third_party/chess/search_attack.go": "2160c9bf993bc9f819c2c0c51b3a0cd9e66606a42f3db85053d555e17d21bb81",
+    "third_party/chess/search_contact.go": "c2fcee57aa6b4678716accf4a4e218b2eded09dc3b3cb886910c391b97381185",
+    "third_party/chess/search_evasion.go": "ff3d6cb657c15c0483a15240c616071fc8d0baff9f37c2481278c4fcbb06a8fe",
+    "third_party/chess/search_hint.go": "58200c008e815c9f7fc465e60a6a8698d9cc179f3c9a9110bad1dc1522c2da9a",
+    "third_party/chess/search_moves.go": "38c836a076d041e7a8dc1c4ebbb72e22172a51ae4abb8ca22180f7b443dd8bb9",
+    "third_party/chess/search_position.go": "d80f38de9327fd3699a3d8f804d72accfe70b8fc3bbb45d9e897abcb93db268b",
+    "third_party/chess/search_update.go": "cd31078aa2e0869e111e4ecbbacac16c14e309350742b4cbbf6d1edd15e61647",
+    "third_party/chess/search_virtual_tags.go": "86f1ee17b5c5541f8ca6cc934c1250cb40b722b82d1d682763b28fc80d6f4566",
+    "third_party/chess/square.go": "71a9428d9009c17846e66c7f9d9744edf94981d37cc597146f94be1a6a95af16",
+    "third_party/chess/stringer.go": "1eeda5f7ef2b98eb693490f3d7f33eb4b178c427b4caac9616e7f358f040d211",
+    "third_party/chess/utils.go": "81b1909e1ca1ce96b84f1d14a912e23c2caebf7898f23b09b1ad2dba32cacbcb",
+    "third_party/chess/zobrist.go": "fc816261540b0a963280e3bfbfa2b17cb1a47c08e79c66bcead3e3de6f835d0e",
+    "transposition.go": "add24d44eddd9a5e0fa9fd950f6f042aa6c3382e5ad5c5505fceb246c7df2a00"
+  },
+  "license_sha256": {
+    "LICENSE": "617f3b7d9344c35876aca929dd7b719fe296bc105420dbe8763a4165c494ae47",
+    "THIRD_PARTY_NOTICES.md": "d36135d5dea3be3a1783d591830ba72f7f741bfcd3387fdd15abc2c2496d26a7"
+  },
+  "binaries": [
+    {
+      "target": "darwin-amd64",
+      "sha256": "685232b6b2aea74a37fb3666e4fab1ac579b97118fbaa8dc338b415f28a26cfc",
+      "bytes": 3948784
+    },
+    {
+      "target": "darwin-arm64",
+      "sha256": "be15ccfc3ac99fd660f3e5cd87c60ba08d8ca4b69f66bc89c09fae6f684ea0c7",
+      "bytes": 3797666
+    },
+    {
+      "target": "linux-amd64",
+      "sha256": "a5b3f2297ed323ec9bd834721c59f0b6fc1285cdf736070b161ad954670b80ff",
+      "bytes": 3862453
+    },
+    {
+      "target": "linux-arm64",
+      "sha256": "2a213785ea470e890fd157230cd4676393b78d3d6118fe8a457650ee7bf343c0",
+      "bytes": 3772360
+    },
+    {
+      "target": "windows-amd64",
+      "sha256": "1a99a06c1368b4619a31d29a4891a9dbeaa17be06fe2313d49db6a67c1479171",
+      "bytes": 3993088
+    },
+    {
+      "target": "windows-arm64",
+      "sha256": "7c1f1061edb1b8419718dc14ce8c196de20d1ae5cbd37c55b0577268ffa87f65",
+      "bytes": 3758080
+    }
+  ],
+  "assets": [
+    {
+      "name": "Pandafish-v2.0-darwin-amd64.tar.gz",
+      "sha256": "071fb086fceeac921f19af1ab94a185163841e8f2b67c9c071e79dc6537723df",
+      "bytes": 2284622,
+      "binary_sha256": "685232b6b2aea74a37fb3666e4fab1ac579b97118fbaa8dc338b415f28a26cfc"
+    },
+    {
+      "name": "Pandafish-v2.0-darwin-arm64.tar.gz",
+      "sha256": "0d14b8cb543a6283cc161ef1f3b2d64738e6b58f8281b6bcfac6a14f89f41a41",
+      "bytes": 2177860,
+      "binary_sha256": "be15ccfc3ac99fd660f3e5cd87c60ba08d8ca4b69f66bc89c09fae6f684ea0c7"
+    },
+    {
+      "name": "Pandafish-v2.0-linux-amd64.tar.gz",
+      "sha256": "69dc16e07920b444482bf0c71aafdff7c3b3a39b068326ddfe4322a27e3d3024",
+      "bytes": 2227503,
+      "binary_sha256": "a5b3f2297ed323ec9bd834721c59f0b6fc1285cdf736070b161ad954670b80ff"
+    },
+    {
+      "name": "Pandafish-v2.0-linux-arm64.tar.gz",
+      "sha256": "64a03226a581a40aef9deb720bc4ad450c7344751683f648fd60b43c1669b841",
+      "bytes": 2074622,
+      "binary_sha256": "2a213785ea470e890fd157230cd4676393b78d3d6118fe8a457650ee7bf343c0"
+    },
+    {
+      "name": "Pandafish-v2.0-windows-amd64.zip",
+      "sha256": "2b2d88329bd379c3d933af52aea6745e3b9c76867483138d69c39845f47aee81",
+      "bytes": 2282911,
+      "binary_sha256": "1a99a06c1368b4619a31d29a4891a9dbeaa17be06fe2313d49db6a67c1479171"
+    },
+    {
+      "name": "Pandafish-v2.0-windows-arm64.zip",
+      "sha256": "428955e46a485a48dbd684105ebb66738a3400fd1ce0901f09068d3d4d52f2b0",
+      "bytes": 2109989,
+      "binary_sha256": "7c1f1061edb1b8419718dc14ce8c196de20d1ae5cbd37c55b0577268ffa87f65"
+    }
+  ]
+}

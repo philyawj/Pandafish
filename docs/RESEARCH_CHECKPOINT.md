@@ -14,12 +14,18 @@ were preserved at that checkpoint. A prospectively amended aggregate-load
 policy passed ordinary and defined-load identity fixtures. The original
 journals completed under that policy with 192 pairs, 384 independently
 replayed games and an 80.34% candidate score. Closing host comparability
-passed. The final release gate is blocked by sustained unloaded
-ordinary-search ping and stop latency. The native soak localized the
-delay and preserved both attempts. Version-only identity and packaging
-await a resolved runtime gate. The final opening allocation is consumed.
+passed. The original one-processor soak failures isolated sustained
+ordinary-search scheduling latency. The prospectively selected deployment
+profile uses the Go default with `GOMAXPROCS` unset. It passed the
+unloaded and contended M2 soak, native clocks and actual offline client
+checks on the exact RC. The v2.0 version-only rebuild and reproducible
+six-target distribution are ready for owner review. The final opening
+allocation is consumed. After separate publication authorization, use the
+published v2.0 artifact as the future comparison baseline with fresh
+independent families and its own budget.
 [Stage 6 checkpoint](STAGE_6.md)
 · [Frozen protocol](../tools/research/validation/v2-stage-6/PLAN.md)
+· [Publication handoff](../tools/research/validation/v2-stage-6/HANDOFF.md)
 
 ## Stage 5 owner review
 

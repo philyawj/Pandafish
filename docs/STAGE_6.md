@@ -1,8 +1,9 @@
 # Pandafish v2 Stage 6 qualification
 
-**The held-out strength and replay gates passed. The release gate is
-blocked by the unloaded latency results in the sustained native soak.**
-The frozen production candidate remains `Pandafish v2.0-rc1`.
+**Stage 6 passed.** The exact `Pandafish v2.0-rc1` passed the held-out
+decision and mandatory runtime gates. The verified version-only v2.0
+build and all six reproducible packages are ready for owner review in
+[PR #50](https://github.com/philyawj/Pandafish/pull/50).
 The original journals completed under the validated host amendment.
 
 ## Entry and holdout
@@ -87,8 +88,11 @@ and 50 losses** across 384 counted games. The five pair bins for
 The exact pair percentile 95% interval was **76.69%–83.85%**. The
 relative logistic Elo estimate is **+244.5** with a transformed interval
 of **+206.9 to +286.2**, for this measured matchup and clock profile.
-The family is the resampling unit. The observed score and the lower
-bound passed the prespecified 55% and 50% requirements.
+The interval takes the percentiles of the exact distribution of 192 draws
+with replacement from the empirical five-bin pair distribution. It treats
+the disjoint opening families as the independent units and preserves the
+color pairing. The conservative fallback was unnecessary. The observed
+score and the lower bound passed the prespecified 55% and 50% requirements.
 
 Both shards completed 96 pairs and independently replayed all 192
 counted games per shard with the pinned Stockfish oracle. The 393
@@ -117,7 +121,7 @@ records, compact PGNs and attempt IDs stay in owner-local
 Future development requires separate opening families.
 [Recovery and output paths](../tools/research/validation/v2-stage-6/RUNBOOK.md#primary-campaign-and-recovery)
 
-## Verified checks and pending gates
+## Verified checks on the original one-processor and correctness profiles
 
 - Both Go modules passed normal tests, race tests and vet. The pinned
   Stockfish rules tests passed. The existing 596-position independent
@@ -146,8 +150,7 @@ Future development requires separate opening families.
   formats and hashes match the Stage 5 build coverage. The closing
   checkout rebuilt to the exact frozen Darwin ARM64 hash. Native coverage
   is Darwin ARM64. The other five targets have cross-build coverage.
-  The version-only v2.0 identity, final compatibility verification and
-  distribution archives await resolution of the runtime gate.
+  The final v2.0 distribution has separate build and native package receipts.
 
 ## Sustained native runtime disposition
 
@@ -217,31 +220,72 @@ observations. The separate trace-off latency fixture passed with worst
 observed latency 0.318 ms across its unloaded and contended lanes.
 [Deployment soak, wire and latency receipts](../tools/research/validation/v2-stage-6/deployment-runtime)
 
+The deployment practical-clock fixtures passed all eight prescribed
+prefixes across both colors and both ponder settings. Stockfish
+independently checked all 56 counted engine turns with zero flags,
+14 ponder hits and 10 drained misses. Minimum pre-increment margins
+were 157.095 seconds at 3+2 and 3.668 seconds at 5+0.05. In the first
+deployment run, the Black 5+0.05 control delivered legal mate on turn
+eight. Stockfish confirmed checkmate and the wire recorded a clean exit.
+The corrected deterministic ponder-off peer followed legal predicted
+replies, so both colors at both clocks completed their full prefixes.
+The original failure, its trace and the terminal-position check are retained.
+
+The frozen RC matched all seven ordinary fixed-work requests across the
+benchmark and deployment scheduler settings. The pinned actual offline
+lichess-bot client passed both ponder settings on the RC and on the final
+archive build. Each run independently checked ten plies. The client verified
+default-off play, legal reply prediction, hit continuity, miss drain,
+actual-position reconstruction, clock propagation, reconnect and teardown.
+The RC hit retained generation 3 and 3,122 nodes at depth 3, then
+finished at depth 7 and 410,861 nodes. The release hit retained
+generation 3 and 3,283 nodes at depth 3, then finished at depth 7 and
+410,318 nodes. These are timed protocol observations. Fixed-work parity
+uses a separate deterministic fixture.
+[Clock and RC client results](../tools/research/validation/v2-stage-6/deployment-runtime)
+· [Final client results](../tools/research/validation/v2-stage-6/release-verification)
+
+## Version-only release and platform coverage
+
+The final v2.0 build commit is
+`9d014da7832e944b25617895bebaaa5b4744e5d6`. After normalizing the UCI
+name, the 57 production source and module entries matched the RC bytes.
+The archive's native executable has SHA-256
+`be15ccfc3ac99fd660f3e5cd87c60ba08d8ca4b69f66bc89c09fae6f684ea0c7`.
+Its UCI transcript and all seven fixed-work requests matched the frozen RC
+after name normalization. Both modules passed normal, race and vet checks
+on the final source. Two clean exports produced identical executables,
+archives, manifest and checksum list. All archives passed structural
+verification. The extracted Darwin ARM64 executable passed native UCI
+smoke and offline client checks. Darwin AMD64, Linux ARM64, Linux AMD64,
+Windows ARM64 and Windows AMD64 have cross-build and package coverage.
+Their native tests remain pending separate access.
+[Full source identities, hashes and local paths](../tools/research/validation/v2-stage-6/HANDOFF.md)
+
 ## Resource ledger and review boundary
 
 | Debit | Aggregate CPU-hours | Occupied benchmark host-hours | Charged starts |
 | --- | ---: | ---: | ---: |
 | Final primary campaign and independent replay | 2.895 | 1.595 | 777 |
-| Runtime, development fixtures, integration and closing work | 1.446 | 1.202 | 223 |
-| Stage 6 total | 4.341 | 2.798 | 1,000 |
-| Project cumulative | 14.984 | 8.960 | 4,658 |
+| Runtime, development fixtures, integration and closing work | 2.119 | 1.831 | 333 |
+| Stage 6 total | 5.014 | 3.426 | 1,110 |
+| Project cumulative | 15.658 | 9.588 | 4,768 |
 
 The final campaign started 393 games and audited 384 counted games.
 The fixture allowance includes both native soak attempts, the 37
 development host-validation charges, both-module checks and the earlier
 clock and offline-client fixtures. The aggregate ledger includes the
 initial cache failure, all interrupted starts, and setup and evidence
-allowances. Idle host holds are outside occupied time. Both Stage 6
-reservations and the original project ceilings were respected.
-[Closing checks and cumulative ledger](../tools/research/validation/v2-stage-6/closing)
+allowances. Idle host holds are outside occupied time. The completed
+campaign preserved its ledger and transferred unused capacity
+prospectively. Stage 6 and the project stayed within their ceilings.
+[Final resource accounting](../tools/research/validation/v2-stage-6/RESOURCE_ACCOUNTING.md)
 
-The exact RC and the complete held-out record are ready for owner review.
-A production playing-source correction requires separate authorization
-and an independent qualification plan. The consumed final opening
-families remain unavailable for subsequent experiments. The conditional
-publication runbook records the later version-only comparison, package
-verification and publication steps.
-[Draft release notes](../tools/research/validation/v2-stage-6/PROPOSED_RELEASE_NOTES.md)
+The owner review includes the exact RC, version-only build, immutable
+holdout record and prepared assets. The final allocation is consumed.
+The publication runbook covers merged-source and asset verification,
+annotated tag creation and release verification after separate authorization.
+[Proposed release notes](../tools/research/validation/v2-stage-6/PROPOSED_RELEASE_NOTES.md)
 · [Publication runbook](../tools/research/validation/v2-stage-6/RUNBOOK.md#packaging-and-publication-handoff-after-qualification)
 
 [Checkpoint ledger and receipts](../tools/research/validation/v2-stage-6/checks)

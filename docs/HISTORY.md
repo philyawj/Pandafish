@@ -1,8 +1,6 @@
 # Pandafish version history
 
-Earlier milestones and their original research links are preserved below.
-The [v1.0 milestone and development pause](../README.md#milestones-and-plans)
-mark the current project state. Benchmark evidence remains in the linked reports.
+Milestones and the original benchmark evidence are preserved below.
 
 
 **v0.1: Get games working (complete).** This release built a minimal Go engine
@@ -194,3 +192,9 @@ repeatable Go research workflow. See the
 preserve all research and document the development pause. See the
 [v1.0 research and evidence](RESEARCH_V024.md) and
 [release validation](../tools/research/v1.0-validation.md).
+
+**v2.0: Independently qualified engine milestone.** Adopt history-based
+ordering, guarded reductions and contextual tapered evaluation. Add genuine
+default-disabled UCI pondering and a strict-increment Go tournament workflow
+with independent replay and durable recovery. See the
+[held-out decision and runtime qualification](STAGE_6.md).
