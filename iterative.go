@@ -12,6 +12,8 @@ import (
 
 type searchResult struct {
 	move         string
+	reply        uint16
+	ponder       string
 	depth, score int
 	metrics      telemetry.Metrics
 }
@@ -35,15 +37,20 @@ func iterativeSearchWithTable(ctx context.Context, position *chess.Position, lim
 }
 
 func iterativeSearchWithHistory(ctx context.Context, position *chess.Position, limits goLimits, budget timeBudget, start time.Time, table *transpositionTable, history []uint64) searchResult {
-	table.generation++
-	worker := searcher{ctx: ctx, table: table, killers: new(killerTable), history: new(quietHistory)}
-	for _, key := range history {
-		worker.pushKey(key)
-	}
+	worker := newSearcher(ctx, table, history)
 	if budget.timed {
 		worker.deadline = start.Add(budget.hard)
 	}
 	return worker.iterate(position, rootMoves(position, limits.searchMoves), limits.depth, budget, start)
+}
+
+func newSearcher(ctx context.Context, table *transpositionTable, history []uint64) *searcher {
+	table.generation++
+	worker := &searcher{ctx: ctx, table: table, killers: new(killerTable), history: new(quietHistory)}
+	for _, key := range history {
+		worker.pushKey(key)
+	}
+	return worker
 }
 
 func (worker *searcher) iterate(position *chess.Position, moves []chess.Move, depthLimit int, budget timeBudget, start time.Time) (result searchResult) {
@@ -62,6 +69,7 @@ func (worker *searcher) iterate(position *chess.Position, moves []chess.Move, de
 			Timed:     budget.timed,
 			SoftMS:    float64(budget.soft) / float64(time.Millisecond),
 			HardMS:    float64(budget.hard) / float64(time.Millisecond),
+			PonderHit: worker.hitProgress,
 			Reason:    reason,
 			Fallback:  result.depth == 0 && result.move != "0000",
 			ScoreKind: "unknown",
@@ -84,8 +92,17 @@ func (worker *searcher) iterate(position *chess.Position, moves []chess.Move, de
 	}
 	for depth := 1; depth <= depthLimit; depth++ {
 		reason = "soft_limit"
-		if worker.stopped() || (budget.timed && !worker.clock().Before(start.Add(budget.soft))) {
+		if worker.stopped() {
 			break
+		}
+		if worker.ponder == nil && budget.timed {
+			chargedAt := start
+			if !worker.chargedAt.IsZero() {
+				chargedAt = worker.chargedAt
+			}
+			if !worker.clock().Before(chargedAt.Add(budget.soft)) {
+				break
+			}
 		}
 		reason = "interrupted"
 		worker.nodes++
@@ -93,7 +110,10 @@ func (worker *searcher) iterate(position *chess.Position, moves []chess.Move, de
 		if !complete {
 			break
 		}
-		result = searchResult{move: best[0], depth: depth, score: score}
+		result = searchResult{move: best[0], reply: worker.rootReply, depth: depth, score: score}
+		if worker.ponder != nil {
+			worker.ponderDepth = depth
+		}
 		reason = "depth"
 		// Search the previous iteration's proven best move first.
 		i := slices.IndexFunc(moves, func(move chess.Move) bool { return move.String() == result.move })
@@ -110,12 +130,14 @@ func (worker *searcher) root(position *chess.Position, moves []chess.Move, depth
 	defer worker.popPosition(position)
 	var best []string
 	bestScore := -searchInfinity
+	worker.rootReply = 0
 	for _, move := range moves {
 		if worker.stopped() {
 			return nil, 0, false
 		}
 		// A fail-high in the child proves the move cannot beat the incumbent.
 		// Only a strict improvement replaces it; ties need no exact re-search.
+		worker.childReply = 0
 		score, complete := worker.childSearch(worker.childPosition(position, &move, 1), depth-1, -searchInfinity, -bestScore, move.HasTag(chess.Check), 1)
 		if !complete {
 			return nil, 0, false
@@ -123,6 +145,7 @@ func (worker *searcher) root(position *chess.Position, moves []chess.Move, depth
 		score = -score
 		if score > bestScore {
 			bestScore, best = score, best[:0]
+			worker.rootReply = worker.childReply
 		}
 		if score == bestScore && len(best) == 0 {
 			best = append(best, move.String())

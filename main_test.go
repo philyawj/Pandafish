@@ -12,7 +12,7 @@ func TestUCI(t *testing.T) {
 	tests := []struct {
 		name, commands, want string
 	}{
-		{"handshake", "\n  uci \nisready\nsetoption name Hash value 16\nunknown\nstop\nquit\nisready", "id name Pandafish v1.0\nid author philyawj\nuciok\nreadyok\n"},
+		{"handshake", "\n  uci \nisready\nsetoption name Hash value 16\nunknown\nstop\nquit\nisready", "id name Pandafish v2.0-rc1\nid author philyawj\noption name Ponder type check default false\nuciok\nreadyok\n"},
 		{"history", "position startpos moves e2e4 e7e5\ngo wtime 1000 btime 1000 searchmoves g1f3", "bestmove g1f3\n"},
 		{"no implicit move", "position startpos\ngo searchmoves e2e4\ngo searchmoves e2e4", "bestmove e2e4\nbestmove e2e4\n"},
 		{"new game", "position startpos moves e2e4\nucinewgame\ngo searchmoves d2d4", "bestmove d2d4\n"},
@@ -45,7 +45,7 @@ func TestUCI(t *testing.T) {
 				count := 0
 				switch fields[0] {
 				case "uci":
-					count = 3
+					count = 4
 				case "isready":
 					count = 1
 				case "go":
@@ -59,7 +59,9 @@ func TestUCI(t *testing.T) {
 					}
 				}
 				for range count {
-					got.WriteString(session.read() + "\n")
+					line := session.read()
+					move, _, _ := strings.Cut(line, " ponder ")
+					got.WriteString(move + "\n")
 				}
 			}
 			if got.String() != tt.want {
@@ -75,7 +77,8 @@ func TestLegalMoveSelection(t *testing.T) {
 	for range 100 {
 		session.send("go movetime 1")
 		line := session.read()
-		if !strings.HasPrefix(line, "bestmove ") || !slices.Contains(legal, strings.TrimPrefix(line, "bestmove ")) {
+		move, _, _ := strings.Cut(strings.TrimPrefix(line, "bestmove "), " ponder ")
+		if !strings.HasPrefix(line, "bestmove ") || !slices.Contains(legal, move) {
 			t.Fatalf("invalid response: %q", line)
 		}
 	}

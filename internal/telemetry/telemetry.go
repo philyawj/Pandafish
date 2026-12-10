@@ -16,17 +16,30 @@ const Environment = "PANDAFISH_TRACE_DIR"
 // Metrics describes the last completed iteration, plus work in interrupted ones.
 // Scores are from the root side's perspective. Mate values give a sign, not distance.
 type Metrics struct {
-	Depth     int      `json:"depth"`
-	Nodes     uint64   `json:"nodes"`
-	ElapsedMS float64  `json:"elapsed_ms"`
-	Timed     bool     `json:"timed"`
-	SoftMS    float64  `json:"soft_ms"`
-	HardMS    float64  `json:"hard_ms"`
-	Reason    string   `json:"reason"`
-	Fallback  bool     `json:"fallback"`
-	ScoreKind string   `json:"score_kind"`
-	Score     int      `json:"score"`
-	PV        []string `json:"pv,omitempty"` // Only the root move is currently retained.
+	Depth        int             `json:"depth"`
+	Nodes        uint64          `json:"nodes"`
+	ElapsedMS    float64         `json:"elapsed_ms"`
+	Timed        bool            `json:"timed"`
+	SoftMS       float64         `json:"soft_ms"`
+	HardMS       float64         `json:"hard_ms"`
+	PonderMS     float64         `json:"ponder_ms,omitempty"`
+	PonderWorkMS float64         `json:"ponder_work_ms,omitempty"`
+	ChargedMS    float64         `json:"charged_ms,omitempty"`
+	PonderHit    *PonderProgress `json:"ponder_hit,omitempty"`
+	Reason       string          `json:"reason"`
+	Fallback     bool            `json:"fallback"`
+	ScoreKind    string          `json:"score_kind"`
+	Score        int             `json:"score"`
+	PV           []string        `json:"pv,omitempty"` // Only the root move is currently retained.
+}
+
+// PonderProgress identifies the completed work observed when the worker
+// adopted the hit, including any nodes already visited in a live iteration.
+type PonderProgress struct {
+	Generation uint16 `json:"generation"`
+	Depth      int    `json:"depth"`
+	Nodes      uint64 `json:"nodes"`
+	Parked     bool   `json:"parked"`
 }
 
 type Event struct {

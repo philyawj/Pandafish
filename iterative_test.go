@@ -95,7 +95,7 @@ func TestTimedUCIMove(t *testing.T) {
 	session := newUCISession(t)
 	started := time.Now()
 	session.send("go movetime 20")
-	move := session.read()
+	move, _, _ := strings.Cut(session.read(), " ponder ")
 	legal := false
 	for _, candidate := range chess.StartingPosition().ValidMoves() {
 		if move == "bestmove "+candidate.String() {

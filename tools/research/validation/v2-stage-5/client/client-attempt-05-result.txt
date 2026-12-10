@@ -1,0 +1,12 @@
+=== RUN   TestActualClientPonder
+=== RUN   TestActualClientPonder/ponder=false
+    ponder_fixture_test.go:41: no move; see /Users/philyawj/projects/Pandafish/tmp/v2-stage-5/client-attempt-05/client-false/client.log
+=== RUN   TestActualClientPonder/ponder=true
+    ponder_fixture_test.go:41: enabled=true streams=2 independently legal plies=7 history=b1c3 a7a5 e2e4 d7d6 g1f3 a5a4 d2d4
+--- FAIL: TestActualClientPonder (28.59s)
+    --- FAIL: TestActualClientPonder/ponder=false (15.94s)
+    --- PASS: TestActualClientPonder/ponder=true (12.33s)
+FAIL
+real 28.63
+user 14.51
+sys 0.90

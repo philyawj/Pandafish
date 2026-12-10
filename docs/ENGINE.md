@@ -133,22 +133,33 @@ makes no absolute real-time guarantee.
 `isready` remains responsive during search. `stop` returns the last completed
 result or legal fallback. Position changes, new games, and replacement
 searches cancel old work. `go infinite` holds its result until `stop`.
-`go ponder` also waits; `ponderhit` restarts a fresh timed search using its
-original limits. Pondering remains disabled in the example configuration.
+`go ponder` searches the supplied predicted position immediately. It
+holds a completed result until `ponderhit` or `stop`. A hit switches the
+same worker to the supplied clock and increment, using command receipt as
+the start of ordinary time. Completed depth, root order, history, nodes
+and table access carry through the hit. A worker already at its depth
+limit parks on a channel and releases the held result on hit. A ponder
+request that also specifies `infinite` continues to await `stop`.
+
+`option name Ponder type check default false` advertises client support.
+Setting it is a client hint. Only an explicit `go ponder` starts
+speculative work. The engine can send `bestmove MOVE ponder REPLY` from a
+completed search. The reply is carried by the searched root child and
+checked against the actual game after applying MOVE. A fallback or
+transposition-table cutoff cannot supply a reply. Pondering remains
+disabled in the example configuration.
+
 Invalid recognized search limits produce an `info string` error; unknown
 commands and unsupported engine options are ignored.
 
 ## v2 pondering plan
 
-Stage 2 should establish search-session ownership under the existing controller
-and keep v1.0's non-ponder fixed-depth and transcript behavior covered.
-Stage 5 is the feature stage. Current controller serialization and worker join
-already protect mutable caches. The main changes are a hit-aware clock inside
-an active worker and verified two-ply reply reporting. Moving ownership and
-ordinary cancellation tests earlier protects the Stage 2 baseline before any
-competitive work. Keep one search worker and the same rules backend.
+Stage 2 established search-session ownership under the existing
+controller. Stage 5 adds a hit-aware clock and verified two-ply reply
+reporting to the same worker and rules backend. Controller serialization
+and worker joins protect mutable caches.
 
-| Transition | Proposed Go behavior |
+| Transition | Go behavior |
 | --- | --- |
 | UCI handshake / setoption | Advertise `option name Ponder type check default false`. Accept the setting without launching speculative work. Start pondering only on explicit `go ponder`, including for a protocol-capable caller that did not set the hint. No unsolicited work in the default client path. |
 | Start the request | Controller snapshots the supplied root and full repetition history including the predicted move. One worker owns the position caches, game TT, mutable search data, per-ply state, nodes and completed result. Give each request a generation and one publication right. Keep the controller as sole stdout/protocol owner. |

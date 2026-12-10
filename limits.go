@@ -83,7 +83,7 @@ type timeBudget struct {
 // Explicit move time takes precedence over clock allocation, but is capped by
 // the usable remaining clock when supplied. Depth is an additional limit.
 func (limits goLimits) budget(turn chess.Color) (timeBudget, error) {
-	if limits.infinite || limits.ponder {
+	if limits.infinite {
 		return timeBudget{}, nil
 	}
 	side := 0

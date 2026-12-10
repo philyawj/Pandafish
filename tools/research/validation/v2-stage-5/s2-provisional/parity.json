@@ -1,0 +1,53 @@
+{
+  "created_utc": "2026-12-09T19:13:14.03332Z",
+  "input_identities": {
+    "tmp/v2-stage-5/_s2-integration/work.json": {
+      "sha256": "bef6274b7db1fe83e61132eda65b36a5d6fb8688315afd3bf51a56bdc543a0f3",
+      "bytes": 288225
+    },
+    "tmp/v2-stage-5/strength-diagnostics/s2-warm.json": {
+      "sha256": "288b89bca08b88f47e822d76f1eea18821fb2355364a3b316af317847a400887",
+      "bytes": 288632
+    }
+  },
+  "issues": [],
+  "median_time_ratio": 0.9990186709155445,
+  "node_ratios": [
+    1
+  ],
+  "options": {
+    "Values": false,
+    "Parallel": false,
+    "Baseline": "tmp/v2-stage-5/strength-diagnostics/s2-warm.json",
+    "Candidate": "tmp/v2-stage-5/_s2-integration/work.json",
+    "Out": "tmp/v2-stage-5/_s2-integration/parity.json",
+    "Reference": "",
+    "Pairs": 1,
+    "Roots": 1145,
+    "Depth": 5,
+    "MaxTimeRatio": 0,
+    "MaxNodeRatio": 1,
+    "MinOpportunity": 0,
+    "Exact": true
+  },
+  "pairs": [
+    {
+      "baseline_ms": 17928.421034999992,
+      "baseline_nodes": 27242362,
+      "candidate_ms": 17910.827353999983,
+      "candidate_nodes": 27242362,
+      "changed_roots": 0,
+      "contradictions": 0,
+      "node_ratio": 1,
+      "opportunity_captures": 0,
+      "opportunity_fraction": 0,
+      "opportunity_nodes": 0,
+      "pair": 1,
+      "time_ratio": 0.9990186709155445
+    }
+  ],
+  "passed": true,
+  "time_ratios": [
+    0.9990186709155445
+  ]
+}

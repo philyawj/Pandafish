@@ -1,0 +1,12 @@
+--- a/stage4_match_test.go
++++ b/stage4_match_test.go
+@@ -35,7 +35,8 @@
+ 	if plan.Offset < 0 || plan.Starts < 2*plan.Pairs || plan.Starts%2 != 0 ||
+ 		plan.Wall <= 0 || plan.CPU <= 0 || plan.Game <= 0 ||
+ 		!(plan.Pairs == 32 && plan.BaseMS == 5000 && plan.IncrementMS == 50 ||
+-			(plan.Pairs == 32 || plan.Pairs == 96 || plan.Pairs == 128) && plan.BaseMS == 10000 && plan.IncrementMS == 100) {
++			(plan.Pairs == 16 || plan.Pairs == 32 || plan.Pairs == 96 || plan.Pairs == 128) &&
++				plan.BaseMS == 10000 && plan.IncrementMS == 100) {
+ 		t.Fatal("invalid Stage 4B lane")
+ 	}
+ 	return plan

@@ -1,0 +1,169 @@
+=== RUN   TestUCI
+=== RUN   TestUCI/handshake
+=== RUN   TestUCI/history
+=== RUN   TestUCI/no_implicit_move
+=== RUN   TestUCI/new_game
+=== RUN   TestUCI/castling
+=== RUN   TestUCI/castling_history
+=== RUN   TestUCI/en_passant
+=== RUN   TestUCI/en_passant_history
+=== RUN   TestUCI/promotion
+=== RUN   TestUCI/promotion_history
+=== RUN   TestUCI/checkmate
+=== RUN   TestUCI/stalemate
+=== RUN   TestUCI/king_safety
+=== RUN   TestUCI/infinite
+=== RUN   TestUCI/ponder
+--- PASS: TestUCI (0.94s)
+    --- PASS: TestUCI/handshake (0.00s)
+    --- PASS: TestUCI/history (0.03s)
+    --- PASS: TestUCI/no_implicit_move (0.18s)
+    --- PASS: TestUCI/new_game (0.08s)
+    --- PASS: TestUCI/castling (0.08s)
+    --- PASS: TestUCI/castling_history (0.09s)
+    --- PASS: TestUCI/en_passant (0.10s)
+    --- PASS: TestUCI/en_passant_history (0.10s)
+    --- PASS: TestUCI/promotion (0.10s)
+    --- PASS: TestUCI/promotion_history (0.10s)
+    --- PASS: TestUCI/checkmate (0.00s)
+    --- PASS: TestUCI/stalemate (0.00s)
+    --- PASS: TestUCI/king_safety (0.10s)
+    --- PASS: TestUCI/infinite (0.00s)
+    --- PASS: TestUCI/ponder (0.00s)
+=== RUN   TestPonderActiveHitContinuesSameWork
+    ponder_test.go:69: generation=1 depth before=1, nodes before=23, depth after=3, nodes after=832
+--- PASS: TestPonderActiveHitContinuesSameWork (0.00s)
+=== RUN   TestPonderControlledClockBoundaries
+=== RUN   TestPonderControlledClockBoundaries/w/0+0
+=== RUN   TestPonderControlledClockBoundaries/w/0+5
+=== RUN   TestPonderControlledClockBoundaries/w/1+0
+=== RUN   TestPonderControlledClockBoundaries/w/1+5
+=== RUN   TestPonderControlledClockBoundaries/w/2+0
+=== RUN   TestPonderControlledClockBoundaries/w/2+5
+=== RUN   TestPonderControlledClockBoundaries/w/3+0
+=== RUN   TestPonderControlledClockBoundaries/w/3+5
+=== RUN   TestPonderControlledClockBoundaries/w/4+0
+=== RUN   TestPonderControlledClockBoundaries/w/4+5
+=== RUN   TestPonderControlledClockBoundaries/w/5+0
+=== RUN   TestPonderControlledClockBoundaries/w/5+5
+=== RUN   TestPonderControlledClockBoundaries/w/6+0
+=== RUN   TestPonderControlledClockBoundaries/w/6+5
+=== RUN   TestPonderControlledClockBoundaries/w/7+0
+=== RUN   TestPonderControlledClockBoundaries/w/7+5
+=== RUN   TestPonderControlledClockBoundaries/w/8+0
+=== RUN   TestPonderControlledClockBoundaries/w/8+5
+=== RUN   TestPonderControlledClockBoundaries/w/9+0
+=== RUN   TestPonderControlledClockBoundaries/w/9+5
+=== RUN   TestPonderControlledClockBoundaries/w/10+0
+=== RUN   TestPonderControlledClockBoundaries/w/10+5
+=== RUN   TestPonderControlledClockBoundaries/b/0+0
+=== RUN   TestPonderControlledClockBoundaries/b/0+5
+=== RUN   TestPonderControlledClockBoundaries/b/1+0
+=== RUN   TestPonderControlledClockBoundaries/b/1+5
+=== RUN   TestPonderControlledClockBoundaries/b/2+0
+=== RUN   TestPonderControlledClockBoundaries/b/2+5
+=== RUN   TestPonderControlledClockBoundaries/b/3+0
+=== RUN   TestPonderControlledClockBoundaries/b/3+5
+=== RUN   TestPonderControlledClockBoundaries/b/4+0
+=== RUN   TestPonderControlledClockBoundaries/b/4+5
+=== RUN   TestPonderControlledClockBoundaries/b/5+0
+=== RUN   TestPonderControlledClockBoundaries/b/5+5
+=== RUN   TestPonderControlledClockBoundaries/b/6+0
+=== RUN   TestPonderControlledClockBoundaries/b/6+5
+=== RUN   TestPonderControlledClockBoundaries/b/7+0
+=== RUN   TestPonderControlledClockBoundaries/b/7+5
+=== RUN   TestPonderControlledClockBoundaries/b/8+0
+=== RUN   TestPonderControlledClockBoundaries/b/8+5
+=== RUN   TestPonderControlledClockBoundaries/b/9+0
+=== RUN   TestPonderControlledClockBoundaries/b/9+5
+=== RUN   TestPonderControlledClockBoundaries/b/10+0
+=== RUN   TestPonderControlledClockBoundaries/b/10+5
+--- PASS: TestPonderControlledClockBoundaries (0.01s)
+    --- PASS: TestPonderControlledClockBoundaries/w/0+0 (0.00s)
+    --- PASS: TestPonderControlledClockBoundaries/w/0+5 (0.00s)
+    --- PASS: TestPonderControlledClockBoundaries/w/1+0 (0.00s)
+    --- PASS: TestPonderControlledClockBoundaries/w/1+5 (0.00s)
+    --- PASS: TestPonderControlledClockBoundaries/w/2+0 (0.00s)
+    --- PASS: TestPonderControlledClockBoundaries/w/2+5 (0.00s)
+    --- PASS: TestPonderControlledClockBoundaries/w/3+0 (0.00s)
+    --- PASS: TestPonderControlledClockBoundaries/w/3+5 (0.00s)
+    --- PASS: TestPonderControlledClockBoundaries/w/4+0 (0.00s)
+    --- PASS: TestPonderControlledClockBoundaries/w/4+5 (0.00s)
+    --- PASS: TestPonderControlledClockBoundaries/w/5+0 (0.00s)
+    --- PASS: TestPonderControlledClockBoundaries/w/5+5 (0.00s)
+    --- PASS: TestPonderControlledClockBoundaries/w/6+0 (0.00s)
+    --- PASS: TestPonderControlledClockBoundaries/w/6+5 (0.00s)
+    --- PASS: TestPonderControlledClockBoundaries/w/7+0 (0.00s)
+    --- PASS: TestPonderControlledClockBoundaries/w/7+5 (0.00s)
+    --- PASS: TestPonderControlledClockBoundaries/w/8+0 (0.00s)
+    --- PASS: TestPonderControlledClockBoundaries/w/8+5 (0.00s)
+    --- PASS: TestPonderControlledClockBoundaries/w/9+0 (0.00s)
+    --- PASS: TestPonderControlledClockBoundaries/w/9+5 (0.00s)
+    --- PASS: TestPonderControlledClockBoundaries/w/10+0 (0.00s)
+    --- PASS: TestPonderControlledClockBoundaries/w/10+5 (0.00s)
+    --- PASS: TestPonderControlledClockBoundaries/b/0+0 (0.00s)
+    --- PASS: TestPonderControlledClockBoundaries/b/0+5 (0.00s)
+    --- PASS: TestPonderControlledClockBoundaries/b/1+0 (0.00s)
+    --- PASS: TestPonderControlledClockBoundaries/b/1+5 (0.00s)
+    --- PASS: TestPonderControlledClockBoundaries/b/2+0 (0.00s)
+    --- PASS: TestPonderControlledClockBoundaries/b/2+5 (0.00s)
+    --- PASS: TestPonderControlledClockBoundaries/b/3+0 (0.00s)
+    --- PASS: TestPonderControlledClockBoundaries/b/3+5 (0.00s)
+    --- PASS: TestPonderControlledClockBoundaries/b/4+0 (0.00s)
+    --- PASS: TestPonderControlledClockBoundaries/b/4+5 (0.00s)
+    --- PASS: TestPonderControlledClockBoundaries/b/5+0 (0.00s)
+    --- PASS: TestPonderControlledClockBoundaries/b/5+5 (0.00s)
+    --- PASS: TestPonderControlledClockBoundaries/b/6+0 (0.00s)
+    --- PASS: TestPonderControlledClockBoundaries/b/6+5 (0.00s)
+    --- PASS: TestPonderControlledClockBoundaries/b/7+0 (0.00s)
+    --- PASS: TestPonderControlledClockBoundaries/b/7+5 (0.00s)
+    --- PASS: TestPonderControlledClockBoundaries/b/8+0 (0.00s)
+    --- PASS: TestPonderControlledClockBoundaries/b/8+5 (0.00s)
+    --- PASS: TestPonderControlledClockBoundaries/b/9+0 (0.00s)
+    --- PASS: TestPonderControlledClockBoundaries/b/9+5 (0.00s)
+    --- PASS: TestPonderControlledClockBoundaries/b/10+0 (0.00s)
+    --- PASS: TestPonderControlledClockBoundaries/b/10+5 (0.00s)
+=== RUN   TestPonderWireRandomized
+    ponder_test.go:207: passed 1000 sequences, PCG seeds 2026120905 and 2026120906, goroutines before=4 after=5
+--- PASS: TestPonderWireRandomized (0.07s)
+=== RUN   TestPonderQuitAndEOF
+=== RUN   TestPonderQuitAndEOF/quit/depth_1
+=== RUN   TestPonderQuitAndEOF/quit/depth_64
+=== RUN   TestPonderQuitAndEOF/EOF/depth_1
+=== RUN   TestPonderQuitAndEOF/EOF/depth_64
+--- PASS: TestPonderQuitAndEOF (0.00s)
+    --- PASS: TestPonderQuitAndEOF/quit/depth_1 (0.00s)
+    --- PASS: TestPonderQuitAndEOF/quit/depth_64 (0.00s)
+    --- PASS: TestPonderQuitAndEOF/EOF/depth_1 (0.00s)
+    --- PASS: TestPonderQuitAndEOF/EOF/depth_64 (0.00s)
+=== RUN   TestPonderPredictions
+=== RUN   TestPonderPredictions/normal
+=== RUN   TestPonderPredictions/en_passant
+=== RUN   TestPonderPredictions/promotion
+--- PASS: TestPonderPredictions (0.25s)
+    --- PASS: TestPonderPredictions/normal (0.20s)
+    --- PASS: TestPonderPredictions/en_passant (0.00s)
+    --- PASS: TestPonderPredictions/promotion (0.00s)
+=== RUN   TestPonderReplyHistoryAndTable
+--- PASS: TestPonderReplyHistoryAndTable (0.00s)
+=== RUN   TestUCICacheLifecycle
+    transposition_test.go:214: UCI nodes: first=832 reused=181 after_new_game=832
+--- PASS: TestUCICacheLifecycle (0.00s)
+=== RUN   TestUCIReplacementAndStops
+--- PASS: TestUCIReplacementAndStops (0.00s)
+=== RUN   TestUCIInvalidLimits
+--- PASS: TestUCIInvalidLimits (0.00s)
+=== RUN   TestUCIQuitDuringSearch
+--- PASS: TestUCIQuitDuringSearch (0.00s)
+=== RUN   TestUCIClockSequence
+--- PASS: TestUCIClockSequence (0.65s)
+=== RUN   TestUCINewGameCancelsPendingSearch
+--- PASS: TestUCINewGameCancelsPendingSearch (0.00s)
+=== RUN   TestUCIHeldResultsAndResponsiveStop
+=== RUN   TestUCIHeldResultsAndResponsiveStop/infinite
+=== RUN   TestUCIHeldResultsAndResponsiveStop/ponder
+--- PASS: TestUCIHeldResultsAndResponsiveStop (0.06s)
+    --- PASS: TestUCIHeldResultsAndResponsiveStop/infinite (0.02s)
+    --- PASS: TestUCIHeldResultsAndResponsiveStop/ponder (0.02s)
+PASS
+ok  	github.com/philyawj/Pandafish	2.432s

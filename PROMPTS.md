@@ -1609,3 +1609,742 @@ The objective is to substantially improve Pandafish while preserving its identit
 Make a serious, sustained effort to accomplish that objective.
 
 #GOCOOKING
+
+# Pandafish v2.0 — Stage 5: Integrated Strength Development, Genuine Pondering and Release Candidate Qualification
+
+Begin Stage 5 of the Pandafish v2.0 development project.
+
+This is a fresh Codex context using GPT-6.2-Sol at High reasoning effort.
+
+I explicitly authorize autonomous research, implementation, competitive experimentation, targeted additional strength development, genuine UCI pondering implementation, integration testing, local computation, documentation updates, commits, pushing the dedicated branch and opening the Stage 5 pull request.
+
+## 1. Context and objectives
+
+Stage 4B successfully achieved a substantial competitive improvement through ambitious, evidence-driven research and coordinated search and evaluation development.
+
+The independently qualified H5 engine achieved:
+
+- 78.39% over 192 games against original Pandafish v1.0 at 10+0.1, with a paired 95% interval of 72.92%–83.59%.
+- 80.47% over 256 games against the Stage 4 entry engine at 10+0.1, with a paired 95% interval of 75.59%–85.16%.
+
+The accepted H5 engine combines search-local quiet cutoff history, guarded late-move reductions and contextual tapered evaluation.
+
+Stage 5 has three primary objectives:
+
+1. Implement and independently qualify genuine, default-disabled UCI pondering.
+2. Pursue additional meaningful competitive strength improvements where justified by research and experimental evidence.
+3. Integrate, validate and freeze the exact Pandafish v2.0 release candidate for Stage 6.
+
+We no longer need to rescue the fundamental competitive objective. Stage 4B accomplished it.
+
+However, we should not prematurely abandon promising opportunities to make Pandafish even stronger.
+
+Maintain the ambitious, creative and empirical research approach that succeeded in Stage 4B while protecting the qualified H5 baseline and mandatory release requirements.
+
+## 2. Establish repository context
+
+Verify that PR #48 has been merged and that current main contains the accepted Stage 4B implementation and evidence.
+
+Read:
+
+- AGENTS.md
+- PANDAFISH_V2_ROADMAP.md
+- PROMPTS.md
+- docs/RESEARCH_CHECKPOINT.md
+- docs/STAGE_2.md
+- docs/STAGE_3.md
+- docs/STAGE_4.md
+- docs/STAGE_4B.md
+- docs/ENGINE.md
+- docs/REPOSITORY_AUDIT_V2.md
+- Relevant benchmark, research, evidence and release documentation.
+- The complete Stage 4B experiment register and relevant candidate decisions.
+
+Create development/v2-stage-5 from verified merged main.
+
+Record this exact authorization in the existing prompt ledger.
+
+Freeze and reproduce the accepted H5 engine, qualified tournament runner and original Pandafish v1.0 reference.
+
+The Stage 4B qualified playing source is:
+
+4257dbbc06f85cd9400d5f6f151f85f1c12f5633
+
+The tested Darwin ARM64 executable SHA-256 is:
+
+81b8495fd5a31a3bd70606bbe8a8171e2002a61318cbb3313e8c40ecda99019b
+
+Verify these identities against the accepted repository state and handoff.
+
+Do not assume that the current checkout, an experimental branch or an unverified executable represents the qualified baseline.
+
+Preserve the exact H5 baseline throughout Stage 5 so unsuccessful additional work can be rejected without jeopardizing the demonstrated competitive gains.
+
+## 3. Preserve Pandafish's identity and engineering standards
+
+Pandafish must remain an entirely Go-native chess engine.
+
+All first-party engine, tooling, testing, benchmarking, diagnostic and research source must remain Go.
+
+Production builds must use CGO_ENABLED=0.
+
+Preserve the custom Go tournament runner, research infrastructure and existing chess backend.
+
+Pinned external executables and the actual external lichess-bot client remain permitted for independent development validation.
+
+Preserve existing supported standard-chess functionality and all six macOS, Linux and Windows distribution targets across AMD64 and ARM64.
+
+Do not introduce NNUE, Chess960, parallel search, personality development or unrelated features.
+
+Reuse existing tools rather than creating duplicate research infrastructure.
+
+Delegate deterministic execution, measurement, calculations, statistical analysis and evidence processing to Go.
+
+Reserve model reasoning for engineering, diagnosis, research prioritization and interpretation.
+
+## 4. Plan and prioritize mandatory work
+
+Before substantial implementation or experimentation, establish a Stage 5 execution plan covering:
+
+- Genuine pondering implementation and qualification.
+- Additional targeted strength research.
+- Ordinary-search regression protection.
+- Integrated prequalification.
+- Release candidate freezing.
+- Computational accounting and opening-family allocations.
+- Required closing validation.
+
+Prioritize mandatory pondering and integration requirements over optional strength development.
+
+Reserve sufficient resources for all mandatory work before launching optional competitive experiments.
+
+At minimum, preserve the roadmap's dedicated pondering and clock-validation reserve of 3 CPU-hours, 2 benchmark host-hours and 64 charged starts.
+
+Increase the internal reservation if the actual feature-validation plan requires more capacity, including fixtures, replay and recovery.
+
+Also reserve the resources and independent opening families necessary for integrated prequalification and final regression checks.
+
+Pondering and additional playing-strength development must remain separately attributable.
+
+You may organize their implementation order according to engineering dependencies and experimental efficiency, but do not allow optional strength research to leave mandatory feature qualification incomplete.
+
+## 5. Implement genuine UCI pondering
+
+Follow the complete pondering specification in docs/ENGINE.md, the Stage 2 search-session ownership foundations and relevant Stage 4B engine architecture.
+
+Review the UCI protocol, actual external lichess-bot behavior and Pandamizu's successful pondering implementation and qualification evidence.
+
+Pandafish must implement genuine pondering, not a simulated wait, repeated search or fresh timed search after ponderhit.
+
+### Public UCI interface
+
+Advertise:
+
+option name Ponder type check default false
+
+Accept the setting without initiating unsolicited speculative work.
+
+Pondering must remain disabled by default in ordinary client usage.
+
+Support explicit go ponder commands according to the documented UCI behavior, including protocol-capable callers that send them without setting the option.
+
+Provide legal predicted opponent replies through:
+
+bestmove MOVE ponder REPLY
+
+Only include a ponder reply when a valid continuation is available from a completed search result.
+
+Validate the predicted reply against the resulting position and relevant game history.
+
+Do not manufacture a prediction from an incomplete iteration, unrelated transposition-table bound or illegal continuation.
+
+### Genuine search behavior
+
+A ponder search must perform actual iterative search on the supplied predicted position before ponderhit.
+
+On ponderhit:
+
+- Continue the same search generation.
+- Preserve valid search work already performed.
+- Preserve completed iterations, accumulated nodes and search state.
+- Preserve applicable root ordering and transposition-table information.
+- Transition the existing worker to ordinary clock management without restarting the search.
+- Charge ordinary engine time only from receipt of ponderhit.
+- Respect the supplied clock and increment.
+- Return a previously completed legal result promptly when the post-hit budget does not permit further work.
+
+A warm transposition table following a restarted worker does not constitute genuine pondering.
+
+Prove work preservation and generation continuity using deterministic instrumentation and direct test evidence.
+
+If a ponder search reaches its work or depth limit before ponderhit, retain the completed result and park efficiently without prematurely publishing bestmove or busy polling.
+
+Maintain a single search worker and the existing controller ownership model.
+
+### Lifecycle and cancellation
+
+Implement correct handling of:
+
+- Immediate ponderhit.
+- Ponderhit during an active iteration.
+- Ponderhit after the worker has parked.
+- Stop before ponderhit.
+- Stop after ponderhit.
+- Incorrect predicted moves.
+- Position replacement.
+- Replacement go commands.
+- ucinewgame.
+- Repeated or stray ponderhit and stop commands.
+- isready during active searching.
+- Quit and EOF.
+- Terminal positions.
+- Restricted-root searches.
+- Special-move predictions.
+- Rapid command sequences and cancellation races.
+
+Maintain exclusive ownership of mutable search state.
+
+Prevent premature, duplicate or stale bestmove output.
+
+On an explicit stop, publish exactly one applicable legal result according to the documented lifecycle.
+
+On superseding commands and teardown, preserve the existing silent-cancellation semantics where specified.
+
+Join terminated workers before reusing shared mutable caches.
+
+Verify responsive cancellation and clean shutdown.
+
+Preserve the existing ordinary-search behavior when pondering is disabled.
+
+## 6. Independently qualify pondering
+
+Pondering is a mandatory feature gate, separate from competitive strength qualification.
+
+Implement a comprehensive Go-native qualification matrix using controlled clocks, deterministic fixtures, subprocess tests, seeded randomized command sequences and real-clock validation.
+
+Follow the detailed test requirements in docs/ENGINE.md.
+
+Verify:
+
+- Genuine search work before ponderhit.
+- Preservation of completed work across ponderhit.
+- Continued search within the same generation where time permits.
+- No pre-hit ordinary-clock charge.
+- Correct handling of completed and parked results.
+- Legal predicted opponent replies.
+- Correct hit and miss behavior.
+- Exactly-once result publication.
+- No stale output after position replacement.
+- Responsive protocol handling.
+- Race safety.
+- Bounded memory and goroutine behavior.
+- Efficient parked-worker CPU consumption.
+- Prompt cancellation and shutdown.
+- Ordinary-search parity.
+
+Target the documented 1,000 seeded randomized command sequences and applicable unloaded and defined-contention latency thresholds.
+
+Report worst-case latency as well as percentiles.
+
+Test the controlled-clock 0–10 ms boundary cases on both colors, with and without increment.
+
+Perform native M2 real-clock checks at practical and qualified low-clock settings.
+
+Carry forward the Stage 2 findings that the 80 ms + 5 ms stress profile produced genuine flags and remained outside the qualified profiles.
+
+Diagnose the underlying risks and establish explicitly qualified practical-clock boundaries.
+
+Do not assume that a synthetic boundary test establishes real operating-system scheduling guarantees at arbitrarily small time controls.
+
+Genuine flags in a required safety lane must be investigated rather than ignored.
+
+Perform practical 3+2 validation with pondering enabled and disabled.
+
+Measure idle, active-search, parked and defined shared-host behavior.
+
+Use both normal and race-enabled validation in the appropriate Go modules.
+
+## 7. Qualify actual lichess-bot integration
+
+Use the pinned actual external lichess-bot client and its relevant dependency identities, following the repository's pondering qualification plan.
+
+The purpose is to verify compatibility with real client behavior, not merely a simplified imitation of the UCI protocol.
+
+Use offline, disposable, credential-free fixtures.
+
+Verify:
+
+- The first-turn no-ponder exception.
+- Normal bestmove output with a legal predicted reply.
+- Subsequent genuine go ponder behavior.
+- Correct predicted-move hits.
+- Incorrect-prediction stop and drain behavior.
+- Correct actual-position replacement after a miss.
+- Clock propagation.
+- Reconnect and teardown behavior.
+- Default-disabled pondering controls.
+
+Preserve relevant wire transcripts and independent legality evidence.
+
+Keep first-party fixture and orchestration source Go. Executing the actual pinned external client as a validation subject is permitted.
+
+Do not access real API tokens, modify production configurations, connect to live Lichess games or change deployed bots.
+
+If the actual wrapper cannot be independently qualified, identify the blocker explicitly rather than treating a simplified protocol fixture as equivalent.
+
+## 8. Pursue additional high-value competitive research
+
+Stage 4B demonstrated the value of coordinated engineering, substantive hypotheses and actual competitive testing.
+
+Apply the same philosophy to the remaining high-value research opportunities, within Stage 5's more focused integration and release-candidate scope.
+
+Review the Stage 4B handoff, adverse game evidence, profiles and experimental candidates.
+
+The leading remaining opportunities include:
+
+### Guarded null-move pruning
+
+The H4 experiment achieved 58.59% in its development comparison on H1.
+
+This is promising but does not establish a marginal benefit on the qualified H5 engine.
+
+Investigate guarded null-move pruning directly on H5.
+
+Study whether the mechanism activates sufficiently at relevant search depths and practical time controls.
+
+Protect zugzwang positions, repetition semantics, mate bounds, en passant state, transposition-table semantics and required verification behavior.
+
+Use an appropriate time control that meaningfully exercises the mechanism.
+
+Allow a coherent implementation or materially justified refinement rather than blindly transferring the experimental H4 patch.
+
+### Root search and transposition-table utilization
+
+The H3 combined root-scout and deeper-TT-reuse trial was inconclusive.
+
+Determine whether a root-only scout ablation, a different TT policy or another well-supported mechanism offers a meaningful benefit.
+
+Do not repeat the unchanged inconclusive package.
+
+### Endgame conversion and contextual evaluation
+
+Stage 4B identified adverse rook-ending and conversion examples.
+
+Investigate whether these reflect evaluation scaling, insufficient search, time allocation, positional understanding or another identifiable weakness.
+
+Consider a focused correction or coherent improvement where evidence supports it.
+
+Avoid speculative broad retuning of the already successful H5 evaluator.
+
+### Go-native exact-work efficiency
+
+H6 preserved exact work and achieved a 4.57% median timing improvement, below its preregistered 5% gate.
+
+Preserve that historical decision.
+
+A materially improved implementation or justified optimization package may be investigated prospectively.
+
+Do not simply lower the previous threshold and retrospectively declare H6 successful.
+
+### Independent opportunities
+
+You may identify higher-value mechanisms through current profiling, comparative source research, game analysis or new findings.
+
+These directions are research leads, not a mandatory implementation checklist.
+
+Prioritize actual expected strength benefit and meaningful experimental evidence.
+
+## 9. Conduct ambitious but focused experiments
+
+Use the successful Stage 4B methodology where applicable:
+
+- Evidence-driven comparative research.
+- Coherent experimental hypotheses.
+- Meaningful activation and cost measurements.
+- Development-only diagnostics.
+- Competitive screening.
+- Prospectively defined follow-up tests.
+- Justified refinements and ablations.
+- Integrated experimental candidates.
+- Independent qualification.
+
+Do not return to the excessively conservative pattern of rejecting plausible mechanisms based solely on narrow surrogate measurements.
+
+Give promising candidates sufficient implementation effort and competitive testing to establish their actual practical value.
+
+Do not require every small component of a coherent improvement to independently demonstrate statistically significant Elo gains before testing the package.
+
+However, Stage 5 is not another unrestricted architectural research campaign.
+
+Concentrate on the highest-value remaining opportunities that can be investigated without compromising mandatory pondering, integration and release-candidate qualification.
+
+A reasonable plan is two to four substantive additional strength hypotheses or focused experimental packages, subject to actual evidence and reserved resources.
+
+This is a planning expectation, not a quota.
+
+The default roadmap stopping rule concerning three consecutive unsuccessful strength hypotheses remains applicable in Stage 5.
+
+Do not continue simply to consume remaining compute.
+
+Equally, do not stop after one narrow experiment when another clearly promising investigation fits the remaining budget.
+
+An unchanged H5 playing baseline is a perfectly acceptable strength outcome for Stage 5 because Stage 4B already established a substantial improvement.
+
+## 10. Competitive methodology and promotion
+
+Use the qualified Go tournament runner and approved host profiles.
+
+Maintain the statistical discipline that supported Stage 4B's successful independent qualification.
+
+You may prospectively apply the validated Stage 4B exploratory methodology, including coherent packages and appropriately designed follow-up tests, where compatible with Stage 5 scope.
+
+Record the applicable decision protocol before launching experiments.
+
+Use:
+
+- Fresh development opening families.
+- Reversed-color pairs.
+- Strict increment clocks.
+- Independent replay.
+- Frozen binary identities.
+- Durable recovery.
+- Pair-aware statistical reporting.
+- Appropriate multiplicity handling.
+
+Keep pondering disabled in all primary competitive strength-development and qualification matches.
+
+Compare new playing-strength candidates directly against H5 or a subsequently independently qualified immediate parent.
+
+Do not rely solely on comparisons against weaker historical Pandafish versions to demonstrate a new marginal gain.
+
+Retain production playing-strength changes only after independent qualification satisfying the existing observed score of at least 55% and paired 95% lower score bound above 50% requirements.
+
+Promising smaller effects may remain in clearly experimental branches, but must not enter the frozen production baseline without appropriate independent qualification.
+
+Reserve sufficient capacity for an independent integrated comparison where multiple changes are combined.
+
+Do not combine unrelated exploratory scores, reuse consumed confirmation families, retrospectively alter gates or repeatedly test until favorable results appear.
+
+Keep exact-work performance claims distinct from measured strength gains.
+
+## 11. Computational authorization
+
+The authorized Stage 5 ceilings are:
+
+- 16 aggregate local CPU-hours.
+- 8 benchmark host wall-hours.
+- 1,600 charged starts.
+
+These are maximums, not mandatory expenditure targets.
+
+Verify cumulative project accounting and all previously recorded debits.
+
+Preserve the original overall project ceilings of 58 CPU-hours, 30 benchmark host-hours and 5,712 charged starts.
+
+Do not automatically carry forward unused Stage 4B allocations.
+
+Do not borrow from Stage 6.
+
+Preserve the entire Stage 6 qualification reserve.
+
+Maintain the existing conservative accounting conventions, including competitive launches, independent replays, applicable fixtures, superseded launches and recovery attempts.
+
+Recognize that the charged-start ceiling may become the binding constraint well before CPU or host-time capacity is exhausted.
+
+Before beginning optional competitive research, calculate the remaining capacity after reserving:
+
+- Mandatory pondering qualification.
+- Practical clock and client validation.
+- Integrated competitive prequalification.
+- Independent strength confirmation where warranted.
+- Comprehensive closing verification.
+- Reasonable recovery headroom.
+
+Do not launch experiments that cannot fit together with the mandatory closing work.
+
+Persist incremental checkpoints and cumulative resource accounting.
+
+Context interruptions, host interruptions and usage-limit interruptions must not reset completed work or computational budgets.
+
+## 12. Opening-family allocation
+
+Preserve all previously consumed opening-family exclusions.
+
+Use the existing Stage 5 development-only allocations for their designated integrated and optional transfer purposes.
+
+If additional fresh development or confirmation families are required for authorized Stage 5 strength research, you may extend the licensed opening allocation through the established ancestry-aware selection, provenance and overlap-audit procedures.
+
+Reserve the existing integrated prequalification cohort independently of candidate selection.
+
+Ensure any new allocations exclude all historically consumed and reserved families, including the sealed Stage 6 families.
+
+Do not access the Stage 6 decryption key or inspect the final schedule to accomplish this.
+
+Use existing non-revealing allocation records or an appropriately isolated owner-controlled overlap verification procedure. If independence cannot be demonstrated without exposing the holdout, report the blocker before using the new allocation.
+
+Keep all 192 Stage 6 final families sealed and unplayed.
+
+Verify that the original ciphertext commitment remains unchanged.
+
+## 13. Optional Pandatran and Pandamizu comparisons
+
+I am interested in understanding where the new Pandafish stands relative to my other chess engines.
+
+Where resources and fresh independent opening families permit, conduct descriptive direct comparisons against:
+
+- Pandatran v1.0.
+- Pandamizu v1.0.
+
+Use pinned source and binary identities and fair, documented configurations.
+
+Prefer the qualified 10+0.1 profile, equal time, one search worker per engine and pondering disabled.
+
+Use comparable memory settings where supported and disclose any necessary differences.
+
+Do not treat historical comparisons through original Pandafish v1.0 as equivalent to direct head-to-head results.
+
+Report actual W/D/L, score, paired interval and relative Elo estimate where appropriate.
+
+These comparisons are optional research milestones, not release gates.
+
+Prioritize mandatory pondering, independently qualified marginal improvements, integrated prequalification and release-candidate verification ahead of optional external matches.
+
+Do not sacrifice required work or the Stage 6 reserve to obtain these comparisons.
+
+## 14. Controlled hardware conditions
+
+Use the qualified Apple Silicon M2 environment.
+
+Before controlled performance measurements and competitive matches, verify:
+
+- AC power.
+- Low Power Mode disabled.
+- No competing heavy workloads.
+- Qualified concurrency and resource settings.
+- Stable host conditions.
+
+Monitor material macOS background activity according to the existing measurement and recovery procedures.
+
+Do not terminate unrelated processes or change system settings yourself.
+
+If a host interruption occurs, preserve valid completed pairs, charge superseded attempts and resume the original frozen manifests when appropriate.
+
+Do not restart an entire valid sample unnecessarily.
+
+Continue safe functional implementation and research when controlled measurement is temporarily unavailable.
+
+Notify me when intervention is necessary.
+
+Distinguish deliberately introduced, defined contention for feature-safety testing from uncontrolled background load during competitive benchmarking.
+
+## 15. Integrated prequalification
+
+After selecting the final accepted playing-strength configuration and completing genuine pondering, integrate the complete production engine.
+
+Validate all interactions between search, evaluation, clock management, worker ownership, predicted replies and ordinary UCI behavior.
+
+Verify that adding pondering does not unintentionally alter ordinary-search decisions, search work or performance beyond documented and justified changes.
+
+Where exact-work parity is expected, demonstrate it directly.
+
+Where playing behavior intentionally changes, qualify the change using the appropriate independent evidence.
+
+Run the roadmap's integrated development-only prequalification comparison directly against original Pandafish v1.0.
+
+Use fresh independent families reserved before candidate selection and the qualified competitive profile.
+
+Keep pondering disabled for this comparison.
+
+The purpose is to establish credible evidence that the final integrated candidate retains the substantial Stage 4B improvement and warrants spending the final Stage 6 reserve.
+
+Predeclare the integrated comparison's sample, interpretation and advancement criteria.
+
+Do not confuse the smaller integrated prequalification with the independent final release qualification.
+
+Investigate material regression signals.
+
+If optional additional strength changes fail, return to the independently qualified H5 playing baseline rather than jeopardizing v2.0.
+
+If the pondering implementation introduces an unresolved ordinary-search regression, correct it or report a blocked feature gate.
+
+Reassess the Stage 6 campaign feasibility using the actual integrated candidate, expected game duration, measured resource behavior and recovery headroom.
+
+Explicitly reconcile the Stage 6 launch and recovery reservation with the conservative charged-start accounting, including independent replay and required runtime fixtures.
+
+Do not assume that 384 competitive games consume only 384 charged starts.
+
+Keep the approved Stage 6 sample and statistical gate unchanged.
+
+## 16. Freeze the v2.0 release candidate
+
+Once all mandatory Stage 5 requirements are satisfied, freeze the exact production release candidate.
+
+Record:
+
+- Exact source commit and tree identity.
+- Chess-backend identity.
+- Native executable SHA-256.
+- Linux ARM64 cross-build identity.
+- Qualified tournament runner identity.
+- Go toolchain and reproducible build commands.
+- Accepted search and evaluation mechanisms.
+- Final UCI options and defaults.
+- Pondering behavior and qualification status.
+- Relevant resource configuration.
+- Integrated competitive evidence.
+- Remaining known limitations.
+
+Ensure pondering remains disabled by default.
+
+The frozen candidate must be suitable for Stage 6 final independent qualification.
+
+Do not introduce unqualified experimental mechanisms into the candidate.
+
+Do not modify the frozen playing source after its qualification without explicitly recording a new candidate and repeating applicable checks.
+
+Do not publish or tag the final release during this stage.
+
+## 17. Comprehensive validation
+
+Run applicable verification in both Go modules:
+
+- Normal tests.
+- Race tests.
+- Vet checks.
+- Pure-Go native builds.
+- Linux ARM64 pure-Go cross-builds.
+- Independent legality and rules validation.
+- Repetition and terminal-state checks.
+- UCI regression.
+- Search-session lifecycle checks.
+- Genuine pondering qualification.
+- Offline real-client integration.
+- Clock safety and cancellation.
+- Independent game replay.
+- Tournament recovery.
+- Evidence and provenance audits.
+
+Preserve all historical evidence and documentation mappings.
+
+Do not silently regenerate historical labels using a changed evaluator.
+
+Preserve rejected candidates and adverse cases.
+
+Clearly distinguish:
+
+- Independently qualified playing-strength gains.
+- Experimental or inconclusive improvements.
+- Exact-work efficiency changes.
+- Correctness fixes.
+- Pondering feature qualification.
+- Cross-build coverage.
+- Native runtime coverage.
+
+Do not claim Raspberry Pi native qualification based solely on an ARM64 cross-build.
+
+## 18. Prepare the Stage 6 handoff
+
+Prepare a compact but complete durable handoff containing:
+
+- Stage 5 entry H5 baseline identity.
+- Final accepted release candidate identity.
+- Additional strength research and outcomes.
+- Rejected and inconclusive candidates.
+- Independent marginal strength results.
+- Integrated prequalification against original v1.0.
+- Optional direct Pandatran and Pandamizu comparisons.
+- Pondering implementation details.
+- Proof of genuine work-preserving ponderhit.
+- Predicted-reply validation.
+- Lifecycle and race-safety results.
+- Practical clock and resource measurements.
+- Actual credential-free lichess-bot qualification.
+- Computational accounting.
+- Opening allocation and consumption records.
+- Stage 6 campaign feasibility.
+- Required final qualification commands and procedures.
+- Pending native platform or deployment requirements.
+- Remaining risks and limitations.
+
+Verify the Stage 6 encrypted schedule commitment and preserve the owner-controlled key without accessing or exposing it.
+
+The Stage 6 handoff must allow a fresh context to execute the final qualification campaign without reconstructing previous research or repeating completed development work.
+
+## 19. Preserve stage boundaries
+
+Do not:
+
+- Unseal or play the Stage 6 final schedule.
+- Perform final held-out release qualification.
+- Start live Lichess games.
+- Access production Raspberry Pi systems.
+- Modify deployed bot configurations.
+- Publish distribution artifacts or a release.
+- Tag v2.0.
+- Begin Stage 6.
+- Merge the Stage 5 pull request.
+
+These require separate owner authorization.
+
+## 20. Completion and owner review
+
+Complete the Stage 5 gate defined by the approved roadmap.
+
+Stage 5 is successful when:
+
+- Genuine default-disabled pondering is implemented and independently qualified.
+- Ordinary-search correctness and practical behavior are qualified.
+- Any retained additional playing-strength improvements are independently supported.
+- The integrated candidate demonstrates credible competitive improvement over original v1.0.
+- All mandatory verification passes.
+- The exact release candidate is frozen.
+- Stage 6 remains feasible within its protected reserve.
+- The final holdout remains sealed and unplayed.
+
+An unchanged H5 playing baseline with successful pondering integration and prequalification is acceptable.
+
+A further independently qualified strength improvement is highly desirable, but must not come at the expense of mandatory feature or release readiness.
+
+If required gates remain unresolved, report the stage as blocked or incomplete.
+
+Update AGENTS.md, the roadmap, research documentation, experiment records and checkpoint as necessary.
+
+Commit the authorized changes, push development/v2-stage-5 and open one focused pull request against main.
+
+Provide a concise completion report containing:
+
+- PR link.
+- Pondering qualification status.
+- Additional competitive research results.
+- Accepted playing-strength changes.
+- Integrated prequalification results.
+- Optional other-engine comparisons.
+- Exact release candidate identity.
+- Verification results.
+- Stage and cumulative project resource consumption.
+- Remaining limitations.
+- Explicit Stage 5 gate status.
+
+Do not merge the pull request.
+
+Do not begin Stage 6.
+
+Stop at the Stage 5 owner review gate.
+
+## Final direction
+
+Stage 4B demonstrated that ambitious research, coordinated engineering and substantial competitive experimentation can produce excellent results in Pandafish.
+
+Carry that philosophy forward.
+
+Give genuinely promising remaining candidates the research and competitive testing they deserve.
+
+Implement pondering properly, with real search continuity rather than a superficial protocol implementation.
+
+Protect the substantial strength gains already achieved.
+
+The objective is to finish Stage 5 with the strongest responsibly qualified, reliable and complete Pandafish v2.0 release candidate that can be produced within the authorized resources.
+
+Be ambitious where the evidence supports it and disciplined where release readiness requires it.
+
+#GOCOOKING

@@ -43,3 +43,5 @@ tools/benchmark/research/v0.22-next-assessment/whitespace-review-initial-failure
 tools/benchmark/research/v0.22-staged-picker/native_diagnostic_driver.go.txt -whitespace
 tools/benchmark/research/v0.22-staged-picker/prepare_screen.go.txt -whitespace
 tools/benchmark/research/v0.22-staged-picker/screen_driver.go.txt -whitespace
+# Preserve the context and metadata bytes of Stage 5 candidate patches.
+tools/research/validation/v2-stage-5/*-source.patch -whitespace

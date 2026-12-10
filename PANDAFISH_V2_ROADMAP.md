@@ -69,11 +69,14 @@ to complete both colors before dispatch and use a bounded job watchdog.
 Routine builds and tests are separate from game jobs. No external paid compute.
 
 Protect all Stage 6 resources. Reserve up to 4.5 host-hours, 9 CPU-hours and
-480 starts of that allocation for the primary 384-game campaign and recovery.
-Protect the remaining 1.5 host-hours and 3 CPU-hours for required runtime
-checks. Keep optional transfer games off the critical path and use only measured
-surplus after required checks. Within Stage 5, reserve 2 host-hours, 3 CPU-hours
-and 64 starts for pondering and clock validation before optional work.
+960 charged starts for the primary 384-game campaign and recovery.
+This covers 384 launches, 384 independent replays, 96 replacement
+launches and up to 96 associated replay attempts. Protect the remaining
+1.5 host-hours, 3 CPU-hours and 240 charged starts for required runtime
+checks. Keep optional transfer games off the critical path and use only
+measured surplus after required checks. Within Stage 5, reserve at least
+2 host-hours, 3 CPU-hours and 64 starts for pondering and clock validation
+before optional work.
 
 Pandamizu's historical 10+0.1 confirmations took roughly 32–33 seconds per
 game at one effective slot on M2. At that rate the 384-game final requires
@@ -227,6 +230,7 @@ idle/shared-host behavior. Freeze an exact release candidate and its defaults.
 ordinary-search behavior is qualified. Prequalification provides credible
 grounds to spend the final reserve. Existing unresolved protocol defects,
 material regressions or an unpromising integrated candidate stop progression.
+[Stage 5 handoff and frozen candidate](docs/STAGE_5.md)
 
 ### 6. Release qualification, packaging and review
 

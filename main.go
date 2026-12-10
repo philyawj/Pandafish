@@ -30,9 +30,10 @@ func main() {
 }
 
 type inputLine struct {
-	text string
-	err  error
-	eof  bool
+	text     string
+	received time.Time
+	err      error
+	eof      bool
 }
 
 func run(in io.Reader, out io.Writer) error { return runEngine(in, out, nil) }
@@ -56,7 +57,7 @@ func runEngine(in io.Reader, out io.Writer, trace *telemetry.Recorder) (err erro
 		for scanner.Scan() {
 			line := scanner.Text()
 			select {
-			case lines <- inputLine{text: line}:
+			case lines <- inputLine{text: line, received: time.Now()}:
 			case <-done:
 				return
 			}
@@ -82,7 +83,11 @@ func runEngine(in io.Reader, out io.Writer, trace *telemetry.Recorder) (err erro
 				result.metrics.Reason = reason
 			}
 			reportSearch(out, result)
-			fmt.Fprintln(out, "bestmove", result.move)
+			if result.ponder != "" {
+				fmt.Fprintln(out, "bestmove", result.move, "ponder", result.ponder)
+			} else {
+				fmt.Fprintln(out, "bestmove", result.move)
+			}
 		}
 		active = nil
 	}
@@ -91,7 +96,7 @@ func runEngine(in io.Reader, out io.Writer, trace *telemetry.Recorder) (err erro
 		select {
 		case result := <-active.pending():
 			active.complete(result)
-			if !active.limits.infinite && !active.limits.ponder {
+			if !active.infinite {
 				finish(true, "")
 			}
 		case line := <-lines:
@@ -105,7 +110,9 @@ func runEngine(in io.Reader, out io.Writer, trace *telemetry.Recorder) (err erro
 			}
 			switch args[0] {
 			case "uci":
-				fmt.Fprintln(out, "id name Pandafish v1.0\nid author philyawj\nuciok")
+				fmt.Fprintln(out, "id name Pandafish v2.0-rc1\nid author philyawj\noption name Ponder type check default false\nuciok")
+			case "setoption":
+				// Ponder is a client hint. Only an explicit go ponder starts work.
 			case "isready":
 				fmt.Fprintln(out, "readyok")
 			case "ucinewgame":
@@ -135,16 +142,7 @@ func runEngine(in io.Reader, out io.Writer, trace *telemetry.Recorder) (err erro
 			case "stop":
 				finish(true, "stop")
 			case "ponderhit":
-				if active != nil && active.limits.ponder {
-					limits := active.limits
-					limits.ponder = false
-					finish(false, "")
-					if budget, err := limits.budget(game.Position().Turn()); err != nil {
-						fmt.Fprintln(out, "info string invalid go:", err)
-					} else {
-						active = startSearchSession(game, limits, budget, time.Now(), table)
-					}
-				}
+				active.ponderHit(line.received)
 			case "quit":
 				return nil
 			}

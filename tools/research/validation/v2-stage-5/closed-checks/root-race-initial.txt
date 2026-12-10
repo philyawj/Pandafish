@@ -1,0 +1,15 @@
+--- FAIL: TestTimedUCIMove (0.02s)
+    iterative_test.go:106: bestmove e2e3 ponder e7e6
+--- FAIL: TestRecordedSearchMetricsAndProtocol (0.00s)
+    reporting_test.go:43: move bestmove e7e5 ponder b1c3 metrics {Depth:2 Nodes:40 ElapsedMS:0.298375 Timed:false SoftMS:0 HardMS:0 PonderMS:0 PonderWorkMS:0 ChargedMS:0 PonderHit:<nil> Reason:depth Fallback:false ScoreKind:cp Score:-32 PV:[e7e5]}
+FAIL
+FAIL	github.com/philyawj/Pandafish	49.673s
+?   	github.com/philyawj/Pandafish/internal/rulesoracle	[no test files]
+ok  	github.com/philyawj/Pandafish/internal/telemetry	1.572s
+ok  	github.com/philyawj/Pandafish/tools/benchmark	15.488s
+ok  	github.com/philyawj/Pandafish/tools/lichess	11.732s
+ok  	github.com/philyawj/Pandafish/tools/research	23.497s
+FAIL
+real 56.20
+user 85.42
+sys 5.48

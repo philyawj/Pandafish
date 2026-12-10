@@ -1,0 +1,33 @@
+diff --git a/null_probe_test.go b/null_probe_test.go
+index a37224f..ce98a4e 100644
+--- a/null_probe_test.go
++++ b/null_probe_test.go
+@@ -85,3 +85,28 @@ func TestNullStage5Activation(t *testing.T) {
+ 		}
+ 	}
+ }
++
++func TestNullStage5DeepVerificationAndCancellation(t *testing.T) {
++	position := chess.StartingPosition()
++	ctx, cancel := context.WithCancel(context.Background())
++	t.Cleanup(cancel)
++	stats := new(nullProbeStats)
++	table := newTable()
++	worker := searcher{
++		ctx: ctx, nullEnabled: true, nullStats: stats, table: table,
++		history: new(quietHistory), killers: new(killerTable),
++	}
++	worker.pushPosition(position)
++	key := worker.historyKey
++	cutoff, complete := worker.nullCutoff(position, 6, -251, -250, 0)
++	if !complete || !cutoff || stats.verifications != 1 {
++		t.Fatalf("deep cutoff=%t complete=%t stats=%+v", cutoff, complete, stats)
++	}
++	cancel()
++	cutoff, complete = worker.nullCutoff(position, 6, -251, -250, 0)
++	if cutoff || complete || stats.verifications != 1 || worker.historyKey != key ||
++		worker.nullBlocked || worker.table != table || worker.repetitions[position.RepetitionHash()] != 1 ||
++		len(worker.nullRepetitions) != 0 {
++		t.Fatalf("cancelled probe changed real search state: cutoff=%t complete=%t stats=%+v", cutoff, complete, stats)
++	}
++}

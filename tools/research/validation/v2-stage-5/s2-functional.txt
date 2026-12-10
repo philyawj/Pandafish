@@ -1,0 +1,167 @@
+=== RUN   TestIterativeMatchesFixedDepth
+--- PASS: TestIterativeMatchesFixedDepth (0.06s)
+=== RUN   TestSearchHintAndQuietSubsetAgainstOriginal
+    main_move_picker_test.go:97: Lookup/subset controls: 406674
+--- PASS: TestSearchHintAndQuietSubsetAgainstOriginal (0.16s)
+=== RUN   TestUCI
+=== RUN   TestUCI/handshake
+=== RUN   TestUCI/history
+=== RUN   TestUCI/no_implicit_move
+=== RUN   TestUCI/new_game
+=== RUN   TestUCI/castling
+=== RUN   TestUCI/castling_history
+=== RUN   TestUCI/en_passant
+=== RUN   TestUCI/en_passant_history
+=== RUN   TestUCI/promotion
+=== RUN   TestUCI/promotion_history
+=== RUN   TestUCI/checkmate
+=== RUN   TestUCI/stalemate
+=== RUN   TestUCI/king_safety
+=== RUN   TestUCI/infinite
+=== RUN   TestUCI/ponder
+--- PASS: TestUCI (1.00s)
+    --- PASS: TestUCI/handshake (0.00s)
+    --- PASS: TestUCI/history (0.03s)
+    --- PASS: TestUCI/no_implicit_move (0.19s)
+    --- PASS: TestUCI/new_game (0.08s)
+    --- PASS: TestUCI/castling (0.09s)
+    --- PASS: TestUCI/castling_history (0.10s)
+    --- PASS: TestUCI/en_passant (0.10s)
+    --- PASS: TestUCI/en_passant_history (0.10s)
+    --- PASS: TestUCI/promotion (0.10s)
+    --- PASS: TestUCI/promotion_history (0.10s)
+    --- PASS: TestUCI/checkmate (0.00s)
+    --- PASS: TestUCI/stalemate (0.00s)
+    --- PASS: TestUCI/king_safety (0.10s)
+    --- PASS: TestUCI/infinite (0.01s)
+    --- PASS: TestUCI/ponder (0.03s)
+=== RUN   TestBestMoveCapturesQueen
+--- PASS: TestBestMoveCapturesQueen (0.00s)
+=== RUN   TestBestMoveConsidersOpponentReply
+=== RUN   TestBestMoveConsidersOpponentReply/white_avoids_recapture
+=== RUN   TestBestMoveConsidersOpponentReply/black_avoids_recapture
+=== RUN   TestBestMoveConsidersOpponentReply/white_saves_threatened_queen
+=== RUN   TestBestMoveConsidersOpponentReply/black_saves_threatened_queen
+--- PASS: TestBestMoveConsidersOpponentReply (0.00s)
+    --- PASS: TestBestMoveConsidersOpponentReply/white_avoids_recapture (0.00s)
+    --- PASS: TestBestMoveConsidersOpponentReply/black_avoids_recapture (0.00s)
+    --- PASS: TestBestMoveConsidersOpponentReply/white_saves_threatened_queen (0.00s)
+    --- PASS: TestBestMoveConsidersOpponentReply/black_saves_threatened_queen (0.00s)
+=== RUN   TestSearchFindsBestCapture
+--- PASS: TestSearchFindsBestCapture (0.00s)
+=== RUN   TestSearchWithoutRepliesUsesTerminalScore
+--- PASS: TestSearchWithoutRepliesUsesTerminalScore (0.00s)
+=== RUN   TestBestMoveRecognizesGameEndings
+=== RUN   TestBestMoveRecognizesGameEndings/white_mates_instead_of_taking_queen
+=== RUN   TestBestMoveRecognizesGameEndings/black_mates_instead_of_taking_queen
+=== RUN   TestBestMoveRecognizesGameEndings/white_avoids_mate_after_taking_rook
+=== RUN   TestBestMoveRecognizesGameEndings/black_avoids_mate_after_taking_rook
+=== RUN   TestBestMoveRecognizesGameEndings/white_avoids_stalemate_while_ahead
+=== RUN   TestBestMoveRecognizesGameEndings/black_avoids_stalemate_while_ahead
+--- PASS: TestBestMoveRecognizesGameEndings (0.00s)
+    --- PASS: TestBestMoveRecognizesGameEndings/white_mates_instead_of_taking_queen (0.00s)
+    --- PASS: TestBestMoveRecognizesGameEndings/black_mates_instead_of_taking_queen (0.00s)
+    --- PASS: TestBestMoveRecognizesGameEndings/white_avoids_mate_after_taking_rook (0.00s)
+    --- PASS: TestBestMoveRecognizesGameEndings/black_avoids_mate_after_taking_rook (0.00s)
+    --- PASS: TestBestMoveRecognizesGameEndings/white_avoids_stalemate_while_ahead (0.00s)
+    --- PASS: TestBestMoveRecognizesGameEndings/black_avoids_stalemate_while_ahead (0.00s)
+=== RUN   TestSearchedMateUCIOutput
+--- PASS: TestSearchedMateUCIOutput (0.00s)
+=== RUN   TestSearchMoveOracle
+    research_independent_oracle_test.go:26: explicit independent vectors required
+--- SKIP: TestSearchMoveOracle (0.00s)
+=== RUN   TestSearchMoveBackendMatchesUnchangedLibrary
+--- PASS: TestSearchMoveBackendMatchesUnchangedLibrary (0.06s)
+=== RUN   TestSearchMoveBuffersRespectActivePly
+--- PASS: TestSearchMoveBuffersRespectActivePly (0.00s)
+=== RUN   TestSearchLegalGenerationPerft
+--- PASS: TestSearchLegalGenerationPerft (0.05s)
+=== RUN   TestSearchPositionReuseMatchesImmutable
+    search_position_test.go:77: Scratch transitions matched: 38617
+--- PASS: TestSearchPositionReuseMatchesImmutable (2.03s)
+=== RUN   TestSearchPositionIsolationAndAliasRejection
+--- PASS: TestSearchPositionIsolationAndAliasRejection (0.00s)
+=== RUN   TestSearchPositionPerft
+--- PASS: TestSearchPositionPerft (0.04s)
+=== RUN   TestSearchPositionCancellationCleanupAndReuse
+--- PASS: TestSearchPositionCancellationCleanupAndReuse (0.00s)
+=== RUN   TestSearchMatchesExhaustiveMinimax
+=== RUN   TestSearchMatchesExhaustiveMinimax/startpos/depth0
+=== RUN   TestSearchMatchesExhaustiveMinimax/startpos/depth1
+=== RUN   TestSearchMatchesExhaustiveMinimax/startpos/depth2
+=== RUN   TestSearchMatchesExhaustiveMinimax/startpos/depth3
+=== RUN   TestSearchMatchesExhaustiveMinimax/fen_4k3/1q6/8/5N2/8/8/8/K7_w_-_-_0_1/depth0
+=== RUN   TestSearchMatchesExhaustiveMinimax/fen_4k3/1q6/8/5N2/8/8/8/K7_w_-_-_0_1/depth1
+=== RUN   TestSearchMatchesExhaustiveMinimax/fen_4k3/1q6/8/5N2/8/8/8/K7_w_-_-_0_1/depth2
+=== RUN   TestSearchMatchesExhaustiveMinimax/fen_4k3/1q6/8/5N2/8/8/8/K7_w_-_-_0_1/depth3
+=== RUN   TestSearchMatchesExhaustiveMinimax/fen_k7/8/8/8/5n2/8/1Q6/4K3_b_-_-_0_1/depth0
+=== RUN   TestSearchMatchesExhaustiveMinimax/fen_k7/8/8/8/5n2/8/1Q6/4K3_b_-_-_0_1/depth1
+=== RUN   TestSearchMatchesExhaustiveMinimax/fen_k7/8/8/8/5n2/8/1Q6/4K3_b_-_-_0_1/depth2
+=== RUN   TestSearchMatchesExhaustiveMinimax/fen_k7/8/8/8/5n2/8/1Q6/4K3_b_-_-_0_1/depth3
+=== RUN   TestSearchMatchesExhaustiveMinimax/fen_k7/8/8/3pP3/8/8/8/7K_w_-_d6_0_1/depth0
+=== RUN   TestSearchMatchesExhaustiveMinimax/fen_k7/8/8/3pP3/8/8/8/7K_w_-_d6_0_1/depth1
+=== RUN   TestSearchMatchesExhaustiveMinimax/fen_k7/8/8/3pP3/8/8/8/7K_w_-_d6_0_1/depth2
+=== RUN   TestSearchMatchesExhaustiveMinimax/fen_k7/8/8/3pP3/8/8/8/7K_w_-_d6_0_1/depth3
+=== RUN   TestSearchMatchesExhaustiveMinimax/fen_7k/5K2/6Q1/8/8/8/8/8_b_-_-_0_1/depth0
+=== RUN   TestSearchMatchesExhaustiveMinimax/fen_7k/5K2/6Q1/8/8/8/8/8_b_-_-_0_1/depth1
+=== RUN   TestSearchMatchesExhaustiveMinimax/fen_7k/5K2/6Q1/8/8/8/8/8_b_-_-_0_1/depth2
+=== RUN   TestSearchMatchesExhaustiveMinimax/fen_7k/5K2/6Q1/8/8/8/8/8_b_-_-_0_1/depth3
+=== RUN   TestSearchMatchesExhaustiveMinimax/fen_7k/6Q1/5K2/8/8/8/8/8_b_-_-_0_1/depth0
+=== RUN   TestSearchMatchesExhaustiveMinimax/fen_7k/6Q1/5K2/8/8/8/8/8_b_-_-_0_1/depth1
+=== RUN   TestSearchMatchesExhaustiveMinimax/fen_7k/6Q1/5K2/8/8/8/8/8_b_-_-_0_1/depth2
+=== RUN   TestSearchMatchesExhaustiveMinimax/fen_7k/6Q1/5K2/8/8/8/8/8_b_-_-_0_1/depth3
+--- PASS: TestSearchMatchesExhaustiveMinimax (0.58s)
+    --- PASS: TestSearchMatchesExhaustiveMinimax/startpos/depth0 (0.00s)
+    --- PASS: TestSearchMatchesExhaustiveMinimax/startpos/depth1 (0.00s)
+    --- PASS: TestSearchMatchesExhaustiveMinimax/startpos/depth2 (0.00s)
+    --- PASS: TestSearchMatchesExhaustiveMinimax/startpos/depth3 (0.55s)
+    --- PASS: TestSearchMatchesExhaustiveMinimax/fen_4k3/1q6/8/5N2/8/8/8/K7_w_-_-_0_1/depth0 (0.00s)
+    --- PASS: TestSearchMatchesExhaustiveMinimax/fen_4k3/1q6/8/5N2/8/8/8/K7_w_-_-_0_1/depth1 (0.00s)
+    --- PASS: TestSearchMatchesExhaustiveMinimax/fen_4k3/1q6/8/5N2/8/8/8/K7_w_-_-_0_1/depth2 (0.00s)
+    --- PASS: TestSearchMatchesExhaustiveMinimax/fen_4k3/1q6/8/5N2/8/8/8/K7_w_-_-_0_1/depth3 (0.01s)
+    --- PASS: TestSearchMatchesExhaustiveMinimax/fen_k7/8/8/8/5n2/8/1Q6/4K3_b_-_-_0_1/depth0 (0.00s)
+    --- PASS: TestSearchMatchesExhaustiveMinimax/fen_k7/8/8/8/5n2/8/1Q6/4K3_b_-_-_0_1/depth1 (0.00s)
+    --- PASS: TestSearchMatchesExhaustiveMinimax/fen_k7/8/8/8/5n2/8/1Q6/4K3_b_-_-_0_1/depth2 (0.00s)
+    --- PASS: TestSearchMatchesExhaustiveMinimax/fen_k7/8/8/8/5n2/8/1Q6/4K3_b_-_-_0_1/depth3 (0.01s)
+    --- PASS: TestSearchMatchesExhaustiveMinimax/fen_k7/8/8/3pP3/8/8/8/7K_w_-_d6_0_1/depth0 (0.00s)
+    --- PASS: TestSearchMatchesExhaustiveMinimax/fen_k7/8/8/3pP3/8/8/8/7K_w_-_d6_0_1/depth1 (0.00s)
+    --- PASS: TestSearchMatchesExhaustiveMinimax/fen_k7/8/8/3pP3/8/8/8/7K_w_-_d6_0_1/depth2 (0.00s)
+    --- PASS: TestSearchMatchesExhaustiveMinimax/fen_k7/8/8/3pP3/8/8/8/7K_w_-_d6_0_1/depth3 (0.00s)
+    --- PASS: TestSearchMatchesExhaustiveMinimax/fen_7k/5K2/6Q1/8/8/8/8/8_b_-_-_0_1/depth0 (0.00s)
+    --- PASS: TestSearchMatchesExhaustiveMinimax/fen_7k/5K2/6Q1/8/8/8/8/8_b_-_-_0_1/depth1 (0.00s)
+    --- PASS: TestSearchMatchesExhaustiveMinimax/fen_7k/5K2/6Q1/8/8/8/8/8_b_-_-_0_1/depth2 (0.00s)
+    --- PASS: TestSearchMatchesExhaustiveMinimax/fen_7k/5K2/6Q1/8/8/8/8/8_b_-_-_0_1/depth3 (0.00s)
+    --- PASS: TestSearchMatchesExhaustiveMinimax/fen_7k/6Q1/5K2/8/8/8/8/8_b_-_-_0_1/depth0 (0.00s)
+    --- PASS: TestSearchMatchesExhaustiveMinimax/fen_7k/6Q1/5K2/8/8/8/8/8_b_-_-_0_1/depth1 (0.00s)
+    --- PASS: TestSearchMatchesExhaustiveMinimax/fen_7k/6Q1/5K2/8/8/8/8/8_b_-_-_0_1/depth2 (0.00s)
+    --- PASS: TestSearchMatchesExhaustiveMinimax/fen_7k/6Q1/5K2/8/8/8/8/8_b_-_-_0_1/depth3 (0.00s)
+=== RUN   TestBestMoveMatchesFullWindowSearch
+--- PASS: TestBestMoveMatchesFullWindowSearch (0.07s)
+=== RUN   TestBestMoveFindsThirdPlyQueenCapture
+--- PASS: TestBestMoveFindsThirdPlyQueenCapture (0.00s)
+=== RUN   TestSearchUpdateMatchesOriginal
+    search_update_test.go:80: Matched original transitions: 37795
+--- PASS: TestSearchUpdateMatchesOriginal (0.86s)
+=== RUN   TestUCICacheLifecycle
+    transposition_test.go:214: UCI nodes: first=815 reused=181 after_new_game=815
+--- PASS: TestUCICacheLifecycle (0.00s)
+=== RUN   TestUCIReplacementAndStops
+--- PASS: TestUCIReplacementAndStops (0.02s)
+=== RUN   TestUCIInvalidLimits
+--- PASS: TestUCIInvalidLimits (0.00s)
+=== RUN   TestUCIQuitDuringSearch
+--- PASS: TestUCIQuitDuringSearch (0.00s)
+=== RUN   TestUCIClockSequence
+--- PASS: TestUCIClockSequence (0.67s)
+=== RUN   TestUCINewGameCancelsPendingSearch
+--- PASS: TestUCINewGameCancelsPendingSearch (0.00s)
+=== RUN   TestUCIHeldResultsAndResponsiveStop
+=== RUN   TestUCIHeldResultsAndResponsiveStop/infinite
+=== RUN   TestUCIHeldResultsAndResponsiveStop/ponder
+--- PASS: TestUCIHeldResultsAndResponsiveStop (0.08s)
+    --- PASS: TestUCIHeldResultsAndResponsiveStop/infinite (0.02s)
+    --- PASS: TestUCIHeldResultsAndResponsiveStop/ponder (0.02s)
+PASS
+real 6.08
+user 5.58
+sys 0.03

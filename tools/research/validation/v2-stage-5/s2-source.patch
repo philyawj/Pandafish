@@ -1,0 +1,43 @@
+From b54d4f0c194478cde7c23f5bd0d9cd353e94afff Mon Sep 17 00:00:00 2001
+From: Jordan Philyaw <jordanphilyaw@gmail.com>
+Date: Wed, 9 Dec 2026 10:06:06 -0800
+Subject: [PATCH] Isolate root-scout search on the qualified H5 baseline
+
+---
+ iterative.go | 15 +++++++++++++--
+ 1 file changed, 13 insertions(+), 2 deletions(-)
+
+diff --git a/iterative.go b/iterative.go
+index 30fc37d..c06aa97 100644
+--- a/iterative.go
++++ b/iterative.go
+@@ -110,13 +110,24 @@ func (worker *searcher) root(position *chess.Position, moves []chess.Move, depth
+ 	defer worker.popPosition(position)
+ 	var best []string
+ 	bestScore := -searchInfinity
+-	for _, move := range moves {
++	for i, move := range moves {
+ 		if worker.stopped() {
+ 			return nil, 0, false
+ 		}
++		child := worker.childPosition(position, &move, 1)
++		checked := move.HasTag(chess.Check)
++		if i > 0 && depth >= 3 && abs(bestScore) < mateBound-1 {
++			scout, complete := worker.childSearch(child, depth-1, -bestScore-1, -bestScore, checked, 1)
++			if !complete {
++				return nil, 0, false
++			}
++			if -scout <= bestScore {
++				continue
++			}
++		}
+ 		// A fail-high in the child proves the move cannot beat the incumbent.
+ 		// Only a strict improvement replaces it; ties need no exact re-search.
+-		score, complete := worker.childSearch(worker.childPosition(position, &move, 1), depth-1, -searchInfinity, -bestScore, move.HasTag(chess.Check), 1)
++		score, complete := worker.childSearch(child, depth-1, -searchInfinity, -bestScore, checked, 1)
+ 		if !complete {
+ 			return nil, 0, false
+ 		}
+-- 
+2.40.1
+
