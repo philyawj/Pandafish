@@ -110,7 +110,7 @@ func runEngine(in io.Reader, out io.Writer, trace *telemetry.Recorder) (err erro
 			}
 			switch args[0] {
 			case "uci":
-				fmt.Fprintln(out, "id name Pandafish v2.0-rc1\nid author philyawj\noption name Ponder type check default false\nuciok")
+				fmt.Fprintln(out, "id name Pandafish v2.0\nid author philyawj\noption name Ponder type check default false\nuciok")
 			case "setoption":
 				// Ponder is a client hint. Only an explicit go ponder starts work.
 			case "isready":
