@@ -49,9 +49,10 @@ source changes require separate authorization.
 
 ## Selected native deployment profile
 
-The bounded matrix ran on the frozen RC with moderate whole-host headroom.
-Each cell had 40 readiness probes and eight stops. The table reports
-nearest-rank p99 latency in milliseconds.
+The bounded matrix ran on the frozen RC with sampled whole-host CPU idle
+between 82.45% and 91.91% and no reported thermal pressure. Each cell had
+40 readiness probes and eight stops. The table reports nearest-rank p99
+latency in milliseconds.
 
 | Go setting | Effective processors | Wire recording | Ping | Stop |
 |---|---:|---|---:|---:|

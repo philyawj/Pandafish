@@ -3188,3 +3188,47 @@ Do not chase additional strength improvements.
 Deliver a Pandafish v2.0 release that is demonstrably stronger, technically sound, entirely Go-native and ready for owner-approved publication.
 
 #GOCOOKING
+
+## Stage 6 — Native runtime diagnosis and qualification continuation
+
+The final independent strength qualification is an excellent result. Preserve it and the exact frozen release candidate.
+
+I authorize a focused Stage 6 runtime diagnosis and qualification continuation.
+
+Do not reopen competitive strength development or repeat the consumed final holdout.
+
+Investigate the sustained unloaded ping and stop latency failures, particularly the wire evidence showing that most of the longest stop delay occurred before command handling.
+
+Prioritize resolving this without changing production playing source.
+
+Specifically:
+
+- Investigate Go runtime scheduling, GOMAXPROCS=1, goroutine scheduling, sustained ordinary search, command-reader responsiveness, telemetry overhead and host scheduling behavior.
+- Compare GOMAXPROCS=1, GOMAXPROCS=2 and the normal deployment runtime default using the exact unchanged frozen RC.
+- Preserve a single chess search worker. Do not introduce parallel chess search.
+- Determine whether the constrained single-processor benchmark environment is responsible for the sustained command-response latency.
+- Distinguish actual production responsiveness problems from instrumentation or artificial runtime constraints.
+- Use bounded diagnostic fixtures before committing to another full sustained soak.
+- Preserve the existing 50 ms unloaded and 100 ms contended latency targets.
+- Predeclare any revised runtime qualification profile and justify its relationship to normal production usage before running its final validation.
+- Preserve the failed original soak evidence and clearly disclose any runtime configuration required to achieve the qualified latency targets.
+
+If a justified runtime configuration resolves the issue without changing the engine's playing policy, verify ordinary fixed-work parity, practical clock safety, genuine pondering, actual offline lichess-bot compatibility and the complete sustained native soak under that configuration.
+
+Distinguish the already qualified competitive GOMAXPROCS=1 profile from any separately qualified recommended deployment profile.
+
+Do not modify production engine source without separate authorization. If a source-level correction is necessary, report the diagnosed mechanism, proposed narrow correction and required independent requalification plan.
+
+The 384-game final strength result and its consumed opening allocation must remain intact.
+
+Continue within the existing Stage 6 and overall project ceilings. I authorize prospective reallocation of unused Stage 6 campaign capacity to this mandatory runtime and release work now that the primary campaign and independent replay are complete. Record the transfer explicitly and preserve adequate closing-validation capacity.
+
+Once all mandatory runtime gates pass, autonomously complete the previously authorized version-only v2.0 transition, source and fixed-work parity verification, six-platform distribution packaging, checksums, release documentation and publication handoff.
+
+Avoid unnecessarily repeating completed tests.
+
+Continue updating PR #50. Do not merge, tag, publish or deploy.
+
+The objective is to resolve the remaining runtime blocker and complete Pandafish v2.0 without jeopardizing its independently qualified competitive strength.
+
+#GOCOOKING

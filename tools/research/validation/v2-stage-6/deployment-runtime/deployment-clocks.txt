@@ -1,0 +1,30 @@
+=== RUN   TestPonderNativeClocks
+=== RUN   TestPonderNativeClocks/3+2/ponder=false/side=0
+    ponder_safety_test.go:334: turns=4 hits=0 misses=0 minimum pre-increment margin=2m37.250547375s maximum move=7.495035792s history=d2d4 a7a5 e2e3 a5a4 f1d3 a4a3 b1a3
+=== RUN   TestPonderNativeClocks/3+2/ponder=false/side=1
+    ponder_safety_test.go:334: turns=4 hits=0 misses=0 minimum pre-increment margin=2m38.126827082s maximum move=7.494928667s history=e2e4 b8c6 a2a3 g8f6 a1a2 f6e4 a2a1 e7e5
+=== RUN   TestPonderNativeClocks/3+2/ponder=true/side=0
+    ponder_safety_test.go:334: turns=4 hits=2 misses=1 minimum pre-increment margin=2m38.035153001s maximum move=7.494955042s history=d2d4 g8f6 e2e3 a7a5 b1c3 g7g6 g1f3
+=== RUN   TestPonderNativeClocks/3+2/ponder=true/side=1
+    ponder_safety_test.go:334: turns=4 hits=2 misses=1 minimum pre-increment margin=2m37.095340209s maximum move=7.495011292s history=e2e4 b8c6 b1c3 g8f6 a1b1 e7e5 g1f3 f8c5
+=== RUN   TestPonderNativeClocks/5+0.05/ponder=false/side=0
+    ponder_safety_test.go:334: turns=10 hits=0 misses=0 minimum pre-increment margin=3.696531084s maximum move=199.049291ms history=d2d4 a7a5 e2e4 a5a4 b1c3 a4a3 b2a3 a8a3 c1a3 b7b5 f1b5 b8a6 d1d3 a6b4 a3b4 c7c5 b4c5 c8a6 b5a6
+=== RUN   TestPonderNativeClocks/5+0.05/ponder=false/side=1
+    ponder_safety_test.go:311: clock fixture terminated before prescribed turns
+=== RUN   TestPonderNativeClocks/5+0.05/ponder=true/side=0
+    ponder_safety_test.go:334: turns=10 hits=5 misses=4 minimum pre-increment margin=3.696257417s maximum move=198.986166ms history=d2d4 g8f6 b1c3 a7a5 e2e4 d7d5 e4e5 a5a4 e5f6 g7f6 f1b5 b8c6 b5a4 e7e5 e1f1 a8a4 c3a4 b7b5 a4c3
+=== RUN   TestPonderNativeClocks/5+0.05/ponder=true/side=1
+    ponder_safety_test.go:334: turns=10 hits=5 misses=4 minimum pre-increment margin=3.699074961s maximum move=190.6695ms history=e2e4 b8c6 g1f3 d7d5 a2a3 d5e4 f3g5 g8f6 a1a2 d8d5 g5f7 d5f7 a2a1 c8g4 f2f3 e4f3 a1a2 f7e6 e1f2 f6e4
+--- FAIL: TestPonderNativeClocks (122.24s)
+    --- PASS: TestPonderNativeClocks/3+2/ponder=false/side=0 (28.88s)
+    --- PASS: TestPonderNativeClocks/3+2/ponder=false/side=1 (28.01s)
+    --- PASS: TestPonderNativeClocks/3+2/ponder=true/side=0 (28.10s)
+    --- PASS: TestPonderNativeClocks/3+2/ponder=true/side=1 (29.04s)
+    --- PASS: TestPonderNativeClocks/5+0.05/ponder=false/side=0 (2.14s)
+    --- FAIL: TestPonderNativeClocks/5+0.05/ponder=false/side=1 (1.74s)
+    --- PASS: TestPonderNativeClocks/5+0.05/ponder=true/side=0 (2.14s)
+    --- PASS: TestPonderNativeClocks/5+0.05/ponder=true/side=1 (2.14s)
+FAIL
+real 122.24
+user 120.93
+sys 0.68

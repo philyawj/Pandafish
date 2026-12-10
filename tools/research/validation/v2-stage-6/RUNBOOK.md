@@ -55,10 +55,11 @@ and counted IDs, and record the reason before a subsequent resume.
 
 ## Native runtime and integration
 
-The sustained soak uses one exact RC process for ten cycles of 45 seconds
-each in ordinary idle, ordinary infinite search, active pondering and
-parked depth-one pondering. The last five cycles include a second engine
-under the existing Stage 5 one-processor `go infinite` contender profile.
+The sustained soak uses one exact RC process for ten cycles, each with
+45 seconds of ordinary idle, ordinary infinite search, active pondering
+and parked depth-one pondering. The last five cycles include one
+additional engine continuously running `go infinite` with one chess
+search worker, following the Stage 5 contention workload.
 It samples process CPU and RSS every five seconds, pings throughout the
 phases, and records nodes and latency on `stop` and `ponderhit`. Position
 replacement cancels the parked worker and checks for stale publication.
@@ -94,12 +95,52 @@ GOMAXPROCS=1 caffeinate -i "$PANDAFISH_STAGE6_DIR/bin/stage6-runtime.test" \
   -test.run '^TestPonderNative(Latency|ResourceUse|Clocks)$' -test.v -test.timeout 6m
 ```
 
+The commands above describe the original one-processor runs. For the
+[predeclared continuation](RUNTIME_CONTINUATION.md), use the natural Go
+1.25.0 deployment default, with `GOMAXPROCS` unset. Assign fresh
+evidence paths for every run. During the default-runtime soak, both
+engine processes inherit the selected scheduler environment. The
+additional engine's contention workload still uses one search worker.
+The competitive campaign's original environment is `GOMAXPROCS=1`.
+
+```sh
+mkdir "$PANDAFISH_STAGE6_DIR/deployment-soak"
+env -u GOMAXPROCS caffeinate -i env \
+  PANDAFISH_STAGE6_SOAK_EVIDENCE="$PANDAFISH_STAGE6_DIR/deployment-soak" \
+  "$PANDAFISH_STAGE6_DIR/bin/stage6-runtime.test" \
+  -test.run '^TestStage6NativeSoak$' -test.v -test.timeout 33m
+env -u GOMAXPROCS caffeinate -i env PANDAFISH_TEST_RUNTIME_PROFILE=default \
+  PANDAFISH_TRACE_DIR="$PANDAFISH_STAGE6_DIR/deployment-clock-wire" \
+  "$PANDAFISH_STAGE6_DIR/bin/stage6-runtime.test" \
+  -test.run '^TestPonderNativeClocks$' -test.v -test.timeout 6m
+env -u GOMAXPROCS caffeinate -i "$PANDAFISH_STAGE6_DIR/bin/stage6-runtime.test" \
+  -test.run '^TestPonderNativeLatency$' -test.v -test.timeout 3m
+PANDAFISH_BASELINE="$PANDAFISH_PONDER_BIN" \
+PANDAFISH_COMPARE="$PANDAFISH_PONDER_BIN" PANDAFISH_DEPLOYMENT_PARITY=default \
+PANDAFISH_SIGNATURES="$PANDAFISH_STAGE6_DIR/deployment-signatures.json" \
+  GOTOOLCHAIN=go1.25.0 go test -count=1 -v \
+  -run '^TestNativeDeploymentRuntimeParity$' ./tools/research
+```
+
+The first deployment clock run reached a legal checkmate before the
+scheduled tenth turn in the 5+0.05 Black ponder-off control. Preserve
+its initial failure, native wire records and independent Stockfish
+terminal-position receipt. The deployment control's deterministic
+peer may follow a legal predicted reply, since pondering is disabled
+in that lane. The original peer repeatedly moved its rook between two
+squares. The corrected controls keep the same scheduled lengths,
+clocks, colors, independent legality and flag rules. Recheck both
+disabled colors at both clocks. Retain the already completed
+ponder-enabled checks and their separate evidence.
+
 For the actual-client loopback fixture, use the
 [Stage 5 procedure and pins](../v2-stage-5/RUNBOOK.md#feature-safety).
 Test the RC and the later version-only executable separately. Keep each
 fixture's output and wire records. Use the unmodified pinned client export
-and an existing pinned dependency environment. The fixture uses a Go
-loopback service and an empty token. Retain the observed legal plies,
+and an existing pinned dependency environment. For deployment validation,
+invoke the fixture with `env -u GOMAXPROCS` and
+`PANDAFISH_TEST_RUNTIME_PROFILE=default`. The fixture uses a Go loopback
+service and an empty token. Retain the observed legal plies,
 reconnect, clock, hit and shutdown evidence.
 
 ## Packaging and publication handoff after qualification
@@ -151,13 +192,41 @@ publication, fast-forward `main`, verify the approved merged source and
 verify the prepared asset digests from the handoff. Check the version is
 unused locally and remotely before running the tag command. Set
 `release_notes` to the approved notes and `assets` to the verified local
-distribution directory.
+distribution directory. Build once from a fresh export of merged `main`
+using the same packaging helper. Compare its binaries, archives and
+checksum list byte-for-byte against the prepared copies. Its build manifest
+may differ in the Git commit and tree fields because it describes the
+merged export. The production file list, source and notice hashes,
+toolchain settings and all binary and archive records must match.
 
 ```sh
+merged_release_commit=$(git rev-parse HEAD)
+merged_release_tree=$(git rev-parse 'HEAD^{tree}')
+merged_release_export="$release_work/source/merged-release"
+merged_release_assets="$release_work/distribution-merged-verification"
+mkdir "$merged_release_export"
+git archive "$merged_release_commit" | tar -xf - -C "$merged_release_export"
+GOTOOLCHAIN=go1.25.0 go run tools/research/validation/v2-stage-6/package.go \
+  -source "$merged_release_export" -commit "$merged_release_commit" \
+  -tree "$merged_release_tree" -out "$merged_release_assets"
+diff -qr -x build-manifest.json "$assets" "$merged_release_assets"
+diff -u \
+  <(sed -E '/^  "source_(commit|tree)": /d' "$assets/build-manifest.json") \
+  <(sed -E '/^  "source_(commit|tree)": /d' "$merged_release_assets/build-manifest.json")
 PANDAFISH_RELEASE_SOURCE="$PWD" \
 PANDAFISH_RELEASE_MANIFEST="$assets/build-manifest.json" \
   GOTOOLCHAIN=go1.25.0 go test -count=1 -run '^TestReleaseSourceManifest$' ./tools/research
 (cd "$assets" && shasum -a 256 -c SHA256SUMS)
+```
+
+After all verification commands pass, confirm the tag is absent locally
+and query origin for the exact tag. A successful remote query with no
+matching ref confirms the remote tag is absent. If the checks succeed,
+publish the approved assets from `assets`.
+
+```sh
+git tag --list v2.0
+git ls-remote --tags origin refs/tags/v2.0
 git tag -a v2.0 -m 'v2.0: independently qualified Pandafish release'
 git push origin refs/tags/v2.0
 gh release create v2.0 --verify-tag --title v2.0 --notes-file "$release_notes" \

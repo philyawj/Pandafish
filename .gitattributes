@@ -49,3 +49,5 @@ tools/research/validation/v2-stage-5/*-source.patch -whitespace
 tools/research/validation/v2-stage-6/checks/host/*.txt -text -whitespace
 tools/research/validation/v2-stage-6/runtime-checkpoint/host/*.txt -text -whitespace
 tools/research/validation/v2-stage-6/owner-resume-checkpoint/host/*.txt -text -whitespace
+# Preserve Stockfish's native terminal diagram and trailing blank line.
+tools/research/validation/v2-stage-6/deployment-runtime/deployment-clock-terminal-oracle.txt -text -whitespace

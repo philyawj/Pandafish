@@ -179,9 +179,43 @@ phases stayed below 0.20% of a core. Peak RSS was 14,176 KiB. The
 scheduler showed at most nine live goroutines over 16 samples. All hit,
 replacement, cancellation and teardown transitions completed. The
 bounded clock and dedicated pondering results above retain their pass
-status. The sustained unloaded latency gate remains blocked.
+status. The one-processor profile failed the sustained unloaded latency gate.
 [Initial soak](../tools/research/validation/v2-stage-6/native-soak-initial)
 · [Corrected soak and wire evidence](../tools/research/validation/v2-stage-6/native-soak-corrected)
+
+The prospective runtime continuation used the exact RC to compare one
+and two Go processors with the unset deployment default. The default
+selected eight processors on the M2 and retained one chess search worker.
+Both bounded default cells met the 50 ms limit, with and without wire
+recording. The traced one-processor run still delivered its slowest stop
+to the handler after 50.030 ms, and the untraced one-processor run also
+exceeded the unloaded ping target. The unset runtime was selected before
+the full deployment-profile qualification.
+[Continuation protocol and resource transfer](../tools/research/validation/v2-stage-6/RUNTIME_CONTINUATION.md)
+· [Diagnostic matrix and wire receipts](../tools/research/validation/v2-stage-6/native-runtime-matrix)
+
+The full deployment-profile soak passed all ten cycles in 31 minutes
+15 seconds. Go used its unset default in both processes. The last five
+cycles ran with the defined continuously active second engine, whose
+process used 931 CPU-seconds. Use the unset Go default for the qualified
+M2 runtime profile. The primary match used `GOMAXPROCS=1`.
+
+| Deployment-profile soak | Ping p99 / max (180 each) | Stop p99 / max (5 each) | Target |
+| --- | ---: | ---: | ---: |
+| Unloaded | 0.610 / 0.719 ms | 0.648 / 0.648 ms | 50 ms |
+| One defined contender | 0.213 / 0.272 ms | 0.215 / 0.215 ms | 100 ms |
+
+CPU use was 96.84%–97.54% of one core during active phases and below
+0.24% while idle or parked. Throughput was 1.238–1.393 million nodes
+per second. Sampled RSS peaked at 16,080 KiB. Scheduler samples held at
+15–16 live goroutines after startup. Both processes exited cleanly, and
+all hit, cancellation and replacement transitions passed. The longest
+stop spent 0.041 ms before command handling. Host CPU idle ranged from
+33.25% to 92.90%. The guard recorded no thermal warning or sustained
+interference. The native power and thermal logs are operating-system
+observations. The separate trace-off latency fixture passed with worst
+observed latency 0.318 ms across its unloaded and contended lanes.
+[Deployment soak, wire and latency receipts](../tools/research/validation/v2-stage-6/deployment-runtime)
 
 ## Resource ledger and review boundary
 

@@ -299,7 +299,11 @@ func practicalPonderClock(t *testing.T, ctx context.Context, path string, o *rul
 		}
 		time.Sleep(40 * time.Millisecond)
 		opponentMove := predicted
-		if !hit {
+		// The deployment control can follow a legal prediction because it
+		// has no active ponder search to miss. This also avoids the synthetic
+		// peer's repeated rook moves and early mate in the initial run.
+		followPrediction := !oneProcessor && !enabled && predicted != ""
+		if !hit && !followPrediction {
 			var choices []string
 			for move := range replies {
 				if move != predicted {
