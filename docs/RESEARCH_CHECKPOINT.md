@@ -10,8 +10,10 @@ background interference. The original journals resumed after clean
 preflight and stopped on recurring Spotlight load. The owner disabled
 volume indexing and searching, and Core Spotlight recurred after the next
 clean preflight and resume. Fifteen complete pairs and 39 charged launches
-remain in the original journals. Final strength and the 30-minute soak
-require stable host conditions.
+remain in the original journals. A prospectively amended aggregate-load
+policy passed ordinary and defined-load identity fixtures. The original
+journals resumed under that policy. Final strength and the 30-minute
+soak are pending.
 [Stage 6 checkpoint](STAGE_6.md)
 · [Frozen protocol](../tools/research/validation/v2-stage-6/PLAN.md)
 

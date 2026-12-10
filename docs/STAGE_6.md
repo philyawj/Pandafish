@@ -4,6 +4,7 @@ The Stage 6 release gate is incomplete. Background media analysis
 interrupted the initial two-slot dispatch. The original journals resumed
 twice. Core Spotlight interrupted both resumed dispatches, including the
 recovery after the owner disabled volume indexing and searching.
+The journals are running under the subsequently validated amendment.
 
 ## Entry and holdout
 
@@ -63,6 +64,22 @@ about 3.5 minutes. The full primary comparison and clean 30-minute soak
 await a stable host window. All further dispatch uses the same manifests
 and original attempt ledgers.
 [Owner recovery receipts](../tools/research/validation/v2-stage-6/owner-resume-checkpoint/host)
+
+## Prospective host amendment
+
+The owner authorized a prospective change to host readiness and
+interruption criteria. The new policy uses measured aggregate idle,
+sustained pressure, corroborating timing and clock telemetry, and
+explicit thermal and power limits. The completed original pairs and
+the journal manifests stay in the original campaign. The two matched
+development identity lanes completed and independently replayed 16
+games with zero faults. Under two extra single-worker searches, worst
+slot p99 was 395.89 ms and minimum clock margin was 884.87 ms. The
+original journals resumed after the policy was validated. The final
+comparison still requires all 192 pairs, independent replay and the
+prespecified statistical gate. Closing timing and capacity checks
+establish whether the two operating epochs can be pooled.
+[Frozen amendment and fixture decision](../tools/research/validation/v2-stage-6/HOST_POLICY.md)
 
 The recovery uses the original slots. Their start ledgers, raw UCI clock
 records, compact PGNs and attempt IDs stay in owner-local

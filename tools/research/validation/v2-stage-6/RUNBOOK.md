@@ -27,6 +27,11 @@ From the repository root, build the test harness and run the applicable
 phase on the qualified host. In the original run the initial freeze and
 play used the original helper from `f046867`. Follow-on helper changes are
 test-only and the competitive runner always uses the Stage 2 executable.
+The [validated host amendment](HOST_POLICY.md) applies to later phases.
+Keep the passed development fixture decision in
+`tmp/v2-stage-6/host-validation/identity-decision.json` and the original
+amendment timestamp in `tmp/v2-stage-6/receipts/host-policy-activation.json`
+when recovering the same campaign from a fresh context.
 
 ```sh
 export PANDAFISH_STAGE6_DIR="$PWD/tmp/v2-stage-6"

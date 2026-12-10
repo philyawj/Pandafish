@@ -100,3 +100,23 @@ unexplained reliability defect, or incomplete replay blocks the combined
 claim. The four development families provide a bounded operational check
 with limited statistical coverage. The final interval uses the complete
 prescribed pair sample exactly once.
+
+## Development fixture decision
+
+All eight games per lane completed and independently replayed with zero
+faults, forced exits or missing RSS observations. The two defined-load
+competitors used 286.20 CPU-seconds over 144.49 seconds, equivalent to
+1.98 fully utilized cores during their shared window.
+
+| Measurement | Ordinary host | Two defined search workers |
+| --- | ---: | ---: |
+| Worst slot response p99 | 403.20 ms | 395.89 ms |
+| Minimum pre-increment clock margin | 1,159.14 ms | 884.87 ms |
+| CPU per occupied slot-second, slots 1 / 2 | 0.901 / 0.902 | 0.911 / 0.907 |
+| Peak sampled RSS | 16,624 KiB | 17,712 KiB |
+
+The deterministic policy checks and the matched fixture gate passed.
+Activation was recorded at 05:26:34 UTC on December 10, 2026. The
+held-out campaign uses the original two journals for the remainder.
+The initial fixture's five charged starts and the 16 subsequent fixture
+games and 16 independent replays are included in Stage 6 accounting.
