@@ -14,6 +14,7 @@ import (
 	"path/filepath"
 	"reflect"
 	"runtime"
+	"slices"
 	"strconv"
 	"strings"
 	"testing"
@@ -166,12 +167,19 @@ func TestStage6FreezeHoldout(t *testing.T) {
 
 func TestStage6PrimaryDecision(t *testing.T) {
 	root := stage6Root(t)
+	var activation time.Time
+	if err := readRunJSON(filepath.Join(root, "receipts", "host-policy-activation.json"), &activation); err != nil || activation.IsZero() {
+		t.Fatalf("host amendment activation receipt required: %v", err)
+	}
+	var epochs [2]stage6EpochTiming
 	result := struct {
 		ScheduledPairs, CompletedPairs, CountedGames, ReplayPasses int
 		Wins, Draws, Losses, Faults, Starts, Excluded              int
 		UnfinishedAttempts, SupersededFinished, ReplacementStarts  int
 		Statistics                                                 pairStatistics
 		RelativeElo                                                [3]*float64
+		HostEpochs                                                 [2]stage6EpochTiming
+		HostComparable                                             bool
 		Reliable, Passed                                           bool
 		Slots                                                      [2]incrementReport
 	}{ScheduledPairs: stage6Families, Reliable: true}
@@ -203,6 +211,12 @@ func TestStage6PrimaryDecision(t *testing.T) {
 		for _, pair := range report.Pairs {
 			for _, id := range pair.AttemptID {
 				counted[id] = true
+				a := j.attempts[id-1]
+				epoch := 0
+				if !a.start.Started.Before(activation) {
+					epoch = 1
+				}
+				epochs[epoch].add(a.result)
 				if audit.Attempts[id] == "pass" {
 					result.ReplayPasses++
 				}
@@ -236,6 +250,14 @@ func TestStage6PrimaryDecision(t *testing.T) {
 		}
 	}
 	result.Statistics = summarizePairs(bins)
+	for i := range epochs {
+		epochs[i].finish()
+	}
+	result.HostEpochs = epochs
+	before, after := epochs[0], epochs[1]
+	result.HostComparable = before.Games == 30 && after.Games == 354 &&
+		float64(after.MoveP99) <= 1.25*float64(before.MoveP99) && after.MarginP01 > 250*time.Millisecond &&
+		after.CPUShare >= .70 && after.CPUShare >= .80*before.CPUShare
 	stat := result.Statistics
 	for i, score := range [...]float64{stat.Score, stat.Lower, stat.Upper} {
 		if score > 0 && score < 1 {
@@ -243,11 +265,43 @@ func TestStage6PrimaryDecision(t *testing.T) {
 			result.RelativeElo[i] = &elo
 		}
 	}
-	result.Passed = result.Reliable && result.CompletedPairs == stage6Families && stat.Pairs == stage6Families &&
+	result.Passed = result.Reliable && result.HostComparable && result.CompletedPairs == stage6Families && stat.Pairs == stage6Families &&
 		result.CountedGames == 2*stage6Families && result.ReplayPasses == result.CountedGames && stat.Score >= .55 && stat.Lower > .50
 	if err := writeRunJSON(filepath.Join(root, "receipts", "primary-decision.json"), result); err != nil {
 		t.Fatal(err)
 	}
+}
+
+type stage6EpochTiming struct {
+	Games, Moves       int
+	CPU, Wall          time.Duration
+	MoveP99, MarginP01 time.Duration
+	MinimumMargin      time.Duration
+	CPUShare           float64
+	responses, margins []time.Duration
+}
+
+func (s *stage6EpochTiming) add(r *attemptResult) {
+	s.Games++
+	s.CPU += r.CPU
+	s.Wall += r.Wall
+	for _, clock := range r.Game.Turns {
+		s.responses = append(s.responses, clock.Elapsed)
+		s.margins = append(s.margins, clock.Before[clock.Side]-clock.Elapsed)
+	}
+}
+
+func (s *stage6EpochTiming) finish() {
+	s.Moves = len(s.responses)
+	if s.Wall > 0 && s.Moves > 0 {
+		slices.Sort(s.responses)
+		slices.Sort(s.margins)
+		s.MoveP99 = durationQuantile(s.responses, .99)
+		s.MarginP01 = durationQuantile(s.margins, .01)
+		s.MinimumMargin = s.margins[0]
+		s.CPUShare = float64(s.CPU) / float64(s.Wall)
+	}
+	s.responses, s.margins = nil, nil
 }
 
 func stage6VerifyFrozen(t *testing.T, root, name string, j *runJournal) {
@@ -302,6 +356,17 @@ type stage6Usage struct {
 
 func TestStage6PrimaryResume(t *testing.T) {
 	root := stage6Root(t)
+	var qualification struct {
+		Reports [2][2]incrementReport
+		Passed  bool
+	}
+	if err := readRunJSON(filepath.Join(root, "host-validation", "identity-decision.json"), &qualification); err != nil || !qualification.Passed {
+		t.Fatalf("passed development identity validation required: %v", err)
+	}
+	var activation time.Time
+	if err := readRunJSON(filepath.Join(root, "receipts", "host-policy-activation.json"), &activation); err != nil || activation.IsZero() || activation.After(time.Now()) {
+		t.Fatalf("host amendment activation receipt required: %v", err)
+	}
 	base := filepath.Join(root, "private", "campaign")
 	runner := filepath.Join(root, "bin", "qualified-runner")
 	stage6RequireDigest(t, runner, stage6RunnerSHA)

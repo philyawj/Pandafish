@@ -62,6 +62,16 @@ seen in the earlier interruptions. It establishes capacity and clock
 safety for these fixtures and cannot replicate all system I/O or
 heterogeneous core scheduling.
 
+The initial ordinary fixture stopped at the runner's conservative
+two-color CPU reservation. The 12-minute slot cap fell short of the
+666-second remaining-pair reserve plus 54.66 measured CPU-seconds in
+slot 1. Both original fixture journals are preserved, with five starts
+charged, including the other slot's graceful interruption. The retried
+development-only fixture raises the per-slot cap to 20 minutes while
+retaining the eight-minute wall cap and four started games per slot.
+Inputs, clocks and measurement thresholds stay fixed. This incident
+occurred in the development-only fixture.
+
 Require both fixture lanes to complete every pair and replay, with zero
 faults, positive margin above 250 ms, complete RSS and peak RSS at most
 64 MiB. Require worst-slot p99 move response no more than 1.25 times the
@@ -74,9 +84,19 @@ Go tests. Do not open the final allocation for this validation.
 
 Pooling requires exact actor and manifest continuity, passed fixtures,
 the original reliability gate, and a closing review of scheduling and
-clock telemetry by operational epoch. Earlier complete pairs retain their
-original dates and qualification conditions. A material capacity or
-clock discontinuity, unexplained reliability defect or incomplete audit
-blocks the combined claim. The four development families provide a
-bounded operational check with limited statistical coverage. The final
-interval still uses the complete prescribed pair sample exactly once.
+clock telemetry by operational epoch. Record an activation timestamp
+before the first amended dispatch. The 30 pre-amendment counted games
+and 354 subsequent counted games retain their original dates and
+conditions. Compare the pooled individual move-response p99 and
+pre-increment margin p01, and aggregate CPU per occupied slot-second
+across the two epochs without using W/D/L.
+
+The amended-epoch response p99 must be at most 1.25 times pre-amendment,
+margin p01 must exceed 250 ms, and CPU per occupied slot-second must be
+at least 0.70 and at least 80% of pre-amendment. Keep the original
+positive-margin and reliability rules on all counted games, including
+extremes. A capacity or clock discontinuity by these checks, an
+unexplained reliability defect, or incomplete replay blocks the combined
+claim. The four development families provide a bounded operational check
+with limited statistical coverage. The final interval uses the complete
+prescribed pair sample exactly once.

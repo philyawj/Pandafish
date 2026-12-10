@@ -46,7 +46,7 @@ func TestStage6HostIdentityFixtures(t *testing.T) {
 				"-candidate", enginePath, "-candidate-revision", stage6RC,
 				"-reference", enginePath, "-reference-revision", stage6RC,
 				"-base-ms", "10000", "-inc-ms", "100", "-rss-ms", "500", "-starts", "4",
-				"-game-wall", "110s", "-wall", "8m", "-cpu", "12m", "-host", "Stage 6 development-only M2 identity " + name}
+				"-game-wall", "110s", "-wall", "8m", "-cpu", "20m", "-host", "Stage 6 development-only M2 identity " + name}
 		}
 		if err := writeRunJSON(filepath.Join(dir, "dispatch.json"), jobs); err != nil {
 			t.Fatal(err)
