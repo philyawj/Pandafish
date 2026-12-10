@@ -116,6 +116,26 @@ again after the release PR is merged. Use the archived macOS ARM64 engine
 for a native UCI smoke. The other five targets have cross-build and
 structural coverage. Pi and Windows native runtime require separate access.
 
+Run from the checkout after the version-only source is approved for
+packaging. Set `release_commit` to the verified release-source commit.
+Use new local output paths for each invocation.
+
+```sh
+release_tree=$(git rev-parse "$release_commit^{tree}")
+release_work="$PWD/tmp/v2-stage-6"
+mkdir "$release_work/source/release" "$release_work/source/release-reproduction"
+git archive "$release_commit" | tar -xf - -C "$release_work/source/release"
+git archive "$release_commit" | tar -xf - -C "$release_work/source/release-reproduction"
+GOTOOLCHAIN=go1.25.0 go run tools/research/validation/v2-stage-6/package.go \
+  -source "$release_work/source/release" -commit "$release_commit" \
+  -tree "$release_tree" -out "$release_work/distribution"
+GOTOOLCHAIN=go1.25.0 go run tools/research/validation/v2-stage-6/package.go \
+  -source "$release_work/source/release-reproduction" -commit "$release_commit" \
+  -tree "$release_tree" -out "$release_work/distribution-reproduction"
+diff -qr "$release_work/distribution" "$release_work/distribution-reproduction"
+(cd "$release_work/distribution" && shasum -a 256 -c SHA256SUMS)
+```
+
 After separate publication authorization, follow
 [Releasing Pandafish](../../../../RELEASING.md#tag-and-publish-after-merge).
 Verify the merged source against the release manifest, confirm local artifacts
@@ -125,6 +145,33 @@ release commit. The release title is `v2.0`. Attach the six archives plus
 into a fresh directory, verify their hashes against the prepared copies,
 and verify the annotated tag and release target against the approved merge.
 Deployment requires separate authorization.
+
+After the owner merges the qualified release PR and separately authorizes
+publication, fast-forward `main`, verify the approved merged source and
+verify the prepared asset digests from the handoff. Check the version is
+unused locally and remotely before running the tag command. Set
+`release_notes` to the approved notes and `assets` to the verified local
+distribution directory.
+
+```sh
+PANDAFISH_RELEASE_SOURCE="$PWD" \
+PANDAFISH_RELEASE_MANIFEST="$assets/build-manifest.json" \
+  GOTOOLCHAIN=go1.25.0 go test -count=1 -run '^TestReleaseSourceManifest$' ./tools/research
+(cd "$assets" && shasum -a 256 -c SHA256SUMS)
+git tag -a v2.0 -m 'v2.0: independently qualified Pandafish release'
+git push origin refs/tags/v2.0
+gh release create v2.0 --verify-tag --title v2.0 --notes-file "$release_notes" \
+  "$assets"/Pandafish-v2.0-*.tar.gz "$assets"/Pandafish-v2.0-*.zip \
+  "$assets/SHA256SUMS" "$assets/build-manifest.json"
+```
+
+Verify `git cat-file -t v2.0` returns `tag` and `git rev-parse 'v2.0^{}'`
+returns the approved merged commit. Verify the same peeled commit on
+the remote. Download the release assets to a new empty directory using
+`gh release download v2.0 --dir DIRECTORY`. Check the six downloaded
+archives against both the published and local checksum lists and use
+`cmp` on the downloaded checksum list and build manifest against the
+approved copies.
 
 ### Raspberry Pi native verification after separate access approval
 

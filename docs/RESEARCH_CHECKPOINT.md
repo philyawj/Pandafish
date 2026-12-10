@@ -10,12 +10,14 @@ background interference. The original journals resumed after clean
 preflight and stopped on recurring Spotlight load. The owner disabled
 volume indexing and searching, and Core Spotlight recurred after the next
 clean preflight and resume. Fifteen complete pairs and 39 charged launches
-remain in the original journals. A prospectively amended aggregate-load
+were preserved at that checkpoint. A prospectively amended aggregate-load
 policy passed ordinary and defined-load identity fixtures. The original
 journals completed under that policy with 192 pairs, 384 independently
 replayed games and an 80.34% candidate score. Closing host comparability
-passed. The final release gate awaits the sustained native runtime
-disposition and version-only rebuild.
+passed. The final release gate is blocked by sustained unloaded
+ordinary-search ping and stop latency. The native soak localized the
+delay and preserved both attempts. Version-only identity and packaging
+await a resolved runtime gate. The final opening allocation is consumed.
 [Stage 6 checkpoint](STAGE_6.md)
 · [Frozen protocol](../tools/research/validation/v2-stage-6/PLAN.md)
 

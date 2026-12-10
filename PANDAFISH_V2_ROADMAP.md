@@ -259,3 +259,16 @@ change requires a new approved candidate and untouched confirmation allocation.
 distribution checks pass. Record actual platform and hosted-check coverage.
 The owner controls merge, tagging, release publication and any separate
 deployment. An incomplete required gate leaves an RC or blocked review.
+
+The exact RC completed all 192 final pairs and passed independent replay
+and the strength gate. The sustained native runtime gate remains blocked
+at owner review. The full final allocation is consumed.
+[Stage 6 qualification and limitations](docs/STAGE_6.md)
+
+Future separately authorized research can start with the verified playing
+baseline, the independent Go tournament and replay tooling, and the
+preregistered package and confirmation methods used in Stage 4B. Preserve
+search and evaluation efficiency, conversion and practical time management
+as separate measurable directions. Prior successful mechanisms and adverse
+cases provide development evidence. Use fresh confirmation families and a
+new budget when testing any change.

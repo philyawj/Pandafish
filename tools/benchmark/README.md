@@ -33,6 +33,18 @@ in `tools/lichess/`.
 
 ## v2 qualification protocol
 
+### Final held-out benchmark
+
+The frozen `Pandafish v2.0-rc1` binary scored 80.34% against original
+Pandafish v1.0 over 384 games at 10+0.1. The candidate won 283, drew 51
+and lost 50. The exact pair percentile 95% interval was 76.69%–83.85%.
+All 192 reversed-color pairs completed, all 384 games independently
+replayed, and the counted sample had zero engine faults or forfeits.
+The estimate applies to the sampled openings and native match profile.
+[Full result, engine identities and recovery](../../docs/STAGE_6.md#independent-held-out-decision)
+
+### Runner protocol
+
 The Go runner's `increment` subcommand uses paired openings, Fischer clocks
 and a durable start ledger. The [Stage 2 runbook](../../docs/STAGE_2.md)
 records commands, recovery and qualification status. Legacy `go movetime`

@@ -1,12 +1,9 @@
 # Pandafish v2 Stage 6 qualification
 
-The held-out strength and replay gates passed. The final release gate
-awaits sustained native runtime qualification and the version-only
-rebuild. Background media analysis
-interrupted the initial two-slot dispatch. The original journals resumed
-twice. Core Spotlight interrupted both resumed dispatches, including the
-recovery after the owner disabled volume indexing and searching.
-The journals completed under the subsequently validated amendment.
+**The held-out strength and replay gates passed. The release gate is
+blocked by the unloaded latency results in the sustained native soak.**
+The frozen production candidate remains `Pandafish v2.0-rc1`.
+The original journals completed under the validated host amendment.
 
 ## Entry and holdout
 
@@ -39,13 +36,12 @@ of one core and both runners stopped. The two journals then held eight
 complete pairs, with zero recorded engine faults or missing RSS samples
 in those pairs. There are 22 charged launches, including four replacement
 starts. Two finished games from interrupted pairs were superseded, and
-four attempts were interrupted. Independent replay awaits the full sample.
-The final score, interval and Elo estimate remain pending.
+four attempts were interrupted at that checkpoint.
 
 The host's fifth sample in the next two-minute observation reported
 Spotlight at 129.0% of one core while both match slots were idle. The
-campaign and native runtime checks need a stable host window. The original
-holds and all valid attempts remain part of the qualification record.
+original dispatches held pending a stable window. All valid attempts
+remain part of the qualification record.
 [Host receipts](../tools/research/validation/v2-stage-6/checks/host)
 
 The owner disabled volume indexing and searching. A read-only status
@@ -53,7 +49,7 @@ check confirmed the change across the listed volumes. Five consecutive
 samples from 04:13:28 to 04:15:28 UTC passed preflight. Both original
 journals resumed at 04:15:46 UTC. Core Spotlight reached 129.0% of one
 core at 04:19:16 UTC, so the frozen monitor stopped both runners again.
-The journals hold 15 complete pairs and 39 charged launches, including
+The journals then held 15 complete pairs and 39 charged launches, including
 eight replacement launches. Six attempts were interrupted and three
 finished games in those pairs were superseded. The retained pairs have
 zero recorded engine faults and complete RSS samples.
@@ -62,9 +58,8 @@ The subsequent 15-minute readiness check sampled every 30 seconds. Core
 Spotlight or media analysis exceeded the frozen threshold in 13 of 31
 samples while both slots were idle. Media analysis peaked at 145.0% of
 one core. The longest clean span covered eight consecutive samples over
-about 3.5 minutes. The full primary comparison and clean 30-minute soak
-await a stable host window. All further dispatch uses the same manifests
-and original attempt ledgers.
+about 3.5 minutes. The repeated holds motivated the prospective amendment.
+All further dispatch used the same manifests and original attempt ledgers.
 [Owner recovery receipts](../tools/research/validation/v2-stage-6/owner-resume-checkpoint/host)
 
 ## Prospective host amendment
@@ -118,8 +113,8 @@ traces and attempt journals remain in owner-local custody.
 The recovery uses the original slots. Their start ledgers, raw UCI clock
 records, compact PGNs and attempt IDs stay in owner-local
 `tmp/v2-stage-6/private/campaign`, with the matching frozen manifests in
-`tmp/v2-stage-6/private/frozen`. The remaining pairs use this same
-allocation. Future development requires separate opening families.
+`tmp/v2-stage-6/private/frozen`. The campaign used this allocation once.
+Future development requires separate opening families.
 [Recovery and output paths](../tools/research/validation/v2-stage-6/RUNBOOK.md#primary-campaign-and-recovery)
 
 ## Verified checks and pending gates
@@ -147,38 +142,74 @@ allocation. Future development requires separate opening families.
   run. The evidence characterizes the observed responses under those
   conditions. The historical 80 ms + 5 ms profile remains outside the
   qualified envelope.
-- The first 31-minute M2 soak completed all lifecycle phases and captured
-  CPU, RSS and goroutine stability. The pipe reader discarded UCI info
-  lines, which made the fixture's node-count channel empty. The run also
-  recorded an unloaded stop at 60.04 ms, beyond its 50 ms target. One
-  repeat uses the same workload and limits with the exact RC's existing
-  wire recorder to recover node counts and separate handler and transport
-  timing. Both attempts remain part of the record. Native execution
-  coverage is Darwin ARM64. Other native targets require separate access
-  and authorization.
 - The exact RC rebuilt on all six targets with CGO disabled. Its target
-  formats and hashes match the Stage 5 build coverage. The final v2.0
-  identity and six prepared distribution packages depend
-  on completion of the mandatory strength and runtime gates. The release
-  remains at the frozen RC identity. Publication readiness is pending.
+  formats and hashes match the Stage 5 build coverage. The closing
+  checkout rebuilt to the exact frozen Darwin ARM64 hash. Native coverage
+  is Darwin ARM64. The other five targets have cross-build coverage.
+  The version-only v2.0 identity, final compatibility verification and
+  distribution archives await resolution of the runtime gate.
 
-The first dispatch used 160.85 CPU-seconds and 90.16 occupied host-seconds
-on its outer receipt. The first resume added 377.38 CPU-seconds and 210.48
-occupied host-seconds. The bounded native checks added 132.99 CPU-seconds,
-157.26 host-seconds and 20 fixture charges, including eight clock fixtures,
-eight independent prefix checks and four process fixtures. The second
-resume added 384.16 CPU-seconds and 210.18 occupied host-seconds. With the
-134-start conservative fixture allowance, Stage 6 has charged 0.385
-CPU-hours, 0.201 occupied benchmark host-hours and 173 starts. The project
-cumulative debit through this checkpoint is 11.028 CPU-hours, 6.363
-occupied benchmark host-hours and 3,831 starts. Both Go modules passed
-the follow-up normal, race and vet checks. The Stage 5 parity fixture
-reproduced its prior signature receipt byte for byte after preparation
-of the release-version parity check.
-The ledger includes the early default-cache build failures, corrected
-workspace-cache builds and allowances of 120 CPU-seconds and approximately
-32 host-seconds for untimed setup and evidence processing. Idle host holds
-stay outside occupied time.
+## Sustained native runtime disposition
+
+Both M2 runs completed ten cycles and clean process exits. The first
+reported an unloaded stop at 60.04 ms and lost node telemetry because
+the tournament pipe reader filters `info` lines. One repeat retained
+the workload, one logical Go processor per engine, timing method and
+targets. It added the exact RC's existing wire recorder after the
+pipe-timed response to capture search work and locate response delays.
+
+| Corrected 31-minute soak | Ping p99 / max (180 each) | Stop p99 / max (5 each) | Target |
+| --- | ---: | ---: | ---: |
+| Unloaded | 77.01 / 77.01 ms | 72.31 / 72.31 ms | 50 ms |
+| One defined contender | 74.37 / 75.22 ms | 64.01 / 64.01 ms | 100 ms |
+
+All 39 unloaded pings above 50 ms occurred during sustained ordinary
+`go infinite`. Three of five corresponding stops exceeded 50 ms. With
+five observations per condition, the reported stop p99 is the maximum.
+The 72.31 ms stop comprised 55.24 ms before command handling, 17.06 ms
+from handler to `bestmove` write and 0.021 ms to the pipe reader. This
+localizes the delay to command scheduling and result publication on the
+single-processor search profile. The amended host monitor registered
+neither a material interference event nor a reported thermal limit. The
+power and thermal observations are external proxies recorded in the log.
+
+The corrected run measured 1.283–1.382 million nodes per second during
+active phases, with 95.87%–96.83% of one core sampled. Idle and parked
+phases stayed below 0.20% of a core. Peak RSS was 14,176 KiB. The
+scheduler showed at most nine live goroutines over 16 samples. All hit,
+replacement, cancellation and teardown transitions completed. The
+bounded clock and dedicated pondering results above retain their pass
+status. The sustained unloaded latency gate remains blocked.
+[Initial soak](../tools/research/validation/v2-stage-6/native-soak-initial)
+· [Corrected soak and wire evidence](../tools/research/validation/v2-stage-6/native-soak-corrected)
+
+## Resource ledger and review boundary
+
+| Debit | Aggregate CPU-hours | Occupied benchmark host-hours | Charged starts |
+| --- | ---: | ---: | ---: |
+| Final primary campaign and independent replay | 2.895 | 1.595 | 777 |
+| Runtime, development fixtures, integration and closing work | 1.446 | 1.202 | 223 |
+| Stage 6 total | 4.341 | 2.798 | 1,000 |
+| Project cumulative | 14.984 | 8.960 | 4,658 |
+
+The final campaign started 393 games and audited 384 counted games.
+The fixture allowance includes both native soak attempts, the 37
+development host-validation charges, both-module checks and the earlier
+clock and offline-client fixtures. The aggregate ledger includes the
+initial cache failure, all interrupted starts, and setup and evidence
+allowances. Idle host holds are outside occupied time. Both Stage 6
+reservations and the original project ceilings were respected.
+[Closing checks and cumulative ledger](../tools/research/validation/v2-stage-6/closing)
+
+The exact RC and the complete held-out record are ready for owner review.
+A production playing-source correction requires separate authorization
+and an independent qualification plan. The consumed final opening
+families remain unavailable for subsequent experiments. The conditional
+publication runbook records the later version-only comparison, package
+verification and publication steps.
+[Draft release notes](../tools/research/validation/v2-stage-6/PROPOSED_RELEASE_NOTES.md)
+· [Publication runbook](../tools/research/validation/v2-stage-6/RUNBOOK.md#packaging-and-publication-handoff-after-qualification)
+
 [Checkpoint ledger and receipts](../tools/research/validation/v2-stage-6/checks)
 · [Native clock and resource receipts and cumulative ledger](../tools/research/validation/v2-stage-6/runtime-checkpoint)
 · [Owner recovery checkpoint and cumulative ledger](../tools/research/validation/v2-stage-6/owner-resume-checkpoint)
