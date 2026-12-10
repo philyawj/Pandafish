@@ -1,0 +1,424 @@
+//go:build stage6qualification
+
+package main
+
+import (
+	"crypto/aes"
+	"crypto/cipher"
+	"crypto/sha256"
+	"encoding/json"
+	"fmt"
+	"math"
+	"os"
+	"os/exec"
+	"path/filepath"
+	"reflect"
+	"runtime"
+	"strconv"
+	"strings"
+	"testing"
+	"time"
+)
+
+const (
+	stage6CipherSHA = "586da557c45c548d95638102dc5519efbe8f1a63625199872bcf2f8c2eb6c9f1"
+	stage6PlainSHA  = "4cf0e7bf668be4d7be3d2c922591744d383a51cc5caea2a04eefd9b05e81c697"
+	stage6RunnerSHA = "4b873764d1536963031fc17094fb2afd57c044aacf455d1f1a56e8e1556b4853"
+	stage6OracleSHA = "dc2f18c34ae962dff591b66147d220ec06e61d756b93d8a4f5e04fd8e55c251f"
+	stage6RC        = "f316477032f50615a445d3f40203fe8b895ebc07"
+	stage6RCSHA     = "20b950cb52a12376799162af1b05242a597d47c69f2cd91304166fa1a068932b"
+	stage6V1        = "27a34937c2aaee23d6e22bf60cee9b0075c16ad6"
+	stage6V1SHA     = "085346c77e8d4e0040a9002e4182714a9ff3cab950b6ed4e88b654ffa01624e3"
+	stage6Families  = 192
+)
+
+func stage6RequireDigest(t *testing.T, path, want string) {
+	t.Helper()
+	got, err := digest(path)
+	if err != nil || got != want {
+		t.Fatalf("%s: SHA-256 %s, want %s: %v", filepath.Base(path), got, want, err)
+	}
+}
+
+func stage6Read(t *testing.T, path string) []byte {
+	t.Helper()
+	data, err := os.ReadFile(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	return data
+}
+
+func stage6Root(t *testing.T) string {
+	t.Helper()
+	root := os.Getenv("PANDAFISH_STAGE6_DIR")
+	if !filepath.IsAbs(root) {
+		t.Fatal("PANDAFISH_STAGE6_DIR must be absolute")
+	}
+	return root
+}
+
+func TestStage6FreezeHoldout(t *testing.T) {
+	root := stage6Root(t)
+	for _, artifact := range []struct{ name, sha string }{
+		{"qualified-runner", stage6RunnerSHA}, {"rc-darwin-arm64", stage6RCSHA}, {"v1", stage6V1SHA},
+	} {
+		stage6RequireDigest(t, filepath.Join(root, "bin", artifact.name), artifact.sha)
+	}
+	stage6RequireDigest(t, "/opt/homebrew/bin/stockfish", stage6OracleSHA)
+	if runtime.GOOS != "darwin" || runtime.GOARCH != "arm64" || runtime.Version() != "go1.25.0" {
+		t.Fatal("unexpected freeze platform or toolchain")
+	}
+	repo := filepath.Join(root, "..", "..")
+	sealed := stage6Read(t, filepath.Join(repo, "tools/research/validation/v2-stage-2/openings/final-schedule.sealed"))
+	if fmt.Sprintf("%x", sha256.Sum256(sealed)) != stage6CipherSHA {
+		t.Fatal("ciphertext commitment mismatch")
+	}
+	keyPath := filepath.Join(repo, "tmp/v2-stage-2/final-opening-key")
+	info, err := os.Lstat(keyPath)
+	if err != nil || !info.Mode().IsRegular() || info.Mode().Perm() != 0600 || info.Size() != 32 {
+		t.Fatalf("missing or invalid owner-local key metadata: %v", err)
+	}
+	key := stage6Read(t, keyPath)
+	block, err := aes.NewCipher(key)
+	clear(key)
+	if err != nil {
+		t.Fatal(err)
+	}
+	aead, err := cipher.NewGCMWithRandomNonce(block)
+	if err != nil {
+		t.Fatal(err)
+	}
+	plain, err := aead.Open(nil, nil, sealed, []byte("Pandafish v2 Stage 6 opening schedule"))
+	if err != nil {
+		t.Fatal("Stage 6 schedule authentication failed")
+	}
+	if fmt.Sprintf("%x", sha256.Sum256(plain)) != stage6PlainSHA {
+		t.Fatal("plaintext commitment mismatch")
+	}
+	var holdout struct {
+		Seed     uint64   `json:"pair_seed"`
+		Openings []string `json:"openings"`
+	}
+	if err := json.Unmarshal(plain, &holdout); err != nil || len(holdout.Openings) != stage6Families {
+		t.Fatal("committed schedule does not contain 192 opening families")
+	}
+	clear(plain)
+	seen := make(map[string]bool, stage6Families)
+	for _, opening := range holdout.Openings {
+		if len(strings.Fields(opening)) != 4 || seen[opening] {
+			t.Fatal("wrong history length or duplicate in committed schedule")
+		}
+		seen[opening] = true
+	}
+	hostname, err := os.Hostname()
+	if err != nil {
+		t.Fatal(err)
+	}
+	frozen := filepath.Join(root, "private", "frozen")
+	if err := os.Mkdir(frozen, 0700); err != nil {
+		t.Fatal(err)
+	}
+	for slot := range 2 {
+		var lines []string
+		for i, opening := range holdout.Openings {
+			if i/2%2 == slot {
+				lines = append(lines, opening)
+			}
+		}
+		data := []byte(strings.Join(lines, "\n") + "\n")
+		openings, err := parseOpeningLines(data)
+		if err != nil || len(openings) != stage6Families/2 {
+			t.Fatal("invalid balanced shard")
+		}
+		seed := holdout.Seed + uint64(slot)
+		m := incrementManifest{
+			Schema: 1, Machine: fmt.Sprintf("Apple M2 macOS 26.6.2 AC; qualified slot %d of 2", slot+1),
+			Hostname: hostname, Platform: "darwin/arm64", GoVersion: runtime.Version(), RunnerSHA: stage6RunnerSHA,
+			OpeningSHA: fmt.Sprintf("%x", sha256.Sum256(data)), Seed: seed,
+			Profile: clockProfile{10000, 100, 600, 500}, Limits: runLimits{240, 3*time.Hour + 50*time.Minute, 4 * time.Hour, 110 * time.Second},
+			Actors:      [2]identity{{Label: "candidate", SHA256: stage6RCSHA, Revision: stage6RC}, {Label: "reference", SHA256: stage6V1SHA, Revision: stage6V1}},
+			Executables: [2]string{"candidate/rc-darwin-arm64", "reference/v1"}, Schedule: pairedSchedule(openings, seed),
+		}
+		if err := validateIncrementManifest(m); err != nil {
+			t.Fatalf("slot %d manifest fails runner validation", slot+1)
+		}
+		prefix := filepath.Join(frozen, fmt.Sprintf("slot-%d", slot+1))
+		if err := os.WriteFile(prefix+".txt", data, 0400); err != nil {
+			t.Fatal(err)
+		}
+		if err := writeRunJSON(prefix+".json", m); err != nil {
+			t.Fatal(err)
+		}
+		if err := os.Chmod(prefix+".json", 0400); err != nil {
+			t.Fatal(err)
+		}
+		sha, err := digest(prefix + ".json")
+		if err != nil {
+			t.Fatal(err)
+		}
+		t.Logf("slot %d frozen: 96 families, 48 candidate-White first, 48 candidate-Black first; openings SHA-256 %s, manifest SHA-256 %s", slot+1, m.OpeningSHA, sha)
+	}
+}
+
+func TestStage6PrimaryDecision(t *testing.T) {
+	root := stage6Root(t)
+	result := struct {
+		ScheduledPairs, CompletedPairs, CountedGames, ReplayPasses int
+		Wins, Draws, Losses, Faults, Starts, Excluded              int
+		Statistics                                                 pairStatistics
+		RelativeElo                                                [3]*float64
+		Reliable, Passed                                           bool
+		Slots                                                      [2]incrementReport
+	}{ScheduledPairs: stage6Families, Reliable: true}
+	var bins [5]int
+	for slot := range result.Slots {
+		name := fmt.Sprintf("slot-%d", slot+1)
+		dir := filepath.Join(root, "private", "campaign", name)
+		j, err := loadJournal(dir)
+		if err != nil {
+			t.Fatal(err)
+		}
+		var frozen incrementManifest
+		if err := readRunJSON(filepath.Join(root, "private", "frozen", name+".json"), &frozen); err != nil {
+			t.Fatal(err)
+		}
+		actual := j.manifest
+		actual.Created = time.Time{}
+		if !reflect.DeepEqual(frozen, actual) {
+			t.Fatalf("%s runner manifest differs from prelaunch freeze", name)
+		}
+		_, report, err := j.progress()
+		if err != nil {
+			t.Fatal(err)
+		}
+		files, err := filepath.Glob(filepath.Join(dir, "replay-*.json"))
+		if err != nil || len(files) == 0 {
+			t.Fatalf("%s independent replay missing: %v", name, err)
+		}
+		var audit replayAudit
+		if err := readRunJSON(files[len(files)-1], &audit); err != nil {
+			t.Fatal(err)
+		}
+		if audit.ManifestSHA != j.hash || audit.OracleSHA != stage6OracleSHA || !reflect.DeepEqual(audit.Report, report) {
+			t.Fatalf("%s replay identity or game report differs", name)
+		}
+		for _, pair := range report.Pairs {
+			for _, id := range pair.AttemptID {
+				if audit.Attempts[id] == "pass" {
+					result.ReplayPasses++
+				}
+			}
+		}
+		result.Slots[slot] = report
+		result.CompletedPairs += len(report.Pairs)
+		result.CountedGames += report.Wins + report.Draws + report.Losses
+		result.Wins += report.Wins
+		result.Draws += report.Draws
+		result.Losses += report.Losses
+		result.Faults += report.Faults
+		result.Starts += report.Starts
+		result.Excluded += report.Excluded
+		result.Reliable = result.Reliable && audit.Complete && report.Planned == stage6Families/2 &&
+			len(report.Pairs) == report.Planned && len(audit.Attempts) == 2*report.Planned &&
+			report.Faults == 0 && report.Timing.ForcedExits == 0 && report.Timing.RSSMissing == 0 &&
+			report.Timing.MinMargin > 0 && report.Timing.RSSPeakKiB <= 64*1024
+		for i, count := range report.Stats.Bins {
+			bins[i] += count
+		}
+	}
+	result.Statistics = summarizePairs(bins)
+	stat := result.Statistics
+	for i, score := range [...]float64{stat.Score, stat.Lower, stat.Upper} {
+		if score > 0 && score < 1 {
+			elo := 400 * math.Log10(score/(1-score))
+			result.RelativeElo[i] = &elo
+		}
+	}
+	result.Passed = result.Reliable && result.CompletedPairs == stage6Families && stat.Pairs == stage6Families &&
+		result.CountedGames == 2*stage6Families && result.ReplayPasses == result.CountedGames && stat.Score >= .55 && stat.Lower > .50
+	if err := writeRunJSON(filepath.Join(root, "receipts", "primary-decision.json"), result); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestStage6PrimaryPlay(t *testing.T) {
+	root := stage6Root(t)
+	private := filepath.Join(root, "private")
+	base := filepath.Join(private, "campaign")
+	if err := os.Mkdir(base, 0700); err != nil {
+		t.Fatal(err)
+	}
+	runner := filepath.Join(root, "bin", "qualified-runner")
+	stage6RequireDigest(t, runner, stage6RunnerSHA)
+	var jobs [2][]string
+	for slot := range jobs {
+		name := fmt.Sprintf("slot-%d", slot+1)
+		input := filepath.Join(private, "frozen", name)
+		var manifest incrementManifest
+		if err := readRunJSON(input+".json", &manifest); err != nil {
+			t.Fatal(err)
+		}
+		stage6RequireDigest(t, input+".txt", manifest.OpeningSHA)
+		jobs[slot] = []string{"increment", "-dir", filepath.Join(base, name),
+			"-openings", input + ".txt", "-seed", strconv.FormatUint(manifest.Seed, 10),
+			"-candidate", filepath.Join(root, "bin", "rc-darwin-arm64"), "-candidate-revision", stage6RC,
+			"-reference", filepath.Join(root, "bin", "v1"), "-reference-revision", stage6V1,
+			"-base-ms", "10000", "-inc-ms", "100", "-rss-ms", "500", "-starts", "240",
+			"-game-wall", "110s", "-wall", "3h50m", "-cpu", "4h", "-host", manifest.Machine}
+	}
+	if err := writeRunJSON(filepath.Join(base, "dispatch.json"), jobs); err != nil {
+		t.Fatal(err)
+	}
+	stage6RunLanes(t, base, runner, jobs, 3*time.Hour+50*time.Minute, true)
+}
+
+func TestStage6PrimaryReplay(t *testing.T) {
+	root := stage6Root(t)
+	base := filepath.Join(root, "private", "campaign")
+	runner := filepath.Join(root, "bin", "qualified-runner")
+	stage6RequireDigest(t, runner, stage6RunnerSHA)
+	stage6RequireDigest(t, "/opt/homebrew/bin/stockfish", stage6OracleSHA)
+	var jobs [2][]string
+	for slot := range jobs {
+		name := fmt.Sprintf("slot-%d", slot+1)
+		jobs[slot] = []string{"increment-audit", "-dir", filepath.Join(base, name),
+			"-stockfish", "/opt/homebrew/bin/stockfish", "-stockfish-sha256", stage6OracleSHA, "-wall", "25m"}
+	}
+	if err := writeRunJSON(filepath.Join(base, "replay-dispatch.json"), jobs); err != nil {
+		t.Fatal(err)
+	}
+	stage6RunLanes(t, base, runner, jobs, 26*time.Minute, false)
+}
+
+func stage6RunLanes(t *testing.T, base, executable string, jobs [2][]string, wall time.Duration, play bool) {
+	t.Helper()
+	phase := "replay"
+	if play {
+		phase = "play"
+	}
+	hostLog, err := os.OpenFile(filepath.Join(base, phase+"-host.txt"), os.O_CREATE|os.O_EXCL|os.O_WRONLY, 0600)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer hostLog.Close()
+	start := time.Now()
+	if err := stage6HostSample(hostLog, play); err != nil {
+		t.Fatal(err)
+	}
+	var running [2]*exec.Cmd
+	defer func() {
+		for _, cmd := range running {
+			if cmd != nil {
+				cmd.Process.Signal(os.Interrupt)
+			}
+		}
+	}()
+	type laneExit struct {
+		slot int
+		err  error
+	}
+	exits := make(chan laneExit, 2)
+	for slot, args := range jobs {
+		log, err := os.OpenFile(filepath.Join(base, fmt.Sprintf("%s-slot-%d.txt", phase, slot+1)), os.O_CREATE|os.O_EXCL|os.O_WRONLY, 0600)
+		if err != nil {
+			t.Fatal(err)
+		}
+		defer log.Close()
+		cmd := exec.Command(executable, args...)
+		cmd.Env = append(os.Environ(), "GOMAXPROCS=1", "PANDAFISH_TRACE_DIR=")
+		cmd.Stdout, cmd.Stderr = log, log
+		if err := cmd.Start(); err != nil {
+			t.Fatal(err)
+		}
+		running[slot] = cmd
+		go func() { exits <- laneExit{slot, cmd.Wait()} }()
+	}
+	deadline := time.NewTimer(time.Until(start.Add(wall)))
+	defer deadline.Stop()
+	ticker := time.NewTicker(30 * time.Second)
+	defer ticker.Stop()
+	var failures []string
+	stop := func(reason string) {
+		failures = append(failures, reason)
+		fmt.Fprintln(hostLog, time.Now().UTC(), "stop:", reason)
+		for _, cmd := range running {
+			if cmd != nil {
+				if err := cmd.Process.Signal(os.Interrupt); err != nil {
+					fmt.Fprintln(hostLog, "signal:", err)
+				}
+			}
+		}
+	}
+	var cpu time.Duration
+	for remaining := len(jobs); remaining > 0; {
+		select {
+		case exit := <-exits:
+			cmd := running[exit.slot]
+			cpu += cmd.ProcessState.UserTime() + cmd.ProcessState.SystemTime()
+			running[exit.slot] = nil
+			remaining--
+			if exit.err != nil && len(failures) == 0 {
+				stop(fmt.Sprintf("slot %d: %v", exit.slot+1, exit.err))
+			}
+		case <-ticker.C:
+			if err := stage6HostSample(hostLog, play); err != nil && len(failures) == 0 {
+				stop(err.Error())
+			}
+		case <-deadline.C:
+			if len(failures) == 0 {
+				stop("shared host wall budget reached")
+			}
+		}
+	}
+	end := time.Now()
+	if err := writeRunJSON(filepath.Join(base, phase+"-usage.json"), struct {
+		Start, End time.Time
+		Wall, CPU  time.Duration
+		Failures   []string
+	}{start.UTC(), end.UTC(), end.Sub(start), cpu, failures}); err != nil {
+		t.Fatal(err)
+	}
+	if len(failures) != 0 {
+		t.Fatal(strings.Join(failures, "\n"))
+	}
+}
+
+func stage6HostSample(log *os.File, play bool) error {
+	fmt.Fprintln(log, time.Now().UTC())
+	power, err := exec.Command("/usr/bin/pmset", "-g", "batt").CombinedOutput()
+	if err != nil || !strings.Contains(string(power), "AC Power") {
+		return fmt.Errorf("AC power check failed: %v", err)
+	}
+	log.Write(power)
+	thermal, err := exec.Command("/usr/bin/pmset", "-g", "therm").CombinedOutput()
+	log.Write(thermal)
+	if err != nil {
+		return fmt.Errorf("thermal status check failed: %w", err)
+	}
+	procs, err := exec.Command("/bin/ps", "-A", "-r", "-o", "%cpu=,ucomm=").Output()
+	if err != nil {
+		return fmt.Errorf("host process sample failed: %w", err)
+	}
+	lines := strings.Split(strings.TrimSpace(string(procs)), "\n")
+	for _, line := range lines[:min(18, len(lines))] {
+		fmt.Fprintln(log, line)
+	}
+	if play {
+		for _, line := range lines {
+			fields := strings.Fields(line)
+			if len(fields) != 2 {
+				continue
+			}
+			cpu, err := strconv.ParseFloat(fields[0], 64)
+			if err != nil {
+				return err
+			}
+			name := fields[1]
+			if cpu >= 70 && (name == "mediaanalysisd" || name == "mds_stores" || name == "mdworker_shared" || name == "VTDecoderXPCService" || name == "stockfish") {
+				return fmt.Errorf("material background workload: %s at %.1f%% CPU", name, cpu)
+			}
+		}
+	}
+	return log.Sync()
+}
