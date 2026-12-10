@@ -374,7 +374,7 @@ func stage6RunLanes(t *testing.T, base, phase, executable string, jobs [2][]stri
 	}
 	defer hostLog.Close()
 	start := time.Now()
-	if err := stage6HostSample(hostLog, play); err != nil {
+	if err := stage6Preflight(hostLog, play); err != nil {
 		t.Fatal(err)
 	}
 	var running [2]*exec.Cmd
@@ -412,8 +412,9 @@ func stage6RunLanes(t *testing.T, base, phase, executable string, jobs [2][]stri
 	}
 	deadline := time.NewTimer(time.Until(start.Add(wall)))
 	defer deadline.Stop()
-	ticker := time.NewTicker(30 * time.Second)
+	ticker := time.NewTicker(15 * time.Second)
 	defer ticker.Stop()
+	var host stage6HostGuard
 	var failures []string
 	stop := func(reason string) {
 		failures = append(failures, reason)
@@ -437,8 +438,19 @@ func stage6RunLanes(t *testing.T, base, phase, executable string, jobs [2][]stri
 			if exit.err != nil && len(failures) == 0 {
 				stop(fmt.Sprintf("slot %d: %v", exit.slot+1, exit.err))
 			}
-		case <-ticker.C:
-			if err := stage6HostSample(hostLog, play); err != nil && len(failures) == 0 {
+		case tick := <-ticker.C:
+			if len(failures) != 0 {
+				continue
+			}
+			observed := stage6Observation{wake: time.Since(tick)}
+			if play {
+				for i, cmd := range running {
+					if cmd != nil {
+						observed.lane(filepath.Join(base, fmt.Sprintf("slot-%d", i+1)), time.Now())
+					}
+				}
+			}
+			if err := host.sample(hostLog, play, observed); err != nil {
 				stop(err.Error())
 			}
 		case <-deadline.C:
@@ -454,43 +466,4 @@ func stage6RunLanes(t *testing.T, base, phase, executable string, jobs [2][]stri
 	if len(failures) != 0 {
 		t.Fatal(strings.Join(failures, "\n"))
 	}
-}
-
-func stage6HostSample(log *os.File, play bool) error {
-	fmt.Fprintln(log, time.Now().UTC())
-	power, err := exec.Command("/usr/bin/pmset", "-g", "batt").CombinedOutput()
-	if err != nil || !strings.Contains(string(power), "AC Power") {
-		return fmt.Errorf("AC power check failed: %v", err)
-	}
-	log.Write(power)
-	thermal, err := exec.Command("/usr/bin/pmset", "-g", "therm").CombinedOutput()
-	log.Write(thermal)
-	if err != nil {
-		return fmt.Errorf("thermal status check failed: %w", err)
-	}
-	procs, err := exec.Command("/bin/ps", "-A", "-r", "-o", "%cpu=,ucomm=").Output()
-	if err != nil {
-		return fmt.Errorf("host process sample failed: %w", err)
-	}
-	lines := strings.Split(strings.TrimSpace(string(procs)), "\n")
-	for _, line := range lines[:min(18, len(lines))] {
-		fmt.Fprintln(log, line)
-	}
-	if play {
-		for _, line := range lines {
-			fields := strings.Fields(line)
-			if len(fields) != 2 {
-				continue
-			}
-			cpu, err := strconv.ParseFloat(fields[0], 64)
-			if err != nil {
-				return err
-			}
-			name := fields[1]
-			if cpu >= 70 && (name == "mediaanalysisd" || name == "mds_stores" || name == "mdworker_shared" || name == "corespotlightd" || strings.HasPrefix(name, "VTDecoderXPCServ") || name == "stockfish") {
-				return fmt.Errorf("material background workload: %s at %.1f%% CPU", name, cpu)
-			}
-		}
-	}
-	return log.Sync()
 }

@@ -32,6 +32,9 @@ Sample host load every 30 seconds during play. A named competing chess,
 Spotlight or media-analysis process at or above 70% of one core triggers
 an interruption. Run the dispatcher under `caffeinate -i` to protect
 both slots and allow it to signal the affected runner directly.
+This paragraph records the original policy for the historical receipts.
+Subsequent operations follow the [prospective host amendment](HOST_POLICY.md)
+after its development-only validation.
 
 Verify the Stage 2 ciphertext SHA-256
 `586da557c45c548d95638102dc5519efbe8f1a63625199872bcf2f8c2eb6c9f1`.

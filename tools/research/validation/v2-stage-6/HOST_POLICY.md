@@ -1,0 +1,82 @@
+# Prospective Stage 6 host-policy amendment
+
+Owner authorization after the second resume permits a prospective change
+to host readiness and interruption criteria. The individual-process
+70% trigger remains the rule for the three historical interruption
+receipts. It produced stops on a system with eight cores and stopped
+runs with positive clock margins, complete RSS samples and no recorded
+engine faults in the retained pairs. Volume-wide disabling of Spotlight
+indexing and searching was confirmed by a read-only check. Core Spotlight
+and media analysis nevertheless recurred. The amendment governs only
+future monitoring and recovery. It leaves the original sealed schedule,
+runner build, both manifests, clocks, completed pairs, scoring, faults and
+decision rule in place.
+
+## Objective criteria
+
+Use the same qualified M2, AC power, Low Power Mode off, `caffeinate`,
+two match slots, one worker per actor and the existing runner watchdogs.
+Sample `top` aggregate idle in its second, one-second interval, `pmset`
+power and thermal limits, and process load. Aggregate idle is host-wide
+and does not distinguish performance from efficiency cores. Individual
+CPU percentages are diagnostic. Record actual scheduling and lane
+telemetry because idle capacity alone cannot establish fair timing.
+[Apple CPU activity definitions](https://support.apple.com/guide/activity-monitor/view-cpu-activity-actmntr43452/mac)
+· [Apple thermal state model](https://developer.apple.com/documentation/foundation/processinfo/thermalstate-swift.enum)
+
+- Start after three samples separated by five seconds with at least 20%
+  aggregate idle, AC, Low Power Mode off, no explicit thermal restriction
+  below the play limits and no active unplanned Stockfish process. Check
+  stable run identities and remaining runner and shared budgets first.
+- During play and soak, sample every 15 seconds. Interrupt for AC loss,
+  Low Power Mode activation, three consecutive unavailable samples, or
+  three consecutive reported thermal restrictions below 80% CPU speed
+  or scheduler capacity or below four available CPUs. When `pmset`
+  reports no recorded limit, record that status as the thermal proxy.
+- Interrupt for three consecutive samples with less than 15% aggregate
+  idle and impairment on at least two samples. Impairment is a monitoring
+  timer wake more than 100 ms late, live-game trace silence over three
+  seconds, a recent recorded clock response leaving at most 250 ms
+  before increment, or a recently completed attempt using less than
+  0.70 aggregate runner-and-engine CPU-seconds per occupied slot-second.
+  In the soak, the previous measured UCI ping exceeds 100 ms in place
+  of game-only signals. Five consecutive samples below 5% aggregate
+  idle also interrupt. These sustained criteria cover roughly 30 and
+  60 seconds respectively. Three consecutive samples showing unplanned
+  Stockfish above 10% of one core also interrupt play or soak.
+- Do not inspect outcome, color, move choice or actor identity in a host
+  signal. Game measurements use attempt timing and clock arithmetic
+  only. The runner's own faults, strict clocks, independent replay and
+  reliability gate remain authoritative. Preserve valid pairs and
+  counted faults after an independently evidenced infrastructure stop.
+
+## Development-only validation and pooling boundary
+
+Prospectively use the first four Stage 2 10+0.1 calibration families.
+Assign two reversed-color pairs to each frozen runner. Play the exact
+RC against itself once on the ordinary host and once with two additional
+single-worker RC searches. Each lane has eight game starts and eight
+independent Stockfish replays, with a maximum of 32 charged starts.
+The synthetic workload exercises at least the CPU order of magnitude
+seen in the earlier interruptions. It establishes capacity and clock
+safety for these fixtures and cannot replicate all system I/O or
+heterogeneous core scheduling.
+
+Require both fixture lanes to complete every pair and replay, with zero
+faults, positive margin above 250 ms, complete RSS and peak RSS at most
+64 MiB. Require worst-slot p99 move response no more than 1.25 times the
+ordinary lane, and loaded CPU per occupied slot-second at least 0.70
+and at least 80% of ordinary on each slot. Require observed background
+activity above the former per-process trigger or the deliberately
+defined load verified by process CPU. Validate isolated load, sustained
+interference, instrumentation outage and thermal cases with deterministic
+Go tests. Do not open the final allocation for this validation.
+
+Pooling requires exact actor and manifest continuity, passed fixtures,
+the original reliability gate, and a closing review of scheduling and
+clock telemetry by operational epoch. Earlier complete pairs retain their
+original dates and qualification conditions. A material capacity or
+clock discontinuity, unexplained reliability defect or incomplete audit
+blocks the combined claim. The four development families provide a
+bounded operational check with limited statistical coverage. The final
+interval still uses the complete prescribed pair sample exactly once.

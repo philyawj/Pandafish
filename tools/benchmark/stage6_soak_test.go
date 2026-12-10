@@ -30,9 +30,10 @@ func TestStage6NativeSoak(t *testing.T) {
 		t.Fatal(err)
 	}
 	defer hostLog.Close()
-	if err := stage6HostSample(hostLog, true); err != nil {
+	if err := stage6Preflight(hostLog, true); err != nil {
 		t.Fatal(err)
 	}
+	var host stage6HostGuard
 	enc := json.NewEncoder(f)
 	save := func(record any) {
 		if err := enc.Encode(record); err != nil {
@@ -116,16 +117,18 @@ func TestStage6NativeSoak(t *testing.T) {
 			m := mark{Cycle: cycle + 1, PID: e.cmd.Process.Pid, RSSKiB: initial.rss, Contended: lane == 1, Phase: phase.name, CPUSeconds: initial.cpu}
 			save(m)
 			for second := 5; second <= 45; second += 5 {
-				time.Sleep(time.Until(started.Add(time.Duration(second) * time.Second)))
-				if second%15 == 0 {
-					if err := stage6HostSample(hostLog, true); err != nil {
-						t.Fatal(err)
-					}
-				}
+				target := started.Add(time.Duration(second) * time.Second)
+				time.Sleep(time.Until(target))
+				wake := time.Since(target)
 				measured := samplePonderProcess(t, e)
 				at := time.Now()
 				sendPonderFixture(t, e, "isready")
 				m.Ping = readSoakResponse(t, e, "readyok", &m.Nodes).at.Sub(at)
+				if second%15 == 0 {
+					if err := host.sample(hostLog, true, stage6Observation{wake: max(wake, m.Ping)}); err != nil {
+						t.Fatal(err)
+					}
+				}
 				pings[lane] = append(pings[lane], m.Ping)
 				m.Wall, m.RSSKiB, m.CPUSeconds = time.Since(started), measured.rss, measured.cpu
 				save(m)
